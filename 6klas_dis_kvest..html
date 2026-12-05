@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Експедиція в давнину • Квест 6 класу (§ 1–9)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 45%, #f0fdfa 100%);
+      color: #0f172a;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #d97706 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.28);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mic-recording {
+      animation: pulseMic 1s infinite;
+    }
+    @keyframes pulseMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-amber-600 via-orange-600 to-teal-600 text-white shadow-lg no-print">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/35 flex items-center justify-center text-amber-100 shrink-0 shadow-inner">
+          <i data-lucide="pyramid" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight">
+            Експедиція в давнину • Квест 6 класу
+          </h1>
+          <p class="text-xs text-amber-100">
+            Досліджуємо історію і суспільство (§ 1–9: Первісність і Стародавній Єгипет)
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-open-scale" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-medium transition">
+          <i data-lucide="award" class="w-4 h-4 text-amber-200"></i>
+          <span>Шкала 1–12</span>
+        </button>
+        <button id="btn-open-teacher" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/25 hover:bg-slate-900/40 border border-white/30 text-white text-xs font-medium transition">
+          <i data-lucide="key-round" class="w-4 h-4"></i>
+          <span>Учителю</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Student Identity Bar -->
+  <section class="bg-white border-b border-amber-100 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+        <label for="student-name" class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Дослідник / Дослідниця:</label>
+        <input id="student-name" type="text" placeholder="Прізвище та ім’я (напр. Шевченко Софія)"
+          class="flex-1 min-w-[200px] max-w-xs px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        <select id="student-class" class="px-2.5 py-1.5 text-sm rounded-lg border border-slate-300 bg-slate-50 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="6 клас" selected>6 клас</option>
+          <option value="6-А">6-А клас</option>
+          <option value="6-Б">6-Б клас</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-3 text-xs text-slate-600">
+        <span id="teacher-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Режим учителя активний
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 font-medium">
+          <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Дедлайн: 15 грудня
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white/90 border-b border-amber-100 sticky top-0 z-30 backdrop-blur no-print">
+    <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <button data-view="hub" class="nav-btn tab-active px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="map" class="w-4 h-4"></i> Карта експедиції
+      </button>
+      <button data-view="track1" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="hourglass" class="w-4 h-4 text-amber-600"></i> Місія 1: Час (ГР1)
+      </button>
+      <button data-view="track2" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="search-check" class="w-4 h-4 text-rose-500"></i> Місія 2: Факти (ГР2)
+      </button>
+      <button data-view="track3" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="book-open-check" class="w-4 h-4 text-teal-600"></i> Місія 3: Кейси (ГР3)
+      </button>
+      <button data-view="summative" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="trophy" class="w-4 h-4 text-orange-600"></i> Фінальний квест
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-amber-100 py-4 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-5xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+      <span>Курс «Досліджуємо історію і суспільство» • 6 клас • НУШ (§ 1–9)</span>
+      <span id="footer-gas-status">Формувальне + бальне оцінювання (1–12) • Автозбір у Google Таблицю</span>
+    </div>
+  </footer>
+
+  <!-- Scale Modal -->
+  <div id="modal-scale" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="award" class="w-5 h-5 text-amber-500"></i> Як формується твоя оцінка (1–12)
+        </h2>
+        <button id="btn-close-scale" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-4 text-sm text-slate-700">
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <p class="font-semibold text-amber-900 mb-1">Формувальне оцінювання → Бальне (Місії 1–3)</p>
+          <p class="text-xs leading-relaxed text-amber-900/90">
+            У місіях 1 і 2 ти маєш <strong>2 спроби</strong>. Після <strong>Спроби 1 (тренувальної)</strong> система пояснює помилки та вказує точний параграф підручника. Якщо після короткої рефлексії ти проходиш <strong>Спробу 2 (інший варіант)</strong> і покращуєш результат, у журнал іде найкращий бал + <strong>+1 формувальний бонус</strong> за роботу над помилками (до 12 балів).
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-900 mb-2">Шкала Фінального квесту (24 тестові бали → 1–12):</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200"><strong class="text-rose-800">Початковий (1–3):</strong> 0–6 б.</div>
+            <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200"><strong class="text-amber-800">Середній (4–6):</strong> 7–12 б.</div>
+            <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200"><strong class="text-sky-800">Достатній (7–9):</strong> 13–18 б.</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong class="text-emerald-800">Високий (10–12):</strong> 19–24 б.</div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Формула: кожні 2 тестові бали = +1 бал до оцінки (23–24 б. = 12, 21–22 б. = 11, 19–20 б. = 10 тощо).</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <strong>Групи результатів НУШ:</strong>
+          <ul class="list-disc pl-4 mt-1 space-y-1 text-slate-600">
+            <li><strong>ГР1</strong> — Орієнтується в історичному часі та просторі (Місія 1)</li>
+            <li><strong>ГР2</strong> — Працює з інформацією історичного та суспільствознавчого змісту (Місія 2)</li>
+            <li><strong>ГР3</strong> — Виявляє повагу до спадщини, гідності та аналізує суспільні відносини (Місія 3)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Modal -->
+  <div id="modal-teacher" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="key-round" class="w-5 h-5 text-amber-500"></i> Кабінет учителя (6 клас)
+        </h2>
+        <button id="btn-close-teacher" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="teacher-pin-gate" class="space-y-3">
+        <p class="text-sm text-slate-600">Введіть 4-значний PIN-код учителя, щоб відкрити ключі відповідей та налаштування автозбору в Google Таблицю.</p>
+        <div class="flex gap-2">
+          <input id="teacher-pin-input" type="password" maxlength="4" placeholder="PIN-код"
+            class="w-36 px-3 py-2 text-center tracking-widest font-bold text-lg rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <button id="btn-verify-pin" type="button" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition">
+            Увійти
+          </button>
+        </div>
+        <p id="pin-error" class="text-xs text-rose-600 hidden">Неправильний PIN-код. Спробуйте ще раз.</p>
+      </div>
+
+      <!-- Teacher Panel -->
+      <div id="teacher-panel" class="hidden space-y-5">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <div>
+            <p class="text-sm font-bold text-amber-900">Режим підсвічування ключів</p>
+            <p class="text-xs text-amber-800">Показує правильні відповіді у всіх місіях для швидкої перевірки.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input id="toggle-show-keys" type="checkbox" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-amber-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:after:translate-x-full"></div>
+          </label>
+        </div>
+
+        <div class="space-y-2">
+          <label for="gas-url-input" class="block text-sm font-bold text-slate-900">URL вебдодатка Google Apps Script (6 клас)</label>
+          <p class="text-xs text-slate-500">Вставте URL розгорнутого скрипту для 6 класу (<code>https://script.google.com/macros/s/.../exec</code>).</p>
+          <div class="flex gap-2">
+            <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="btn-save-gas-url" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+              Зберегти
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-bold text-slate-900">Код Google Apps Script (<code>doPost</code>)</p>
+            <button id="btn-copy-gas-code" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати код
+            </button>
+          </div>
+          <pre id="gas-code-preview" class="p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] overflow-x-auto leading-relaxed max-h-48"></pre>
+          <p class="text-[11px] text-slate-500">
+            Інструкція: відкрийте Google Таблицю для 6 класу → <strong>Розширення → Apps Script</strong> → вставте код → <strong>Розгорнути → Нове розгортання → Вебдодаток</strong> (доступ: <em>Усі</em>) → надішліть URL, щоб вшити його в код.
+          </p>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
+          <button id="btn-reset-demo" type="button" class="text-xs text-rose-600 hover:text-rose-800 font-medium">
+            Очистити локальний прогрес у цьому браузері
+          </button>
+          <button id="btn-logout-teacher" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">
+            Вийти з режиму учителя
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // НАЛАШТУВАННЯ ВЧИТЕЛЯ (вшийте URL для 6 класу перед публікацією на GitHub)
+    // =========================================================================
+    const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVknwDfPIDuquyqkbHz103PGSBM93IEULX_d1i-W6X1Cew7nA7XbLndQuMpDQRFN9L3w/exec';
+    const TEACHER_PIN = '2026';
+
+    const GAS_CODE_TEMPLATE = `function doPost(e) {
+  try {
+    var sheetName = '6_клас_ДІС_Результати';
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(sheetName);
+    if (!sheet) {
+      sheet = ss.insertSheet(sheetName);
+      sheet.appendRow([
+        'Дата і час', 'ПІБ учня', 'Клас', 'Місія / Робота',
+        'Група результатів', 'Варіант / Спроба', 'Тестовий бал',
+        'Формувальний бонус', 'Оцінка (1–12)', 'Час (сек)',
+        'Перемикань вкладок', 'Маркер ризику', 'Рефлексія учня'
+      ]);
+      sheet.getRange(1, 1, 1, 13).setFontWeight('bold').setBackground('#fef3c7');
+      sheet.setFrozenRows(1);
+    }
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      new Date().toLocaleString('uk-UA'),
+      data.studentName || 'Без імені',
+      data.studentClass || '6 клас',
+      data.trackTitle || '',
+      data.resultGroup || '',
+      data.attemptInfo || '',
+      data.rawScore || '',
+      data.formativeBonus || 0,
+      data.grade12 || '',
+      data.durationSec || 0,
+      data.tabSwitches || 0,
+      data.riskFlag || 'OK',
+      data.reflection || ''
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    // =========================================================================
+    // НАВЧАЛЬНИЙ КОНТЕНТ (§ 1–9, О. Пометун, Т. Ремех, 6 клас ДІС, 2023)
+    // =========================================================================
+
+    // МІСІЯ 1: Експрес часу і первісності (ГР1) — 2 спроби по 10 запитань
+    const TRACK1_SETS = {
+      1: [
+        {
+          q: 'Які часові межі охоплює історія стародавнього світу?',
+          options: [
+            'Від появи писемності до 1991 року',
+            'Від появи перших людей на Землі (~2 млн років тому) до падіння Західної Римської імперії в V ст.',
+            'Лише від Хрещення Русі до початку ХХ ст.',
+            'Від V ст. н. е. до XV ст. н. е.'
+          ],
+          correct: 1,
+          ref: '§ 1, с. 8',
+          hint: 'Історія стародавнього світу — найдовший період всесвітньої історії: від появи людини (~2 млн р. тому) до падіння Західної Римської імперії в V ст.'
+        },
+        {
+          q: 'На якому континенті, за картою розселення людей (§ 2), первісні люди з’явилися найраніше?',
+          options: ['В Америці', 'В Австралії', 'В Африці', 'У Європі'],
+          correct: 2,
+          ref: '§ 2, с. 12',
+          hint: 'Найдавніші сліди розселення людей походять з Африки (100 тис. років тому і раніше), звідки вони поступово розселялися іншими континентами.'
+        },
+        {
+          q: 'Який рік був НАСТУПНИМ після 74 року до нашої ери?',
+          options: ['75 р. до н. е.', '73 р. до н. е.', '74 р. н. е.', '84 р. до н. е.'],
+          correct: 1,
+          ref: '§ 2, с. 13',
+          hint: 'У літочисленні до н. е. роки йдуть у зворотному порядку (наближаються до нуля): після 74 р. до н. е. настав 73 р. до н. е.'
+        },
+        {
+          q: 'Яка наука вивчає походження й розвиток людини як біологічної істоти?',
+          options: ['Антропологія', 'Топоніміка', 'Хронологія', 'Етнографія'],
+          correct: 0,
+          ref: '§ 1, с. 9',
+          hint: 'Антропологія (з грецької — «наука про людину») досліджує біологічний розвиток людини.'
+        },
+        {
+          q: 'Хто з давніх людей уперше навчився не лише використовувати, а й САМОСТІЙНО ДОБУВАТИ вогонь в умовах льодовикового періоду?',
+          options: ['Пітекантропи', 'Неандертальці', 'Трипільці', 'Давні єгиптяни'],
+          correct: 1,
+          ref: '§ 3, с. 16',
+          hint: 'Пітекантропи лише брали вогонь із природи, а неандертальці навчилися самі його добувати.'
+        },
+        {
+          q: 'Який період кам’яної доби характеризується появою землеробства, скотарства та кераміки (VI–IV тис. до н. е.)?',
+          options: ['Палеоліт', 'Мезоліт', 'Неоліт', 'Залізний вік'],
+          correct: 2,
+          ref: '§ 5, с. 25',
+          hint: 'Неоліт (новокам’яний вік, VI–IV тис. до н. е.) — час переходу до відтворювального господарства (землеробства й скотарства) та кераміки.'
+        },
+        {
+          q: 'У яких тисячоліттях до н. е. існувала Трипільська археологічна культура?',
+          options: ['V–III тис. до н. е.', 'XIII–VII тис. до н. е.', 'I–II ст. н. е.', 'XX–XV тис. до н. е.'],
+          correct: 0,
+          ref: '§ 5, с. 26',
+          hint: 'Трипільська культура існувала в V–III тис. до н. е. (протягом 1500–2000 років) на теренах України, Молдови та Румунії.'
+        },
+        {
+          q: 'У чому полягав ПЕРШИЙ великий суспільний розподіл праці?',
+          options: [
+            'Виникнення торгівлі й перших міст',
+            'Відокремлення ремесла від землеробства',
+            'Відокремлення скотарства від землеробства',
+            'Поява писаних законів і судів'
+          ],
+          correct: 2,
+          ref: '§ 7, с. 36–37',
+          hint: '1-й розподіл — скотарство відокремилося від землеробства; 2-й — відокремлення ремесла; 3-й — виникнення торгівлі.'
+        },
+        {
+          q: 'Як називалася північна частина Стародавнього Єгипту в дельті річки Ніл?',
+          options: ['Верхній Єгипет', 'Нижній Єгипет', 'Нубійська пустеля', 'Середнє Межиріччя'],
+          correct: 1,
+          ref: '§ 8, с. 41',
+          hint: 'Ніл тече з півдня на північ: гирло (дельта) біля Середземного моря — це Нижній Єгипет, а вище за течією — Верхній Єгипет.'
+        },
+        {
+          q: 'Яке місто стало столицею об’єднаної єгипетської держави наприкінці IV тис. до н. е.?',
+          options: ['Александрія', 'Вавилон', 'Мемфіс', 'Трипілля'],
+          correct: 2,
+          ref: '§ 9, с. 47',
+          hint: 'Цар Верхнього Єгипту об’єднав Північне та Південне царства й заснував столицю в Мемфісі.'
+        }
+      ],
+      2: [
+        {
+          q: 'Які два великі періоди виокремлюють в історії стародавнього світу?',
+          options: [
+            'Середні віки та Новий час',
+            'Первісне суспільство та античність',
+            'Палеоліт та Новітній час',
+            'Мезоліт та Середньовіччя'
+          ],
+          correct: 1,
+          ref: '§ 1, с. 8',
+          hint: 'Історія стародавнього світу поділяється на первісне суспільство та античність (від виникнення міст і писемності).'
+        },
+        {
+          q: 'Александр Македонський народився у 356 р. до н. е., а помер у 323 р. до н. е. Скільки років він прожив?',
+          options: ['33 роки', '679 років', '23 роки', '43 роки'],
+          correct: 0,
+          ref: '§ 2, с. 14',
+          hint: 'Для визначення тривалості події до н. е. від більшого числа (року початку) віднімаємо менше (рік кінця): 356 − 323 = 33 роки.'
+        },
+        {
+          q: 'Що таке відтворювальне господарство?',
+          options: [
+            'Люди беруть усе готове з природи (полювання, збиральництво)',
+            'Люди самі вирощують рослини й розводять худобу',
+            'Люди обмінюють товари лише за золоті монети',
+            'Люди будують піраміди для фараонів'
+          ],
+          correct: 1,
+          ref: '§ 3, с. 19',
+          hint: 'За відтворювального господарства людина сама виробляє необхідні для життя продукти (землеробство, скотарство).'
+        },
+        {
+          q: 'Який винахід з’явився у період мезоліту (XIII–VII тис. до н. е.) після потепління клімату та вимирання мамонтів?',
+          options: ['Бронзовий плуг', 'Лук і стріли', 'Гончарний круг', 'Залізний меч'],
+          correct: 1,
+          ref: '§ 3, с. 18; § 5, с. 25',
+          hint: 'Після потепління великі мамонти вимерли, з’явилися дрібніші швидкі лісові тварини — для полювання здалеку люди винайшли лук і стріли.'
+        },
+        {
+          q: 'Хто з археологів наприкінці ХІХ ст. відкрив Трипільську культуру на Київщині?',
+          options: ['Дмитро Яворницький', 'Вікентій Хвойка', 'Геродот', 'Імхотеп'],
+          correct: 1,
+          ref: '§ 5, с. 26, 30',
+          hint: 'Видатний археолог Вікентій Хвойка (1850–1914) відкрив Трипільську культуру та Кирилівську стоянку.'
+        },
+        {
+          q: 'Як називають віру первісних людей у походження роду від певної тварини-предка?',
+          options: ['Анімізм', 'Фетишизм', 'Тотемізм', 'Магія'],
+          correct: 2,
+          ref: '§ 6, с. 32',
+          hint: 'Тотемізм — віра у спільного тваринного предка (тотем); фетишизм — шанування предметів; анімізм — віра в духів і душу.'
+        },
+        {
+          q: 'Які два найдавніші міста Землі (віком понад 9 тисячоліть) згадані в § 7 підручника?',
+          options: ['Київ і Рим', 'Чатал-Гуюк і Єрихон', 'Мемфіс і Фіви', 'Афіни і Спарта'],
+          correct: 1,
+          ref: '§ 7, с. 37',
+          hint: 'Чатал-Гуюк (сучасна Туреччина) та Єрихон (Палестина) — найдавніші укріплені міста світу.'
+        },
+        {
+          q: 'Як називали спеціальний пристрій у Стародавньому Єгипті, схожий на колодязний журавель, для поливу високих полів?',
+          options: ['Ном', 'Шадуф', 'Дамба', 'Сфінкс'],
+          correct: 1,
+          ref: '§ 8, с. 43',
+          hint: 'За допомогою шадуфа єгиптяни підіймали воду з каналів на вище розташовані ділянки.'
+        },
+        {
+          q: 'Хто з давньогрецьких істориків назвав Стародавній Єгипет «даром Нілу»?',
+          options: ['Плутарх', 'Геродот', 'Сократ', 'Арістотель'],
+          correct: 1,
+          ref: '§ 8, с. 42',
+          hint: 'Геродот підкреслював, що життя та родючість Єгипту серед пустель залежали від розливів Нілу.'
+        },
+        {
+          q: 'За якого фараона Стародавній Єгипет досяг вершини могутності, розширивши кордони до річки Євфрат в Азії?',
+          options: ['Джосера', 'Тутмоса III', 'Тутанхамона', 'Хеопса'],
+          correct: 1,
+          ref: '§ 9, с. 49',
+          hint: 'За Тутмоса III (1504–1450 рр. до н. е.) кордони Єгипту сягнули Євфрату в Азії та четвертого порога Нілу в Африці.'
+        }
+      ]
+    };
+
+    // МІСІЯ 2: Детектив фактів / Фактчекінг (ГР2) — 2 спроби по 8 тверджень (рівно 4 фейки)
+    const TRACK2_SETS = {
+      1: [
+        {
+          id: 'g6_t2s1_1',
+          text: 'Ознаками цивілізації є держава, міста, писемність, а також розвинені культура і релігія.',
+          isFake: false,
+          fixes: [
+            'Ознакою цивілізації є лише привласнювальне господарство',
+            'Цивілізація існує без міст і без писемності',
+            'Цивілізації виникли лише у ХХ столітті'
+          ],
+          correctFix: -1,
+          ref: '§ 1, с. 8',
+          insight: 'Правда! Саме ці 4 ознаки цивілізації подано на схемі в § 1.'
+        },
+        {
+          id: 'g6_t2s1_2',
+          text: 'Бронзу первісні ремісники виготовляли шляхом сплавляння заліза із золотом.',
+          isFake: true,
+          fixes: [
+            'Бронзу виготовляли, сплавляючи мідь з оловом (або свинцем)',
+            'Бронза — це природний камінь, який знаходили в річках',
+            'Бронзу винайшли лише після відкриття Америки'
+          ],
+          correctFix: 0,
+          ref: '§ 3, с. 20; § 7, с. 36',
+          insight: 'Фейк викрито! Бронза — це сплав міді та олова (міцніший за чисту мідь), а залізо навчилися виплавляти пізніше — в І тис. до н. е.'
+        },
+        {
+          id: 'g6_t2s1_3',
+          text: 'У родовій общині влада старійшини не успадковувалася — його обирали на загальних зборах дорослих членів роду.',
+          isFake: false,
+          fixes: [
+            'Влада старійшини завжди передавалася у спадок від батька до сина',
+            'Родовою общиною керував фараон із Мемфіса',
+            'У родовій общині взагалі не існувало жодних правил'
+          ],
+          correctFix: -1,
+          ref: '§ 4, с. 23',
+          insight: 'Правда! Спадкова влада з’явилася пізніше, коли сформувалася знать на межі первісності.'
+        },
+        {
+          id: 'g6_t2s1_4',
+          text: 'Усі відомості про життя трипільців історики дізналися з їхніх численних літописів та глиняних табличок із письмом.',
+          isFake: true,
+          fixes: [
+            'Трипільці не знали писемності, тому всі відомості про них одержано з археологічних розкопок',
+            'Трипільці записували історію на єгипетських папірусах',
+            'Трипільська культура взагалі не існувала на території України'
+          ],
+          correctFix: 0,
+          ref: '§ 5, с. 26',
+          insight: 'Фейк викрито! Трипільці не мали писемності, тож їхній побут вивчають виключно за речовими знахідками археологів.'
+        },
+        {
+          id: 'g6_t2s1_5',
+          text: 'Віру в існування духів та уявлення про душу вчені називають анімізмом.',
+          isFake: false,
+          fixes: [
+            'Віру в духів називають фетишизмом',
+            'Анімізм — це виготовлення посуду на гончарному крузі',
+            'Первісні люди ніколи не мали релігійних вірувань'
+          ],
+          correctFix: -1,
+          ref: '§ 6, с. 32',
+          insight: 'Правда! Анімізм — віра в духів і душу, на відміну від фетишизму (предметів) і тотемізму (тварини-предка).'
+        },
+        {
+          id: 'g6_t2s1_6',
+          text: 'У сусідській общині могли жити тільки близькі кровні родичі, а приватної власності на знаряддя праці не існувало.',
+          isFake: true,
+          fixes: [
+            'Сусідську общину складали не лише родичі, а окремі сім’ї ставали власниками знарядь праці й врожаю',
+            'Сусідська община виникла раніше за первісне стадо',
+            'У сусідській общині всі жили в одній печері'
+          ],
+          correctFix: 0,
+          ref: '§ 7, с. 37',
+          insight: 'Фейк викрито! Лише кровні родичі об’єднувалися в родовій общині, а в сусідській жили сусіди-сім’ї з приватною власністю.'
+        },
+        {
+          id: 'g6_t2s1_7',
+          text: 'Давні єгиптяни на ринку обмінювалися товарами без грошей, наприклад, брали із собою торбу зерна.',
+          isFake: false,
+          fixes: [
+            'У Стародавньому Єгипті розраховувалися паперовими гривнями',
+            'У Єгипті взагалі не існувало обміну товарами',
+            'Нілом не ходили торгові човни'
+          ],
+          correctFix: -1,
+          ref: '§ 8, с. 45',
+          insight: 'Правда! Грошей у Давньому Єгипті ще не було, панував натуральний обмін товарами.'
+        },
+        {
+          id: 'g6_t2s1_8',
+          text: 'У Стародавньому Єгипті рабів називали «синами Сонця» і дозволяли їм обіймати посади номархів.',
+          isFake: true,
+          fixes: [
+            '«Сином Сонця» вважали фараона, а рабів називали «живими мерцями» — вони не мали ані прав, ані майна',
+            'Номархами в Єгипті могли бути лише землероби',
+            'У Стародавньому Єгипті взагалі не було рабства'
+          ],
+          correctFix: 0,
+          ref: '§ 9, с. 47, 49',
+          insight: 'Фейк викрито! Фараона шанували як живого бога, сина Сонця, тоді як безправних рабів називали «живими мерцями».'
+        }
+      ],
+      2: [
+        {
+          id: 'g6_t2s2_1',
+          text: 'У 74 р. до н. е. почалося повстання Спартака і тривало 3 роки — отже, воно закінчилося в 77 р. до н. е.',
+          isFake: true,
+          fixes: [
+            'Воно закінчилося в 71 р. до н. е., бо роки до н. е. зменшуються (74 − 3 = 71)',
+            'Воно закінчилося в 77 р. н. е.',
+            'Тривалість подій до н. е. неможливо порахувати'
+          ],
+          correctFix: 0,
+          ref: '§ 2, с. 14–15',
+          insight: 'Фейк викрито! До нашої ери відлік іде до нуля: 74 − 3 = 71 р. до н. е.'
+        },
+        {
+          id: 'g6_t2s2_2',
+          text: 'Після потепління клімату близько 10 тис. років тому люди остаточно приручили собаку — помічника на полюванні.',
+          isFake: false,
+          fixes: [
+            'Першими приручили мамонтів і шаблезубих тигрів',
+            'Собаку приручили лише у ХІХ столітті',
+            'Потепління клімату спричинило появу нових мамонтів'
+          ],
+          correctFix: -1,
+          ref: '§ 3, с. 18',
+          insight: 'Правда! Собака став першим і незамінним помічником людини на полюванні та для охорони поселень.'
+        },
+        {
+          id: 'g6_t2s2_3',
+          text: 'Трипільці розташовували свої глиняні будинки по колу або овалом, щоб захищатися від ворогів, а всередині тримали худобу.',
+          isFake: false,
+          fixes: [
+            'Трипільці будували лише кам’яні піраміди',
+            'Трипільці жили виключно в підводних печерах',
+            'Трипільці не розводили свійських тварин'
+          ],
+          correctFix: -1,
+          ref: '§ 5, с. 27',
+          insight: 'Правда! Коло з будинків утворювало захисний двір-загін для худоби.'
+        },
+        {
+          id: 'g6_t2s2_4',
+          text: 'Шанування неживих предметів — каменів дивної форми, зубів тварин, талісманів та оберегів — називають тотемізмом.',
+          isFake: true,
+          fixes: [
+            'Шанування предметів неживої природи (оберегів, талісманів) називають фетишизмом',
+            'Це називають землеробством',
+            'Це називають сусідською общиною'
+          ],
+          correctFix: 0,
+          ref: '§ 6, с. 32',
+          insight: 'Фейк викрито! Предмети-обереги — це фетиші (фетишизм), а тотем — це тварина-предок.'
+        },
+        {
+          id: 'g6_t2s2_5',
+          text: 'Третім великим суспільним розподілом праці стало виникнення торгівлі (регулярного обміну товарами).',
+          isFake: false,
+          fixes: [
+            'Третім розподілом праці стало винайдення вогню',
+            'Торгівля виникла раніше за землеробство',
+            'Існувало лише два розподіли праці'
+          ],
+          correctFix: -1,
+          ref: '§ 7, с. 36–37',
+          hint: 'Правда!',
+          insight: 'Правда! 1-й — скотарство, 2-й — ремесло, 3-й — торгівля.'
+        },
+        {
+          id: 'g6_t2s2_6',
+          text: 'Найвища піраміда в Єгипті — піраміда Хеопса (~140 м), яку охороняє вирізьблений зі скелі Великий Сфінкс.',
+          isFake: false,
+          fixes: [
+            'Піраміда Хеопса розташована в селі Трипілля на Київщині',
+            'Великий Сфінкс — це назва єгипетської річки',
+            'Єгиптяни будували піраміди як житло для селян'
+          ],
+          correctFix: -1,
+          ref: '§ 9, с. 46',
+          insight: 'Правда! Піраміда Хеопса складена з 2,3 млн брил, а Великий Сфінкс має висоту понад 20 м.'
+        },
+        {
+          id: 'g6_t2s2_7',
+          text: 'Слово «фараон» походить від давньоєгипетського «Пер-Аа», що в перекладі означає «володар пустелі».',
+          isFake: true,
+          fixes: [
+            '«Пер-Аа» у перекладі означає «великий будинок» (палац правителя)',
+            '«Пер-Аа» означає «річка життя»',
+            'Слово «фараон» придумали стародавні трипільці'
+          ],
+          correctFix: 0,
+          ref: '§ 9, с. 47',
+          insight: 'Фейк викрито! Жителі долини Нілу називали правителя «Пер-Аа» — «великий будинок».'
+        },
+        {
+          id: 'g6_t2s2_8',
+          text: 'У Стародавньому Єгипті розлив Нілу тривав узимку — з грудня до лютого, через що селяни не могли сіяти зерно.',
+          isFake: true,
+          fixes: [
+            'Ніл розливався влітку (починаючи з червня), залишаючи родючий намул, а восени вода спадала і починали сівбу',
+            'Ніл ніколи не виходив із берегів',
+            'Розливи Нілу заважали землеробству й знищували родючість ґрунту'
+          ],
+          correctFix: 0,
+          ref: '§ 8, с. 42',
+          insight: 'Фейк викрито! Вода прибувала в червні, на початку вересня спадала, а родючий намул забезпечував високі врожаї.'
+        }
+      ]
+    };
+
+    // МІСІЯ 3: Мікрокейси цивілізацій (ГР3) — 4 кейси по 2 запитання (8 балів -> 1-12)
+    const TRACK3_CASES = [
+      {
+        id: 'c1',
+        badge: 'Кейс 1 • § 2 (Хронологічна лабораторія)',
+        title: 'Скільки років правив імператор Октавіан Август?',
+        story: 'На уроці історії шестикласники розв’язують задачу з підручника (§ 2, с. 15): правління римського імператора Октавіана Августа розпочалося в 30 р. до н. е., а завершилося в 14 р. н. е. Максим відняв 30 − 14 і отримав 16 років, а Софія додала 30 + 14 і отримала 44 роки.',
+        questions: [
+          {
+            q: 'Хто з учнів міркує правильно щодо підрахунку років через межу нашої ери?',
+            options: [
+              'Максим (16 років), бо завжди треба віднімати',
+              'Софія (44 роки), бо коли подія охоплює роки до н. е. та н. е., їх треба додавати',
+              'Жоден, бо треба помножити 30 на 14',
+              'Максим, бо 30 р. до н. е. був пізніше за 14 р. н. е.'
+            ],
+            correct: 1,
+            insight: 'Коли подія перетинає межу ер (до н. е. → н. е.), роки додаємо: 30 + 14 = 44 роки (нульового року в історії не було, тож у шкільних задачах 6 класу додають 30 + 14 = 44).'
+          },
+          {
+            q: 'Яке століття було РАНІШЕ: XX ст. до н. е. чи II ст. до н. е.?',
+            options: [
+              'II ст. до н. е.',
+              'XX ст. до н. е., бо чим більше число до н. е., тим давніша подія',
+              'Вони відбувалися одночасно',
+              'XX ст. до н. е. було після Різдва Христового'
+            ],
+            correct: 1,
+            insight: 'На лінії часу до н. е. більші числа стоять лівіше — отже, подія відбулася значно раніше (§ 2, с. 14–15).'
+          }
+        ]
+      },
+      {
+        id: 'c2',
+        badge: 'Кейс 2 • § 5 (Археологічна експедиція)',
+        title: 'Знахідки на розкопках у селі Трипілля',
+        story: 'Уяви, що ти в експедиції Вікентія Хвойки. Ви знайшли залишки двоповерхових глиняних будинків, розписаних візерунками, обпалені глиняні глечики білого, чорного й червоного кольорів, залишки ткацьких верстатів і безліч глиняних жіночих статуеток, але жодного напису.',
+        questions: [
+          {
+            q: 'Про що свідчать численні глиняні жіночі статуетки в трипільських поселеннях?',
+            options: [
+              'Жінки не брали участі в господарстві племені',
+              'Про особливу, шановану роль жінки в трипільському суспільстві (господарство, ткацтво, гончарство, виховання дітей)',
+              'Трипільці використовували статуетки як гроші на ринку',
+              'Трипільці не вміли виготовляти жодного посуду'
+            ],
+            correct: 1,
+            insight: 'Жінки в трипільському суспільстві опікувалися дітьми, ткали полотно, розписували посуд і користувалися великою пошаною (§ 5, с. 29).'
+          },
+          {
+            q: 'Чому трипільці приблизно кожні 50–70 років залишали старе поселення і переселялися на нове місце?',
+            options: [
+              'Їм просто набридали старі будинки',
+              'Через виснаження ґрунтів навколо поселення, адже землеробство було головним джерелом їжі',
+              'Через щолітні розливи річки Ніл',
+              'Через заборону фараона жити на одному місці'
+            ],
+            correct: 1,
+            insight: 'Коли земля виснажувалася і врожаї падали, трипільські громади переходили на нові родючі ділянки (§ 5, с. 28).'
+          }
+        ]
+      },
+      {
+        id: 'c3',
+        badge: 'Кейс 3 • § 7 (Народження держави)',
+        title: 'Чому родова община змінилася сусідською?',
+        story: 'Коли люди винайшли плуг із биками, мідні та бронзові знаряддя, одна сім’я змогла самостійно обробити власне поле й зібрати врожай. Поступово родини перестали ділити все порівну між усім родом, а почали жити окремими господарствами поруч із сусідами з інших родів.',
+        questions: [
+          {
+            q: 'Який головний наслідок мала поява сусідської общини та приватної власності?',
+            options: [
+              'Усі люди повернулися до полювання в первісному стаді',
+              'Виникла майнова нерівність, виокремилася спадкова знать і постала потреба в державі для захисту власності та порядку',
+              'Люди перестали займатися ремеслами й торгівлею',
+              'Зникла потреба в будь-яких правилах і законах'
+            ],
+            correct: 1,
+            insight: 'Приватна власність, війни за здобич і зростання населення породили знать, а згодом — перші держави (§ 7, с. 37–38).'
+          },
+          {
+            q: 'Яка з ознак НЕ є обов’язковою ознакою держави (за § 1 та § 7)?',
+            options: [
+              'Наявність кордонів і населення',
+              'Органи управління, суд, військо та збір податків',
+              'Ухвалення обов’язкових законів',
+              'Полювання виключно кам’яними списами в печерах'
+            ],
+            correct: 3,
+            insight: 'Основні ознаки держави: територія з кордонами, населення, органи влади, закони, військо й податки (§ 1, с. 6–7; § 7, с. 38).'
+          }
+        ]
+      },
+      {
+        id: 'c4',
+        badge: 'Кейс 4 • § 8–9 (Суспільство Стародавнього Єгипту)',
+        title: 'Чи справді Єгипет був лише «даром Нілу»?',
+        story: 'Геродот писав, що єгиптяни отримують багаті врожаї майже без зусиль, адже Ніл сам розливається й удобрює землю намулом. Проте сучасні історики (§ 8) заперечують: без важкої праці мільйонів людей долина Нілу так і лишилася б болотом і пустелею.',
+        questions: [
+          {
+            q: 'Який факт із підручника найкраще доводить, що успіх Єгипту — це результат саме людської праці, а не лише природи?',
+            options: [
+              'Ніл сам копав канали й будував дамби',
+              'Єгиптяни щороку вручну будували й розчищали від піску іригаційні системи (дамби, канали) та підіймали воду шадуфами',
+              'У Єгипті щодня йшли сильні зливи',
+              'Єгиптяни взагалі не займалися землеробством'
+            ],
+            correct: 1,
+            insight: 'Іригація потребувала спільної щоденної праці багатьох общин, що й підштовхнуло до утворення номів і єдиної держави (§ 8, с. 42–44).'
+          },
+          {
+            q: 'Хто в давньоєгипетському суспільстві записував накази фараона, вимірював рівень води в Нілі та вів облік податків і врожаю?',
+            options: ['Раби', 'Писарі (нижчі чиновники)', 'Лише воєначальники', 'Кочівники з пустелі'],
+            correct: 1,
+            insight: 'Писарі були освіченими чиновниками, без яких не могла працювати складна система управління та податків Єгипту (§ 9, с. 48).'
+          }
+        ]
+      }
+    ];
+
+    // ФІНАЛЬНИЙ КВЕСТ (Підсумкова робота за І семестр, § 1–9) — 2 рівноцінні варіанти по 24 бали
+    const SUMMATIVE_VARIANTS = {
+      1: {
+        title: 'Варіант 1',
+        block1Terms: [
+          'Антропологія', 'Стоянка', 'Археологічна культура', 'Тотемізм',
+          'Сусідська община', 'Шадуф', 'Фараон', 'Податок'
+        ],
+        block1Items: [
+          { situation: 'Наука, що вивчає походження та розвиток людини як біологічної істоти.', answer: 'Антропологія', insight: '§ 1, с. 9: антропологія допомагає вивчати прадавніх людей.' },
+          { situation: 'Місце тимчасового поселення первісних людей кам’яного віку.', answer: 'Стоянка', insight: '§ 4, с. 22: наприклад, Кирилівська стоянка в Києві.' },
+          { situation: 'Сукупність подібних між собою археологічних пам’яток одного часу на певній території.', answer: 'Археологічна культура', insight: '§ 5, с. 26: найвідоміша в Україні — Трипільська культура.' },
+          { situation: 'Віра первісних людей у походження роду від спільного тваринного предка.', answer: 'Тотемізм', insight: '§ 6, с. 32: у кожного племені був свій тотем.' },
+          { situation: 'Пристрій у Стародавньому Єгипті, схожий на колодязний журавель, для зрошення полів.', answer: 'Шадуф', insight: '§ 8, с. 43: шадуфами подавали воду на вищі ділянки.' },
+          { situation: 'Обов’язковий збір із населення на користь держави.', answer: 'Податок', insight: '§ 9, с. 48: збір податків — важлива ознака держави.' }
+        ],
+        block2Correct: [
+          { id: 'v1_d1', label: 'Палеоліт — поява перших людей, пітекантропів і неандертальців (2 млн — XIII тис. до н. е.)' },
+          { id: 'v1_d2', label: 'Мезоліт — потепління клімату, винайдення лука і стріл, приручення собаки (XIII–VII тис. до н. е.)' },
+          { id: 'v1_d3', label: 'Неоліт — перехід до землеробства, скотарства й кераміки (VI–IV тис. до н. е.)' },
+          { id: 'v1_d4', label: 'Розквіт Трипільської культури на теренах України (V–III тис. до н. е.)' },
+          { id: 'v1_d5', label: 'Утворення єдиної держави в Стародавньому Єгипті зі столицею Мемфіс (кінець IV тис. до н. е.)' },
+          { id: 'v1_d6', label: 'Правління фараона Тутмоса III — вершина могутності Єгипту (XV ст. до н. е.)' }
+        ],
+        block2InitialOrder: ['v1_d4', 'v1_d1', 'v1_d5', 'v1_d2', 'v1_d6', 'v1_d3'],
+        block3Items: [
+          {
+            id: 'v1_f1',
+            text: 'Період первісності є найдовшим періодом в історії людства.',
+            isFake: false,
+            fixes: ['Первісність тривала лише 500 років', 'Античність була довшою за первісність', 'Первісність почалася після падіння Риму'],
+            correctFix: -1,
+            insight: 'Правда (§ 1, с. 8).'
+          },
+          {
+            id: 'v1_f2',
+            text: '140 рік до нашої ери відбувся набагато раніше, ніж 1130 рік до нашої ери.',
+            isFake: true,
+            fixes: ['Навпаки: 1130 р. до н. е. був раніше, ніж 140 р. до н. е., бо до н. е. більші числа — давніші', 'Обидва роки відбулися в один і той самий час', '1130 р. до н. е. настав після Різдва Христового'],
+            correctFix: 0,
+            insight: 'Фейк! У літочисленні до н. е. 1130 р. до н. е. був майже на тисячоліття раніше за 140 р. до н. е. (§ 2, с. 14).'
+          },
+          {
+            id: 'v1_f3',
+            text: 'Кроманьйонці виготовляли знаряддя з кістки й каменя, полювали на мамонтів та використовували списометалки й гарпуни.',
+            isFake: false,
+            fixes: ['Кроманьйонці користувалися залізними мечами', 'Кроманьйонці жили лише в Африці', 'Кроманьйонці не вміли шити одяг зі шкір'],
+            correctFix: -1,
+            insight: 'Правда (§ 3, с. 17).'
+          },
+          {
+            id: 'v1_f4',
+            text: 'Трипільську культуру відкрив давньогрецький історик Геродот під час подорожі в Єгипет.',
+            isFake: true,
+            fixes: ['Трипільську культуру відкрив археолог Вікентій Хвойка наприкінці ХІХ ст. біля с. Трипілля на Київщині', 'Трипільську культуру відкрив фараон Рамзес II', 'Трипільську культуру відкрили лише в 2023 році'],
+            correctFix: 0,
+            ref: '§ 5, с. 26',
+            insight: 'Фейк! Відкривачем Трипільської культури є Вікентій Хвойка (§ 5, с. 26).'
+          },
+          {
+            id: 'v1_f5',
+            text: 'Наскельні малюнки первісних людей знайдено в печері Альтаміра (Іспанія) та на Кам’яній Могилі в Україні.',
+            isFake: false,
+            fixes: ['Первісні люди взагалі не вміли малювати', 'У первісному мистецтві використовували лише синю фарбу', 'Наскельні малюнки збереглися лише в Єгипті'],
+            correctFix: -1,
+            insight: 'Правда (§ 6, с. 33–34).'
+          },
+          {
+            id: 'v1_f6',
+            text: 'Другим великим суспільним розподілом праці стало винайдення писемності в Єгипті.',
+            isFake: true,
+            fixes: ['Другим великим суспільним розподілом праці стало відокремлення ремесла від землеробства й скотарства', 'Другим розподілом праці стало приручення собаки', 'Другим розподілом праці стала поява первісного стада'],
+            correctFix: 0,
+            insight: 'Фейк! 2-й розподіл праці — виокремлення ремісників (§ 7, с. 36).'
+          },
+          {
+            id: 'v1_f7',
+            text: 'Ніл бере початок з озера Вікторія, тече з півдня на північ і впадає в Середземне море.',
+            isFake: false,
+            fixes: ['Ніл впадає в Чорне море', 'Ніл тече з півночі на південь', 'Ніл — це гірський хребет у Єгипті'],
+            correctFix: -1,
+            insight: 'Правда (§ 8, с. 41).'
+          },
+          {
+            id: 'v1_f8',
+            text: 'Усіх єгипетських фараонів без винятку ховали тільки в пірамідах, а в скелях Долини царів гробниць ніколи не робили.',
+            isFake: true,
+            fixes: ['Згодом фараонів почали ховати в утаємничених гробницях, вирубаних у скелях Долини царів, щоб захистити від пограбувань', 'Фараонів узагалі не ховали в пірамідах', 'Піраміди будували лише для рабів'],
+            correctFix: 0,
+            insight: 'Фейк! Після ~1000 років будівництва пірамід фараонів стали ховати в скельних гробницях Долини царів (§ 9, с. 47).'
+          }
+        ],
+        block4Cases: [
+          {
+            id: 'v1_c1',
+            title: 'Перехід від привласнення до відтворення',
+            prompt: 'Чому перехід від привласнювального господарства до відтворювального (землеробство, скотарство) став переломним моментом в історії людства?',
+            options: [
+              'Люди стали менше працювати і перестали будувати житла',
+              'Люди перейшли до осілого життя, почали самі виробляти їжу, з’явилися ремесла, надлишки продуктів і перші міста',
+              'Люди відмовилися від використання вогню та знарядь праці',
+              'Усі племена одразу переселилися назад у печери'
+            ],
+            correct: 1,
+            insight: 'Відтворювальне господарство дало стабільну їжу, осілість, ремесла (гончарство, ткацтво) і шлях до цивілізації (§ 3, § 7).'
+          },
+          {
+            id: 'v1_c2',
+            title: 'Піраміда суспільства Стародавнього Єгипту',
+            prompt: 'У § 9 суспільство Стародавнього Єгипту зображено у вигляді піраміди. Чому фараон, візир і жерці розташовані на самій вершині, а селяни та раби — в основі?',
+            options: [
+              'Бо селян було найменше за чисельністю',
+              'Бо зверху була нечисленна панівна еліта з усією владою і багатством, а внизу — найчисленніші, але залежні чи безправні верстви',
+              'Бо фараон жив на вершині гори Олімп',
+              'Бо в Єгипті всі верстви мали абсолютно рівні права'
+            ],
+            correct: 1,
+            insight: 'Соціальна піраміда наочно показує нерівність у давній державі: чим вище щабель — тим менше людей, але більше влади (§ 9, с. 48–49).'
+          }
+        ]
+      },
+      2: {
+        title: 'Варіант 2',
+        block1Terms: [
+          'Ера', 'Привласнювальне господарство', 'Рід', 'Фетишизм',
+          'Знать', 'Номи', 'Чиновники', 'Анімізм'
+        ],
+        block1Items: [
+          { situation: 'Початкова точка («вихідне число»), від якої ведуть відлік історичного часу.', answer: 'Ера', insight: '§ 2, с. 13: ми користуємося християнським літочисленням (н. е.).' },
+          { situation: 'Господарство, за якого люди брали все необхідне з природи в готовому вигляді (збиральництво, полювання).', answer: 'Привласнювальне господарство', insight: '§ 3, с. 16: так господарювали пітекантропи, неандертальці, кроманьйонці.' },
+          { situation: 'Група кровних родичів (30–40 осіб), які вели спільне господарство й мали спільного предка.', answer: 'Рід', insight: '§ 4, с. 22: на основі родів пізніше утворилися племена.' },
+          { situation: 'Вшанування предметів неживої природи — оберегів, амулетів, талісманів.', answer: 'Фетишизм', insight: '§ 6, с. 32: люди вірили, що фетиші лікують і захищають.' },
+          { situation: 'Привілейована верства населення, влада й багатство якої передавалися у спадок.', answer: 'Знать', insight: '§ 7, с. 38: виникла на межі первісності з вождів і старійшин.' },
+          { situation: 'Окремі області в долині Нілу із власною територією та системою зрошувальних каналів.', answer: 'Номи', insight: '§ 9, с. 47: із номів утворилися Північне та Південне царства.' }
+        ],
+        block2Correct: [
+          { id: 'v2_d1', label: 'Первісне людське стадо — перша форма об’єднання людей' },
+          { id: 'v2_d2', label: 'Родова община — спільне господарство кровних родичів на чолі зі старійшиною' },
+          { id: 'v2_d3', label: 'Перший суспільний розподіл праці — відокремлення скотарства від землеробства' },
+          { id: 'v2_d4', label: 'Другий суспільний розподіл праці — виокремлення ремесла' },
+          { id: 'v2_d5', label: 'Перехід від родової общини до сусідської та поява приватної власності' },
+          { id: 'v2_d6', label: 'Утворення перших держав і цивілізацій на Стародавньому Сході' }
+        ],
+        block2InitialOrder: ['v2_d3', 'v2_d1', 'v2_d5', 'v2_d2', 'v2_d6', 'v2_d4'],
+        block3Items: [
+          {
+            id: 'v2_f1',
+            text: 'Етнографія допомагає історикам вивчати минуле, досліджуючи побут і традиції сучасних племен, що живуть на рівні первісності.',
+            isFake: false,
+            fixes: ['Етнографія вивчає лише зорі й планети', 'На Землі вже не залишилося жодних традиційних племен', 'Етнографія не є наукою'],
+            correctFix: -1,
+            insight: 'Правда (§ 1, с. 9).'
+          },
+          {
+            id: 'v2_f2',
+            text: '476 рік до н. е. — це друга половина V століття до н. е., так само як і 476 рік н. е.',
+            isFake: true,
+            fixes: ['476 р. до н. е. — це перша половина V ст. до н. е. (від 500 до 451 р.), а 476 р. н. е. — друга половина V ст. н. е.', '476 рік належить до IV століття', 'Обидві дати належать до VI століття'],
+            correctFix: 0,
+            insight: 'Фейк! Через зворотний відлік до н. е. 476 р. до н. е. — це перша половина V ст. до н. е. (§ 2, с. 13).'
+          },
+          {
+            id: 'v2_f3',
+            text: 'У добу неоліту люди винайшли гончарство й почали обпалювати глиняний посуд у печах, щоб він не розмокав у воді.',
+            isFake: false,
+            fixes: ['Гончарний посуд з’явився лише у ХХ столітті', 'Глина на вогні перетворюється на лід', 'Первісні люди не вміли користуватися вогнем'],
+            correctFix: -1,
+            insight: 'Правда (§ 3, с. 20).'
+          },
+          {
+            id: 'v2_f4',
+            text: 'Племенем за первісних часів керував лише один спадковий імператор без жодної ради старійшин.',
+            isFake: true,
+            fixes: ['Племенем управляли рада старійшин, обраний вождь і народні збори дорослих чоловіків', 'Племенем керували єгипетські писарі', 'У племені взагалі не обирали вождя'],
+            correctFix: 0,
+            insight: 'Фейк! У племені діяли рада старійшин, народні збори та виборний вождь (§ 4, с. 23).'
+          },
+          {
+            id: 'v2_f5',
+            text: 'Трипільські майстри прикрашали глиняний посуд візерунками у білий, чорний, червоний і темно-каштановий кольори.',
+            isFake: false,
+            fixes: ['Трипільці ніколи не розфарбовували посуд', 'Трипільці виготовляли посуд лише з пластмаси', 'Трипільці не знали гончарства'],
+            correctFix: -1,
+            insight: 'Правда (§ 5, с. 29).'
+          },
+          {
+            id: 'v2_f6',
+            text: 'Магічні ритуали в первісному суспільстві здійснювали чиновники-номархи за допомогою писаних законів.',
+            isFake: true,
+            fixes: ['Магічні обряди за первісності здійснювали чаклуни, знахарі та шамани', 'Первісні люди не вірили в магію', 'Номархи жили в печерах первісних мисливців'],
+            correctFix: 0,
+            insight: 'Фейк! Магічні обряди проводили шамани й знахарі, а номархи — це вищі чиновники Стародавнього Єгипту (§ 6, с. 33; § 9, с. 48).'
+          },
+          {
+            id: 'v2_f7',
+            text: 'Найбільшу частину території Стародавнього Єгипту займали пустелі: Лівійська, Нубійська та Сахара.',
+            isFake: false,
+            fixes: ['Територію Єгипту вкривали вічні льодовики', 'У Єгипті не було жодної пустелі', 'Єгипет розташований на півночі Європи'],
+            correctFix: -1,
+            insight: 'Правда (§ 8, с. 41).'
+          },
+          {
+            id: 'v2_f8',
+            text: 'Золоту поховальну маску фараона Тутанхамона знайшов Вікентій Хвойка під Києвом у 1925 році.',
+            isFake: true,
+            fixes: ['Золоту маску Тутанхамона знайшли в Єгипті (зберігається в музеї Каїра), а В. Хвойка досліджував Трипілля та Київщину', 'Тутанхамон був трипільським вождем', 'Маску Тутанхамона зробили з дерева в ХХ столітті'],
+            correctFix: 0,
+            insight: 'Фейк! Маска Тутанхамона (XIV ст. до н. е.) зберігається в Каїрському музеї в Єгипті (§ 9, с. 47).'
+          }
+        ],
+        block4Cases: [
+          {
+            id: 'v2_c1',
+            title: 'Навіщо первісним людям мистецтво й вірування?',
+            prompt: 'Учені помітили, що на стінах печер (наприклад, Альтаміри) первісні люди часто малювали сцени полювання та поранених тварин. Яке пояснення цьому дають історики (§ 6)?',
+            options: [
+              'Вони продавали малюнки на ярмарках за монети',
+              'Малюнки були частиною магічних ритуалів: люди вірили, що це забезпечить удачу на справжньому полюванні й передавали досвід',
+              'Це були рекламні оголошення для сусідніх міст',
+              'У печерах малювали лише єгипетські писарі'
+            ],
+            correct: 1,
+            insight: 'У первісному мистецтві поєднувалися вірування (магія), емоції та перші знання про природу (§ 6, с. 33–34).'
+          },
+          {
+            id: 'v2_c2',
+            title: 'Роль держави в Давньому Єгипті',
+            prompt: 'Чому в Стародавньому Єгипті держава виникла дуже рано і мала сильну централізовану владу фараона?',
+            options: [
+              'Бо єгиптяни хотіли лише воювати з трипільцями',
+              'Бо будівництво й підтримка великих зрошувальних систем уздовж Нілу, захист кордонів та облік врожаю вимагали єдиного управління',
+              'Бо в Єгипті було забагато дощів і лісів',
+              'Бо в Єгипті ніхто не хотів жити біля річки'
+            ],
+            correct: 1,
+            insight: 'Потреба спільно керувати іригацією, обліком врожаю та обороною об’єднала номи в єдину державу (§ 9, с. 47).'
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // СТАН ДОДАТКУ (окремий STORAGE_KEY для 6 класу)
+    // =========================================================================
+    const STORAGE_KEY = 'dis6_sem1_hub_v1';
+
+    let state = {
+      view: 'hub',
+      studentName: '',
+      studentClass: '6 клас',
+      gasUrl: DEFAULT_GOOGLE_SCRIPT_URL,
+      teacherMode: false,
+      showKeys: false,
+      results: {
+        track1: null,
+        track2: null,
+        track3: null,
+        summative: null
+      },
+      session: {
+        startTime: null,
+        tabSwitches: 0,
+        track1Attempt: 1,
+        track1Answers: {},
+        track1Checked: false,
+        track1Reflection: '',
+        track2Attempt: 1,
+        track2Fakes: {},
+        track2Fixes: {},
+        track2Checked: false,
+        track2Reflection: '',
+        track3Answers: {},
+        track3Checked: false,
+        track3Reflection: '',
+        summativeVariant: 1,
+        sumB1: {},
+        sumB2Order: [],
+        sumB3Fakes: {},
+        sumB3Fixes: {},
+        sumB4: {},
+        sumReflection: '',
+        sumChecked: false
+      }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.studentName) state.studentName = parsed.studentName;
+          if (parsed.studentClass) state.studentClass = parsed.studentClass;
+          if (parsed.gasUrl && !DEFAULT_GOOGLE_SCRIPT_URL) state.gasUrl = parsed.gasUrl;
+          if (parsed.results) state.results = { ...state.results, ...parsed.results };
+        }
+      } catch (e) { /* sandbox-safe */ }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const v = parseInt(params.get('v'), 10);
+        if (v === 1 || v === 2) state.session.summativeVariant = v;
+        else state.session.summativeVariant = Math.random() < 0.5 ? 1 : 2;
+      } catch (e) {
+        state.session.summativeVariant = 1;
+      }
+      state.session.sumB2Order = [...SUMMATIVE_VARIANTS[state.session.summativeVariant].block2InitialOrder];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          gasUrl: state.gasUrl,
+          results: state.results
+        }));
+      } catch (e) { /* sandbox-safe */ }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.view !== 'hub' && state.session.startTime) {
+        state.session.tabSwitches += 1;
+      }
+    });
+
+    // =========================================================================
+    // УТИЛІТИ
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-slate-900 text-white',
+        success: 'bg-emerald-700 text-white',
+        warn: 'bg-amber-600 text-white',
+        error: 'bg-rose-700 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3600);
+    }
+
+    function copyText(text, successMsg = 'Скопійовано в буфер обміну!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Не вдалося скопіювати автоматично.', 'warn');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function computeRiskFlag(durationSec, tabSwitches) {
+      const flags = [];
+      if (durationSec < 35) flags.push(`Дуже швидко (${durationSec}с)`);
+      if (tabSwitches >= 3) flags.push(`Перемикань вкладок: ${tabSwitches}`);
+      return flags.length ? flags.join('; ') : 'OK';
+    }
+
+    function ensureStudentName() {
+      const input = document.getElementById('student-name');
+      const name = (input.value || '').trim();
+      if (!name) {
+        showToast('Спочатку впишіть своє прізвище та ім’я у верхньому полі!', 'warn');
+        input.focus();
+        input.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+        setTimeout(() => input.classList.remove('ring-2', 'ring-rose-500', 'border-rose-500'), 2200);
+        return false;
+      }
+      state.studentName = name;
+      saveState();
+      return true;
+    }
+
+    async function sendToGoogleSheets(payload, trackKey) {
+      const url = (state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim();
+      if (!url) {
+        showToast('URL Google Таблиці для 6 класу ще не підключений учителем. Скопіюйте текстовий звіт або збережіть PDF.', 'warn');
+        return false;
+      }
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (state.results[trackKey]) {
+          state.results[trackKey].sent = true;
+          saveState();
+        }
+        showToast('Результат успішно надіслано в Google Таблицю вчителя!', 'success');
+        render();
+        return true;
+      } catch (err) {
+        showToast('Помилка з’єднання. Натисніть «Повторити» або скопіюйте звіт для Viber.', 'error');
+        return false;
+      }
+    }
+
+    function getLevelLabel(grade12) {
+      if (grade12 >= 10) return { label: 'Високий рівень', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+      if (grade12 >= 7) return { label: 'Достатній рівень', cls: 'bg-sky-100 text-sky-800 border-sky-200' };
+      if (grade12 >= 4) return { label: 'Середній рівень', cls: 'bg-amber-100 text-amber-800 border-amber-200' };
+      return { label: 'Початковий рівень', cls: 'bg-rose-100 text-rose-800 border-rose-200' };
+    }
+
+    function startTrackTimer() {
+      state.session.startTime = Date.now();
+      state.session.tabSwitches = 0;
+    }
+
+    function getElapsedSec() {
+      if (!state.session.startTime) return 0;
+      return Math.max(1, Math.round((Date.now() - state.session.startTime) / 1000));
+    }
+
+    // =========================================================================
+    // ГОЛОВНА СТОРІНКА (КАРТА ЕКСПЕДИЦІЇ)
+    // =========================================================================
+    function renderHub() {
+      const r = state.results;
+      const completedCount = [r.track1, r.track2, r.track3, r.summative].filter(Boolean).length;
+      const grades = [r.track1, r.track2, r.track3, r.summative].filter(Boolean).map(x => x.grade12);
+      const avgGrade = grades.length ? (grades.reduce((a, b) => a + b, 0) / grades.length).toFixed(1) : '—';
+
+      const cardStatus = (res) => {
+        if (!res) return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Не пройдено</span>`;
+        const lvl = getLevelLabel(res.grade12);
+        return `<span class="px-2.5 py-1 rounded-full text-xs font-bold border ${lvl.cls}">${res.grade12} / 12 б.</span>`;
+      };
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- Hero Banner -->
+          <div class="bg-white rounded-3xl border-2 border-amber-100 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> Експедиція 6 класу • § 1–9 • Голосовий ввід 🎙️
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Пройди шлях від первісних стоянок до пірамід Єгипту!
+                </h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Зароби до <strong>3 поточних оцінок</strong> у місіях 1–3 та склади <strong>Фінальний квест</strong>. У місіях 1 і 2 після Спроби 1 ти отримаєш підказки за параграфами й зможеш пройти Спробу 2, щоб отримати <strong>+1 формувальний бонус</strong>.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 shrink-0">
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-center min-w-[115px]">
+                  <div class="text-2xl font-extrabold text-amber-800">${completedCount} / 4</div>
+                  <div class="text-xs text-amber-700 font-semibold">Місій пройдено</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 text-center min-w-[115px]">
+                  <div class="text-2xl font-extrabold text-teal-800">${avgGrade}</div>
+                  <div class="text-xs text-teal-700 font-semibold">Середній бал</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress & Badges -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+                <span>Прогрес експедиції</span>
+                <span class="text-amber-700">${Math.round((completedCount / 4) * 100)}%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-teal-600 transition-all duration-500" style="width: ${Math.round((completedCount / 4) * 100)}%"></div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track1 ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>⏳</span><span>Володар лінії часу</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track2 ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>🏺</span><span>Археолог-детектив</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track3 ? 'bg-teal-50 border-teal-300 text-teal-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>👑</span><span>Аналітик цивілізацій</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.summative ? 'bg-orange-50 border-orange-300 text-orange-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>🏛️</span><span>Хранитель Давнього світу</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Track Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">
+                    <i data-lucide="hourglass" class="w-3.5 h-3.5"></i> Поточна №1 • ГР1
+                  </span>
+                  ${cardStatus(r.track1)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Місія 1: Час, первісність і Давній Єгипет</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  10 запитань на хронологію до н. е., палеоліт–неоліт, Трипілля, розподіли праці та географію Єгипту (§ 1–9). Є 2 спроби!
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 5–7 хв</span>
+                <button data-goto="track1" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track1 ? 'Переглянути / Покращити' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 text-xs font-bold">
+                    <i data-lucide="search-check" class="w-3.5 h-3.5"></i> Поточна №2 • ГР2
+                  </span>
+                  ${cardStatus(r.track2)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Місія 2: Археолог-детектив (Фактчекінг)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  8 тверджень про первісні вірування, трипільців, общини та фараонів: знайди рівно 4 помилки й виправ їх. Є Спроба 2!
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 7–10 хв</span>
+                <button data-goto="track2" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track2 ? 'Переглянути / Покращити' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold">
+                    <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i> Поточна №3 • ГР3
+                  </span>
+                  ${cardStatus(r.track3)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Місія 3: Кейси давніх цивілізацій</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  4 дослідницькі кейси: задачі лінії часу, експедиція В. Хвойки, народження держави та загадка «дару Нілу».
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 8–10 хв</span>
+                <button data-goto="track3" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track3 ? 'Переглянути результат' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-900 via-amber-950 to-teal-950 text-white rounded-2xl p-5 shadow-md card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold">
+                    <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Фінальний квест • ГР1–ГР3
+                  </span>
+                  ${r.summative ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950">${r.summative.grade12} / 12 б.</span>` : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-amber-100">Підсумкова</span>`}
+                </div>
+                <h3 class="text-lg font-bold mb-1">Підсумкова робота за І семестр (§ 1–9)</h3>
+                <p class="text-xs sm:text-sm text-amber-100/90">
+                  4 когнітивні блоки на 24 бали (шкала 1–12): Радар понять, Ефект доміно, Фактчекінг і Кабінет дослідника. 2 рівноцінні варіанти.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-white/15">
+                <span class="text-xs text-amber-200 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 15–20 хв</span>
+                <button data-goto="summative" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition">
+                  ${r.summative ? 'Переглянути картку' : 'Пройти Фінальний квест →'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          ${completedCount > 0 ? renderPortfolioSummary() : ''}
+        </div>
+      `;
+    }
+
+    function renderPortfolioSummary() {
+      const r = state.results;
+      const rows = [
+        { name: 'Місія 1: Час і первісність (ГР1)', res: r.track1 },
+        { name: 'Місія 2: Археолог-детектив (ГР2)', res: r.track2 },
+        { name: 'Місія 3: Кейси цивілізацій (ГР3)', res: r.track3 },
+        { name: 'Фінальний квест (Підсумкова § 1–9)', res: r.summative }
+      ];
+      return `
+        <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm print-card">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Зведена картка експедиції (6 клас)</h3>
+              <p class="text-xs text-slate-500">Дослідник: <strong>${state.studentName || 'не вказано'}</strong> (${state.studentClass})</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button id="btn-copy-portfolio" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Скопіювати звіт для Viber
+              </button>
+              <button id="btn-print-page" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Зберегти PDF
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2 pr-3 font-semibold">Місія</th>
+                  <th class="py-2 px-3 font-semibold">Оцінка (1–12)</th>
+                  <th class="py-2 pl-3 font-semibold">Статус відправки</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${rows.map(row => `
+                  <tr>
+                    <td class="py-2.5 pr-3 font-medium text-slate-800">${row.name}</td>
+                    <td class="py-2.5 px-3 font-bold ${row.res ? 'text-amber-800' : 'text-slate-400'}">${row.res ? row.res.grade12 + ' / 12' : '—'}</td>
+                    <td class="py-2.5 pl-3">
+                      ${!row.res ? '<span class="text-slate-400">Очікує</span>' : (row.res.sent ? '<span class="text-emerald-700 font-semibold">✓ Надіслано в таблицю</span>' : '<span class="text-amber-700 font-medium">Збережено локально</span>')}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 1 (ГР1)
+    // =========================================================================
+    function renderTrack1() {
+      const attempt = state.session.track1Attempt;
+      const questions = TRACK1_SETS[attempt];
+      const checked = state.session.track1Checked;
+      const ans = state.session.track1Answers;
+      const saved = state.results.track1;
+
+      let correctCount = 0;
+      if (checked) {
+        questions.forEach((item, idx) => { if (ans[idx] === item.correct) correctCount++; });
+      }
+      const rawGrade12 = Math.max(1, Math.min(12, Math.round((correctCount / questions.length) * 11) + (correctCount === questions.length ? 1 : 0)));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Поточна оцінка №1 • ГР1</span>
+                <span class="px-2.5 py-0.5 rounded-md ${attempt === 1 ? 'bg-sky-100 text-sky-900' : 'bg-emerald-100 text-emerald-900'} text-xs font-bold">
+                  ${attempt === 1 ? 'Спроба 1 (Формувальна)' : 'Спроба 2 (Залікова + бонус)'}
+                </span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Місія 1: Час, первісність і Давній Єгипет (§ 1–9)</h2>
+              <p class="text-xs text-slate-600 mt-1">Обери правильну відповідь у кожному із 10 запитань. Після перевірки ти побачиш точні підказки за параграфами.</p>
+            </div>
+            <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 no-print">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> На карту
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${questions.map((item, idx) => {
+              const userChoice = ans[idx];
+              const isCorrect = checked && userChoice === item.correct;
+              const isWrong = checked && userChoice !== item.correct;
+              return `
+                <div class="bg-white rounded-xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/30' : isWrong ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200'} p-4 shadow-sm">
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <p class="text-sm font-bold text-slate-900"><span class="text-amber-700 mr-1">${idx + 1}.</span> ${item.q}</p>
+                    <span class="text-[11px] font-medium text-slate-400 shrink-0">${item.ref}</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${item.options.map((opt, oIdx) => {
+                      const selected = userChoice === oIdx;
+                      const showKeyHighlight = state.teacherMode && state.showKeys && oIdx === item.correct;
+                      let btnCls = 'border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-slate-700';
+                      if (selected && !checked) btnCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold ring-1 ring-amber-600';
+                      if (checked && oIdx === item.correct) btnCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                      if (checked && selected && oIdx !== item.correct) btnCls = 'border-rose-500 bg-rose-100 text-rose-950 font-semibold';
+                      if (showKeyHighlight && !checked) btnCls += ' ring-2 ring-teal-500 bg-teal-50';
+                      return `
+                        <button type="button" ${checked ? 'disabled' : ''} data-t1-q="${idx}" data-t1-o="${oIdx}"
+                          class="text-left px-3 py-2.5 rounded-lg border text-xs sm:text-sm transition ${btnCls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${checked ? `
+                    <div class="mt-3 p-2.5 rounded-lg text-xs ${isCorrect ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                      <strong>${isCorrect ? '✓ Правильно!' : '💡 Повтори (' + item.ref + '):'}</strong> ${item.hint}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Відповіли на <strong>${Object.keys(ans).length} із ${questions.length}</strong> запитань</span>
+              <button id="btn-check-t1" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition">
+                Перевірити Спробу ${attempt}
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track1', {
+            attempt,
+            correctCount,
+            total: questions.length,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track1Reflection,
+            canRetryAttempt2: attempt === 1,
+            resultGroup: 'ГР1 (Час і простір)',
+            trackTitle: 'Місія 1: Час, первісність і Єгипет (§ 1–9)'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 2 (ГР2)
+    // =========================================================================
+    function renderTrack2() {
+      const attempt = state.session.track2Attempt;
+      const items = TRACK2_SETS[attempt];
+      const checked = state.session.track2Checked;
+      const fakes = state.session.track2Fakes;
+      const fixes = state.session.track2Fixes;
+      const selectedFakeCount = Object.values(fakes).filter(Boolean).length;
+      const saved = state.results.track2;
+
+      let pts = 0;
+      if (checked) {
+        items.forEach((it) => {
+          if (it.isFake && fakes[it.id]) {
+            pts += 1;
+            if (fixes[it.id] === it.correctFix) pts += 1;
+          }
+        });
+      }
+      const rawGrade12 = pts === 0 ? 1 : Math.min(12, Math.round((pts / 8) * 12));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-900 text-xs font-bold">Поточна оцінка №2 • ГР2</span>
+                <span class="px-2.5 py-0.5 rounded-md ${attempt === 1 ? 'bg-sky-100 text-sky-900' : 'bg-emerald-100 text-emerald-900'} text-xs font-bold">
+                  ${attempt === 1 ? 'Спроба 1 (Формувальна)' : 'Спроба 2 (Залікова + бонус)'}
+                </span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Місія 2: Археолог-детектив — знайди 4 фейки</h2>
+              <p class="text-xs text-slate-600 mt-1">Серед 8 тверджень за § 1–9 чотири правдиві й <strong>рівно 4 містять помилку</strong>. Познач фейки та обери правильне виправлення.</p>
+            </div>
+            <div class="flex items-center gap-3 no-print">
+              <span class="px-3 py-1.5 rounded-lg ${selectedFakeCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} text-xs font-bold">
+                Позначено фейків: ${selectedFakeCount} / 4
+              </span>
+              <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> На карту
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${items.map((it, idx) => {
+              const markedFake = !!fakes[it.id];
+              const chosenFix = fixes[it.id];
+              const showKey = state.teacherMode && state.showKeys;
+              let borderCls = 'border-slate-200';
+              if (checked) {
+                if (it.isFake && markedFake && chosenFix === it.correctFix) borderCls = 'border-emerald-400 bg-emerald-50/40';
+                else if (!it.isFake && !markedFake) borderCls = 'border-emerald-200 bg-emerald-50/20';
+                else borderCls = 'border-rose-300 bg-rose-50/30';
+              }
+              return `
+                <div class="bg-white rounded-xl border ${borderCls} p-4 shadow-sm">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1 flex-1">
+                      <p class="text-sm font-medium text-slate-900 leading-snug">
+                        <strong class="text-slate-500 mr-1">${idx + 1}.</strong> ${it.text}
+                      </p>
+                      ${showKey ? `<p class="text-[11px] font-bold text-amber-700">Ключ учителя: ${it.isFake ? 'ФЕЙК → ' + it.fixes[it.correctFix] : 'ПРАВДА'}</p>` : ''}
+                    </div>
+                    <button type="button" ${checked ? 'disabled' : ''} data-t2-toggle="${it.id}"
+                      class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${markedFake ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-rose-50 hover:border-rose-300'}">
+                      ${markedFake ? '🚩 Позначено як фейк' : 'Позначити фейк'}
+                    </button>
+                  </div>
+
+                  ${markedFake ? `
+                    <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+                      <p class="text-xs font-semibold text-slate-700">Обери правильне виправлення:</p>
+                      ${it.fixes.map((fx, fIdx) => {
+                        const sel = chosenFix === fIdx;
+                        let fCls = 'border-slate-200 hover:border-amber-400 text-slate-700';
+                        if (sel && !checked) fCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold';
+                        if (checked && it.isFake && fIdx === it.correctFix) fCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                        if (checked && sel && (!it.isFake || fIdx !== it.correctFix)) fCls = 'border-rose-500 bg-rose-100 text-rose-950';
+                        return `
+                          <button type="button" ${checked ? 'disabled' : ''} data-t2-fix-id="${it.id}" data-t2-fix-idx="${fIdx}"
+                            class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${fCls}">
+                            ${fx}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+
+                  ${checked ? `
+                    <div class="mt-3 p-2.5 rounded-lg text-xs bg-slate-50 border border-slate-200 text-slate-700">
+                      <strong>${it.isFake ? '🔎 Розбір (' + it.ref + '):' : '✓ Підтвердження (' + it.ref + '):'}</strong> ${it.insight}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Позначено <strong>${selectedFakeCount} із 4</strong> фейків</span>
+              <button id="btn-check-t2" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition">
+                Перевірити Спробу ${attempt}
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track2', {
+            attempt,
+            correctCount: pts,
+            total: 8,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track2Reflection,
+            canRetryAttempt2: attempt === 1,
+            resultGroup: 'ГР2 (Робота з інформацією)',
+            trackTitle: 'Місія 2: Археолог-детектив (§ 1–9)'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 3 (ГР3)
+    // =========================================================================
+    function renderTrack3() {
+      const checked = state.session.track3Checked;
+      const ans = state.session.track3Answers;
+      const saved = state.results.track3;
+
+      let totalQ = 0, correctCount = 0;
+      TRACK3_CASES.forEach(c => {
+        c.questions.forEach((q, qIdx) => {
+          totalQ++;
+          if (checked && ans[`${c.id}_${qIdx}`] === q.correct) correctCount++;
+        });
+      });
+      const rawGrade12 = correctCount === 0 ? 1 : Math.min(12, Math.round((correctCount / totalQ) * 12));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-teal-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-900 text-xs font-bold">Поточна оцінка №3 • ГР3</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Місія 3: Кейси давніх цивілізацій (§ 2, 5, 7, 8–9)</h2>
+              <p class="text-xs text-slate-600 mt-1">Проаналізуй 4 дослідницькі кейси та дай обґрунтовані відповіді на 2 запитання до кожного.</p>
+            </div>
+            <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 no-print">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> На карту
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            ${TRACK3_CASES.map((c) => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">${c.badge}</span>
+                  <h3 class="text-base font-bold text-slate-900 mt-0.5">${c.title}</h3>
+                  <div class="mt-2 p-3.5 rounded-xl bg-amber-50/60 border-l-4 border-teal-600 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    ${c.story}
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  ${c.questions.map((q, qIdx) => {
+                    const key = `${c.id}_${qIdx}`;
+                    const userChoice = ans[key];
+                    const isCorr = checked && userChoice === q.correct;
+                    return `
+                      <div class="space-y-2">
+                        <p class="text-sm font-semibold text-slate-900">${qIdx + 1}) ${q.q}</p>
+                        <div class="grid grid-cols-1 gap-1.5">
+                          ${q.options.map((opt, oIdx) => {
+                            const sel = userChoice === oIdx;
+                            const showKey = state.teacherMode && state.showKeys && oIdx === q.correct;
+                            let cls = 'border-slate-200 hover:border-teal-400 text-slate-700';
+                            if (sel && !checked) cls = 'border-teal-600 bg-teal-50 text-teal-950 font-semibold';
+                            if (checked && oIdx === q.correct) cls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                            if (checked && sel && oIdx !== q.correct) cls = 'border-rose-500 bg-rose-100 text-rose-950';
+                            if (showKey && !checked) cls += ' ring-2 ring-amber-400 bg-amber-50';
+                            return `
+                              <button type="button" ${checked ? 'disabled' : ''} data-t3-key="${key}" data-t3-o="${oIdx}"
+                                class="text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">
+                                ${opt}
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                        ${checked ? `
+                          <div class="p-2.5 rounded-lg text-xs ${isCorr ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-950'}">
+                            <strong>${isCorr ? '✓ Чудовий аналіз!' : '💡 Інсайт:'}</strong> ${q.insight}
+                          </div>
+                        ` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Відповіли на <strong>${Object.keys(ans).length} із ${totalQ}</strong> запитань</span>
+              <button id="btn-check-t3" type="button" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition">
+                Завершити і перевірити кейси
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track3', {
+            attempt: 1,
+            correctCount,
+            total: totalQ,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track3Reflection,
+            canRetryAttempt2: false,
+            resultGroup: 'ГР3 (Аналіз суспільства та спадщини)',
+            trackTitle: 'Місія 3: Кейси давніх цивілізацій'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // КАРТКА ЗВОРОТНОГО ЗВ'ЯЗКУ (МІСІЇ 1–3)
+    // =========================================================================
+    function renderTrackFeedbackPanel(trackKey, cfg) {
+      const finalGrade = cfg.saved ? cfg.saved.grade12 : cfg.rawGrade12;
+      const bonus = cfg.saved ? (cfg.saved.bonus || 0) : 0;
+      const lvl = getLevelLabel(finalGrade);
+
+      return `
+        <div class="bg-white rounded-2xl border-2 border-amber-500/30 p-5 sm:p-6 shadow-md space-y-4 print-card fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Картка зворотного зв’язку • ${cfg.resultGroup}</p>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${state.studentName || 'Учень'} (${state.studentClass})</h3>
+              <p class="text-xs text-slate-500">${cfg.trackTitle} • Спроба ${cfg.attempt}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-3xl font-extrabold text-amber-800">${finalGrade} <span class="text-base font-semibold text-slate-400">/ 12</span></div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${lvl.cls}">${lvl.label}</span>
+              ${bonus > 0 ? `<div class="text-[11px] font-bold text-emerald-700 mt-1">+${bonus} формувальний бонус враховано!</div>` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong>Тестовий результат:</strong> ${cfg.correctCount} із ${cfg.total} балів.
+              <p class="text-slate-600 mt-1">
+                ${cfg.correctCount === cfg.total ? 'Бездоганна робота! Ти справжній знавець Стародавнього світу.' : 'Переглянь підказки вище — там вказано параграфи підручника для швидкого повторення.'}
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+              <label for="refl-${trackKey}" class="block font-bold text-amber-950 mb-1">Формувальна рефлексія (напиши або надиктуй голосом 🎙️):</label>
+              <div class="flex gap-1.5">
+                <input id="refl-${trackKey}" type="text" value="${(cfg.reflectionVal || '').replace(/"/g, '&quot;')}"
+                  placeholder="Напр.: запам’ятав різницю між тотемізмом і фетишизмом"
+                  class="flex-1 px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button type="button" data-voice-target="refl-${trackKey}" title="Надиктувати голосом (українською)"
+                  class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 transition">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 no-print">
+            <div class="flex flex-wrap gap-2">
+              ${cfg.canRetryAttempt2 ? `
+                <button data-retry-a2="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i> Пройти Спробу 2 (новий варіант + бонус)
+                </button>
+              ` : ''}
+              <button data-send-track="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                <i data-lucide="send" class="w-4 h-4"></i> ${cfg.saved && cfg.saved.sent ? 'Надіслати повторно' : 'Надіслати вчителю в таблицю'}
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-copy-track="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати звіт
+              </button>
+              <button id="btn-print-card" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ФІНАЛЬНИЙ КВЕСТ (ПІДСУМКОВА РОБОТА, 24 бали -> 1–12, 2 варіанти)
+    // =========================================================================
+    function renderSummative() {
+      const vNum = state.session.summativeVariant;
+      const v = SUMMATIVE_VARIANTS[vNum];
+      const checked = state.session.sumChecked;
+      const s = state.session;
+      const showKey = state.teacherMode && state.showKeys;
+      const selectedFakeCount = Object.values(s.sumB3Fakes).filter(Boolean).length;
+
+      let b1Score = 0, b2Score = 0, b3Score = 0, b4Score = 0;
+      if (checked) {
+        v.block1Items.forEach((it, idx) => { if (s.sumB1[idx] === it.answer) b1Score++; });
+        v.block2Correct.forEach((it, idx) => { if (s.sumB2Order[idx] === it.id) b2Score++; });
+        v.block3Items.forEach((it) => {
+          if (it.isFake && s.sumB3Fakes[it.id]) {
+            b3Score++;
+            if (s.sumB3Fixes[it.id] === it.correctFix) b3Score++;
+          }
+        });
+        v.block4Cases.forEach((c) => { if (s.sumB4[c.id] === c.correct) b4Score += 2; });
+      }
+      const total24 = b1Score + b2Score + b3Score + b4Score;
+      const grade12 = total24 === 0 ? 1 : Math.ceil(total24 / 2);
+      const lvl = getLevelLabel(grade12);
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-gradient-to-r from-slate-900 via-amber-950 to-teal-950 text-white rounded-2xl p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-200 text-xs font-bold">Фінальний квест • Підсумкова робота • 24 бали → 1–12</span>
+              <h2 class="text-lg sm:text-xl font-extrabold mt-1">Первісність та Стародавній Єгипет (§ 1–9)</h2>
+              <p class="text-xs text-amber-100/90 mt-0.5">4 когнітивні блоки + самооцінка. Після перевірки відкриються історичні інсайти.</p>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <div class="inline-flex rounded-xl bg-white/10 p-1">
+                <button type="button" data-sum-variant="1" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${vNum === 1 ? 'bg-amber-400 text-slate-950' : 'text-amber-100 hover:bg-white/10'}">Варіант 1</button>
+                <button type="button" data-sum-variant="2" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${vNum === 2 ? 'bg-amber-400 text-slate-950' : 'text-amber-100 hover:bg-white/10'}">Варіант 2</button>
+              </div>
+              <button data-goto="hub" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">На карту</button>
+            </div>
+          </div>
+
+          <!-- БЛОК 1 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 1. Радар понять</h3>
+                <p class="text-xs text-slate-500">Добери точний термін до кожної ситуації (2 слова у списку зайві).</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b1Score + ' / 6 б.' : '6 балів'}</span>
+            </div>
+            <div class="space-y-3">
+              ${v.block1Items.map((it, idx) => {
+                const val = s.sumB1[idx] || '';
+                const ok = checked && val === it.answer;
+                return `
+                  <div class="p-3.5 rounded-xl border ${checked ? (ok ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-slate-50/50'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex-1">
+                      <p class="text-xs sm:text-sm text-slate-800 font-medium"><strong>${idx + 1}.</strong> ${it.situation}</p>
+                      ${showKey ? `<p class="text-[11px] font-bold text-amber-700 mt-1">Ключ: ${it.answer}</p>` : ''}
+                      ${checked ? `<p class="text-[11px] mt-1 ${ok ? 'text-emerald-800' : 'text-rose-800'}"><strong>${ok ? '✓ Правильно!' : 'Правильно: ' + it.answer + '.'}</strong> ${it.insight}</p>` : ''}
+                    </div>
+                    <select ${checked ? 'disabled' : ''} data-sum-b1="${idx}" class="sm:w-52 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                      <option value="">— Обери термін —</option>
+                      ${v.block1Terms.map(t => `<option value="${t}" ${val === t ? 'selected' : ''}>${t}</option>`).join('')}
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 2 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 2. Ефект доміно (Лінія часу)</h3>
+                <p class="text-xs text-slate-500">Розташуй етапи від найдавнішого (1) до найпізнішого (6) кнопками Вгору / Вниз.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b2Score + ' / 6 б.' : '6 балів'}</span>
+            </div>
+            <div class="space-y-2">
+              ${s.sumB2Order.map((id, idx) => {
+                const item = v.block2Correct.find(x => x.id === id);
+                const correctPos = v.block2Correct.findIndex(x => x.id === id);
+                const isExact = checked && correctPos === idx;
+                return `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${checked ? (isExact ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-white'}">
+                    <div class="flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-lg bg-amber-700 text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <div>
+                        <p class="text-xs sm:text-sm font-medium text-slate-800">${item ? item.label : ''}</p>
+                        ${showKey || (checked && !isExact) ? `<p class="text-[11px] font-semibold text-amber-700">Правильна позиція: №${correctPos + 1}</p>` : ''}
+                      </div>
+                    </div>
+                    ${!checked ? `
+                      <div class="flex items-center gap-1 shrink-0 no-print">
+                        <button type="button" data-sum-b2-move="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''}
+                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Вгору">
+                          <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" data-sum-b2-move="${idx}" data-dir="1" ${idx === s.sumB2Order.length - 1 ? 'disabled' : ''}
+                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Вниз">
+                          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 3 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 3. Фактчекінг (рівно 4 фейки)</h3>
+                <p class="text-xs text-slate-500">1 бал за виявлення фейку + 1 бал за правильне виправлення.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg ${selectedFakeCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} text-xs font-bold">
+                  Фейків: ${selectedFakeCount} / 4
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b3Score + ' / 8 б.' : '8 балів'}</span>
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${v.block3Items.map((it, idx) => {
+                const marked = !!s.sumB3Fakes[it.id];
+                const chosenFix = s.sumB3Fixes[it.id];
+                return `
+                  <div class="p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                      <div class="flex-1">
+                        <p class="text-xs sm:text-sm font-medium text-slate-800"><strong>${idx + 1}.</strong> ${it.text}</p>
+                        ${showKey ? `<p class="text-[11px] font-bold text-amber-700 mt-1">Ключ: ${it.isFake ? 'ФЕЙК → ' + it.fixes[it.correctFix] : 'ПРАВДА'}</p>` : ''}
+                      </div>
+                      <button type="button" ${checked ? 'disabled' : ''} data-sum-b3-toggle="${it.id}"
+                        class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${marked ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-rose-50'}">
+                        ${marked ? '🚩 Фейк' : 'Позначити фейк'}
+                      </button>
+                    </div>
+                    ${marked ? `
+                      <div class="pl-2 border-l-2 border-rose-300 space-y-1.5">
+                        ${it.fixes.map((fx, fIdx) => {
+                          const sel = chosenFix === fIdx;
+                          let fCls = 'border-slate-200 hover:border-amber-400 text-slate-700';
+                          if (sel && !checked) fCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold';
+                          if (checked && it.isFake && fIdx === it.correctFix) fCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                          if (checked && sel && (!it.isFake || fIdx !== it.correctFix)) fCls = 'border-rose-500 bg-rose-100 text-rose-950';
+                          return `
+                            <button type="button" ${checked ? 'disabled' : ''} data-sum-b3-fix-id="${it.id}" data-sum-b3-fix-idx="${fIdx}"
+                              class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${fCls}">
+                              ${fx}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                    ${checked ? `<p class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg">${it.insight}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 4 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 4. Кабінет дослідника (Високий рівень)</h3>
+                <p class="text-xs text-slate-500">2 проблемні ситуації по 2 бали кожна.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b4Score + ' / 4 б.' : '4 бали'}</span>
+            </div>
+            <div class="space-y-4">
+              ${v.block4Cases.map((c, idx) => {
+                const chosen = s.sumB4[c.id];
+                return `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <h4 class="text-sm font-bold text-slate-900">${idx + 1}. ${c.title}</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.prompt}</p>
+                    <div class="space-y-1.5">
+                      ${c.options.map((opt, oIdx) => {
+                        const sel = chosen === oIdx;
+                        let cls = 'bg-white border-slate-200 hover:border-teal-400 text-slate-700';
+                        if (sel && !checked) cls = 'border-teal-600 bg-teal-50 text-teal-950 font-semibold';
+                        if (checked && oIdx === c.correct) cls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                        if (checked && sel && oIdx !== c.correct) cls = 'border-rose-500 bg-rose-100 text-rose-950';
+                        if (showKey && !checked && oIdx === c.correct) cls += ' ring-2 ring-amber-400';
+                        return `
+                          <button type="button" ${checked ? 'disabled' : ''} data-sum-b4-id="${c.id}" data-sum-b4-idx="${oIdx}"
+                            class="w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">
+                            ${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                    ${checked ? `<p class="text-xs text-teal-900 bg-teal-50 p-2.5 rounded-lg"><strong>💡 Інсайт:</strong> ${c.insight}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 5 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Блок 5. Самооцінка (напиши або надиктуй голосом 🎙️ — не знижує оцінку)</h3>
+            <div class="flex gap-2">
+              <input id="sum-reflection-input" type="text" value="${(s.sumReflection || '').replace(/"/g, '&quot;')}"
+                placeholder="Одне відкриття або запитання після цієї експедиції..."
+                class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button type="button" data-voice-target="sum-reflection-input" title="Надиктувати голосом (українською)"
+                class="px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="mic" class="w-4 h-4"></i> Голосом
+              </button>
+            </div>
+          </section>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex justify-end no-print">
+              <button id="btn-check-summative" type="button" class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-md transition">
+                Завершити і перевірити Фінальний квест
+              </button>
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl border-2 border-amber-500/40 p-6 shadow-md space-y-4 print-card fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Підсумкова картка І семестру (6 клас) • ${v.title}</p>
+                  <h3 class="text-xl font-extrabold text-slate-900">${state.studentName || 'Учень'} (${state.studentClass})</h3>
+                  <p class="text-xs text-slate-500">Тестовий бал: <strong>${total24} / 24</strong> (Б1: ${b1Score}/6 • Б2: ${b2Score}/6 • Б3: ${b3Score}/8 • Б4: ${b4Score}/4)</p>
+                </div>
+                <div class="text-right">
+                  <div class="text-4xl font-extrabold text-amber-800">${grade12} <span class="text-base font-semibold text-slate-400">/ 12</span></div>
+                  <span class="inline-block mt-1 px-3 py-0.5 rounded-full text-xs font-bold border ${lvl.cls}">${lvl.label}</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+                <button data-send-track="summative" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+                  <i data-lucide="send" class="w-4 h-4"></i> ${state.results.summative && state.results.summative.sent ? 'Надіслати повторно в таблицю' : 'Надіслати вчителю в Google Таблицю'}
+                </button>
+                <div class="flex gap-2">
+                  <button data-copy-track="summative" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати звіт
+                  </button>
+                  <button id="btn-print-card" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ЛОГІКА ПЕРЕВІРКИ, НАВІГАЦІЇ ТА ГОЛОСУ
+    // =========================================================================
+    function switchView(newView) {
+      state.view = newView;
+      if (newView !== 'hub') startTrackTimer();
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.view === newView) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-700', 'hover:bg-amber-50');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-700', 'hover:bg-amber-50');
+        }
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildTextReport(trackKey) {
+      const r = state.results[trackKey];
+      if (!r) return '';
+      return [
+        `🏺 6 клас • ДІС (§ 1–9)`,
+        `👤 Учень: ${state.studentName || 'Не вказано'} (${state.studentClass})`,
+        `📌 Робота: ${r.trackTitle}`,
+        `🎯 Група результатів: ${r.resultGroup}`,
+        `⭐ Оцінка: ${r.grade12} / 12 (${r.rawScore})`,
+        r.bonus ? `✨ Формувальний бонус: +${r.bonus} бал` : null,
+        `⏱ Час: ${r.durationSec} сек | Ризик: ${r.riskFlag}`,
+        r.reflection ? `💬 Рефлексія: ${r.reflection}` : null
+      ].filter(Boolean).join('\n');
+    }
+
+    function finalizeTrackResult(trackKey, payloadMeta) {
+      const durationSec = getElapsedSec();
+      const tabSwitches = state.session.tabSwitches;
+      const riskFlag = computeRiskFlag(durationSec, tabSwitches);
+
+      const prev = state.results[trackKey];
+      let finalGrade = payloadMeta.rawGrade12;
+      let bonus = 0;
+
+      if (payloadMeta.attempt === 2) {
+        const prevGrade = prev ? (prev.attempt1Grade || prev.grade12) : 0;
+        if (payloadMeta.rawGrade12 > prevGrade || payloadMeta.rawGrade12 >= 10) {
+          bonus = 1;
+          finalGrade = Math.min(12, Math.max(payloadMeta.rawGrade12 + bonus, prevGrade));
+        } else {
+          finalGrade = Math.max(payloadMeta.rawGrade12, prevGrade);
+        }
+      }
+
+      if (finalGrade >= 10 && typeof window.confetti === 'function') {
+        try { window.confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } }); } catch (e) {}
+      }
+
+      state.results[trackKey] = {
+        trackTitle: payloadMeta.trackTitle,
+        resultGroup: payloadMeta.resultGroup,
+        attemptInfo: payloadMeta.attemptInfo,
+        rawScore: payloadMeta.rawScore,
+        attempt1Grade: payloadMeta.attempt === 1 ? payloadMeta.rawGrade12 : (prev ? prev.attempt1Grade : payloadMeta.rawGrade12),
+        bonus,
+        grade12: finalGrade,
+        durationSec,
+        tabSwitches,
+        riskFlag,
+        reflection: payloadMeta.reflection || '',
+        sent: false
+      };
+      saveState();
+
+      if ((state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim()) {
+        const res = state.results[trackKey];
+        sendToGoogleSheets({
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          trackTitle: res.trackTitle,
+          resultGroup: res.resultGroup,
+          attemptInfo: res.attemptInfo,
+          rawScore: res.rawScore,
+          formativeBonus: res.bonus,
+          grade12: res.grade12,
+          durationSec: res.durationSec,
+          tabSwitches: res.tabSwitches,
+          riskFlag: res.riskFlag,
+          reflection: res.reflection
+        }, trackKey);
+      }
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (state.view === 'hub') root.innerHTML = renderHub();
+      else if (state.view === 'track1') root.innerHTML = renderTrack1();
+      else if (state.view === 'track2') root.innerHTML = renderTrack2();
+      else if (state.view === 'track3') root.innerHTML = renderTrack3();
+      else if (state.view === 'summative') root.innerHTML = renderSummative();
+
+      const footerStatus = document.getElementById('footer-gas-status');
+      if (footerStatus && (state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim()) {
+        footerStatus.className = 'text-emerald-700 font-semibold';
+        footerStatus.textContent = '✓ Google Таблиця (6 клас) підключена • Оцінювання 1–12';
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.goto));
+      });
+
+      document.querySelectorAll('[data-t1-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track1Answers[parseInt(btn.dataset.t1Q, 10)] = parseInt(btn.dataset.t1O, 10);
+          render();
+        });
+      });
+      const btnCheckT1 = document.getElementById('btn-check-t1');
+      if (btnCheckT1) {
+        btnCheckT1.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const qs = TRACK1_SETS[state.session.track1Attempt];
+          if (Object.keys(state.session.track1Answers).length < qs.length) {
+            showToast('Дайте відповідь на всі 10 запитань перед перевіркою!', 'warn');
+            return;
+          }
+          let corr = 0;
+          qs.forEach((it, i) => { if (state.session.track1Answers[i] === it.correct) corr++; });
+          const rawGrade12 = Math.max(1, Math.min(12, Math.round((corr / qs.length) * 11) + (corr === qs.length ? 1 : 0)));
+          state.session.track1Checked = true;
+          finalizeTrackResult('track1', {
+            trackTitle: 'Місія 1: Час, первісність і Єгипет (§ 1–9)',
+            resultGroup: 'ГР1 (Час і простір)',
+            attempt: state.session.track1Attempt,
+            attemptInfo: `Спроба ${state.session.track1Attempt}`,
+            rawScore: `${corr}/${qs.length}`,
+            rawGrade12,
+            reflection: state.session.track1Reflection
+          });
+          showToast(state.session.track1Attempt === 1 ? 'Спробу 1 перевірено! Переглянь підказки або покращ бал у Спробі 2.' : 'Спробу 2 зараховано з формувальним бонусом!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-t2-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.t2Toggle;
+          const marked = !!state.session.track2Fakes[id];
+          const count = Object.values(state.session.track2Fakes).filter(Boolean).length;
+          if (!marked && count >= 4) {
+            showToast('Можна позначити рівно 4 фейки! Спочатку зніміть позначку з іншого твердження.', 'warn');
+            return;
+          }
+          state.session.track2Fakes[id] = !marked;
+          if (!state.session.track2Fakes[id]) delete state.session.track2Fixes[id];
+          render();
+        });
+      });
+      document.querySelectorAll('[data-t2-fix-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track2Fixes[btn.dataset.t2FixId] = parseInt(btn.dataset.t2FixIdx, 10);
+          render();
+        });
+      });
+      const btnCheckT2 = document.getElementById('btn-check-t2');
+      if (btnCheckT2) {
+        btnCheckT2.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const count = Object.values(state.session.track2Fakes).filter(Boolean).length;
+          if (count !== 4) {
+            showToast('Позначте рівно 4 фейкові твердження та оберіть виправлення!', 'warn');
+            return;
+          }
+          const items = TRACK2_SETS[state.session.track2Attempt];
+          let pts = 0;
+          items.forEach(it => {
+            if (it.isFake && state.session.track2Fakes[it.id]) {
+              pts++;
+              if (state.session.track2Fixes[it.id] === it.correctFix) pts++;
+            }
+          });
+          const rawGrade12 = pts === 0 ? 1 : Math.min(12, Math.round((pts / 8) * 12));
+          state.session.track2Checked = true;
+          finalizeTrackResult('track2', {
+            trackTitle: 'Місія 2: Археолог-детектив (§ 1–9)',
+            resultGroup: 'ГР2 (Робота з інформацією)',
+            attempt: state.session.track2Attempt,
+            attemptInfo: `Спроба ${state.session.track2Attempt}`,
+            rawScore: `${pts}/8`,
+            rawGrade12,
+            reflection: state.session.track2Reflection
+          });
+          showToast('Фактчекінг перевірено!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-t3-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track3Answers[btn.dataset.t3Key] = parseInt(btn.dataset.t3O, 10);
+          render();
+        });
+      });
+      const btnCheckT3 = document.getElementById('btn-check-t3');
+      if (btnCheckT3) {
+        btnCheckT3.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          let totalQ = 0, corr = 0;
+          TRACK3_CASES.forEach(c => {
+            c.questions.forEach((q, qIdx) => {
+              totalQ++;
+              if (state.session.track3Answers[`${c.id}_${qIdx}`] === q.correct) corr++;
+            });
+          });
+          if (Object.keys(state.session.track3Answers).length < totalQ) {
+            showToast('Дайте відповіді на всі 8 запитань у 4 кейсах!', 'warn');
+            return;
+          }
+          const rawGrade12 = corr === 0 ? 1 : Math.min(12, Math.round((corr / totalQ) * 12));
+          state.session.track3Checked = true;
+          finalizeTrackResult('track3', {
+            trackTitle: 'Місія 3: Кейси давніх цивілізацій',
+            resultGroup: 'ГР3 (Аналіз суспільства та спадщини)',
+            attempt: 1,
+            attemptInfo: 'Залікова',
+            rawScore: `${corr}/${totalQ}`,
+            rawGrade12,
+            reflection: state.session.track3Reflection
+          });
+          showToast('Кейси перевірено!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-retry-a2]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.retryA2;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (tk === 'track1') {
+            state.session.track1Reflection = reflEl ? reflEl.value.trim() : '';
+            state.session.track1Attempt = 2;
+            state.session.track1Answers = {};
+            state.session.track1Checked = false;
+          } else if (tk === 'track2') {
+            state.session.track2Reflection = reflEl ? reflEl.value.trim() : '';
+            state.session.track2Attempt = 2;
+            state.session.track2Fakes = {};
+            state.session.track2Fixes = {};
+            state.session.track2Checked = false;
+          }
+          startTrackTimer();
+          showToast('Відкрито Спробу 2 (новий варіант). Покращення результату дає +1 формувальний бонус!', 'info');
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-sum-variant]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = parseInt(btn.dataset.sumVariant, 10);
+          state.session.summativeVariant = v;
+          state.session.sumB1 = {};
+          state.session.sumB2Order = [...SUMMATIVE_VARIANTS[v].block2InitialOrder];
+          state.session.sumB3Fakes = {};
+          state.session.sumB3Fixes = {};
+          state.session.sumB4 = {};
+          state.session.sumChecked = false;
+          startTrackTimer();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b1]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          state.session.sumB1[parseInt(sel.dataset.sumB1, 10)] = sel.value;
+        });
+      });
+      document.querySelectorAll('[data-sum-b2-move]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.sumB2Move, 10);
+          const dir = parseInt(btn.dataset.dir, 10);
+          const target = idx + dir;
+          const arr = state.session.sumB2Order;
+          if (target >= 0 && target < arr.length) {
+            [arr[idx], arr[target]] = [arr[target], arr[idx]];
+            render();
+          }
+        });
+      });
+      document.querySelectorAll('[data-sum-b3-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.sumB3Toggle;
+          const marked = !!state.session.sumB3Fakes[id];
+          const count = Object.values(state.session.sumB3Fakes).filter(Boolean).length;
+          if (!marked && count >= 4) {
+            showToast('Ліміт: можна позначити рівно 4 фейки!', 'warn');
+            return;
+          }
+          state.session.sumB3Fakes[id] = !marked;
+          if (!state.session.sumB3Fakes[id]) delete state.session.sumB3Fixes[id];
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b3-fix-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.sumB3Fixes[btn.dataset.sumB3FixId] = parseInt(btn.dataset.sumB3FixIdx, 10);
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b4-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.sumB4[btn.dataset.sumB4Id] = parseInt(btn.dataset.sumB4Idx, 10);
+          render();
+        });
+      });
+      const sumRefl = document.getElementById('sum-reflection-input');
+      if (sumRefl) {
+        sumRefl.addEventListener('input', () => { state.session.sumReflection = sumRefl.value; });
+      }
+      const btnCheckSum = document.getElementById('btn-check-summative');
+      if (btnCheckSum) {
+        btnCheckSum.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const v = SUMMATIVE_VARIANTS[state.session.summativeVariant];
+          let b1 = 0, b2 = 0, b3 = 0, b4 = 0;
+          v.block1Items.forEach((it, idx) => { if (state.session.sumB1[idx] === it.answer) b1++; });
+          v.block2Correct.forEach((it, idx) => { if (state.session.sumB2Order[idx] === it.id) b2++; });
+          v.block3Items.forEach(it => {
+            if (it.isFake && state.session.sumB3Fakes[it.id]) {
+              b3++;
+              if (state.session.sumB3Fixes[it.id] === it.correctFix) b3++;
+            }
+          });
+          v.block4Cases.forEach(c => { if (state.session.sumB4[c.id] === c.correct) b4 += 2; });
+          const total24 = b1 + b2 + b3 + b4;
+          const grade12 = total24 === 0 ? 1 : Math.ceil(total24 / 2);
+          state.session.sumChecked = true;
+          finalizeTrackResult('summative', {
+            trackTitle: 'Фінальний квест: Підсумкова (§ 1–9)',
+            resultGroup: 'ГР1–ГР3 (Комплексна)',
+            attempt: 1,
+            attemptInfo: `Варіант ${state.session.summativeVariant}`,
+            rawScore: `${total24}/24`,
+            rawGrade12: grade12,
+            reflection: state.session.sumReflection
+          });
+          showToast(`Фінальний квест перевірено! Оцінка: ${grade12} / 12 балів.`, 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-send-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.sendTrack;
+          const res = state.results[tk];
+          if (!res) return;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (reflEl) { res.reflection = reflEl.value.trim(); saveState(); }
+          sendToGoogleSheets({
+            studentName: state.studentName,
+            studentClass: state.studentClass,
+            trackTitle: res.trackTitle,
+            resultGroup: res.resultGroup,
+            attemptInfo: res.attemptInfo,
+            rawScore: res.rawScore,
+            formativeBonus: res.bonus || 0,
+            grade12: res.grade12,
+            durationSec: res.durationSec,
+            tabSwitches: res.tabSwitches,
+            riskFlag: res.riskFlag,
+            reflection: res.reflection
+          }, tk);
+        });
+      });
+
+      document.querySelectorAll('[data-copy-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.copyTrack;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (reflEl && state.results[tk]) { state.results[tk].reflection = reflEl.value.trim(); saveState(); }
+          copyText(buildTextReport(tk), 'Текстовий звіт скопійовано! Вставте у Viber або Classroom.');
+        });
+      });
+
+      const btnCopyPortfolio = document.getElementById('btn-copy-portfolio');
+      if (btnCopyPortfolio) {
+        btnCopyPortfolio.addEventListener('click', () => {
+          const lines = [
+            `🏺 Зведений звіт • 6 клас ДІС (§ 1–9)`,
+            `👤 ${state.studentName || 'Учень'} (${state.studentClass})`,
+            ...['track1', 'track2', 'track3', 'summative'].filter(k => state.results[k]).map(k => {
+              const x = state.results[k];
+              return `• ${x.trackTitle}: ${x.grade12}/12 (${x.rawScore})`;
+            })
+          ];
+          copyText(lines.join('\n'), 'Зведений звіт скопійовано!');
+        });
+      }
+
+      const btnPrint = document.getElementById('btn-print-card') || document.getElementById('btn-print-page');
+      if (btnPrint) btnPrint.addEventListener('click', () => window.print());
+
+      document.querySelectorAll('[data-voice-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) {
+            showToast('Ваш браузер не підтримує голосовий ввід. Спробуйте Chrome або введіть текст вручну.', 'warn');
+            return;
+          }
+          const targetInput = document.getElementById(btn.dataset.voiceTarget);
+          if (!targetInput) return;
+          try {
+            const rec = new SpeechRec();
+            rec.lang = 'uk-UA';
+            rec.interimResults = false;
+            rec.maxAlternatives = 1;
+            btn.classList.add('mic-recording', 'bg-rose-600');
+            showToast('🎙️ Слухаю... Говоріть українською!', 'info');
+            rec.onresult = (event) => {
+              const spoken = event.results[0][0].transcript;
+              targetInput.value = targetInput.value ? (targetInput.value + ' ' + spoken) : spoken;
+              targetInput.dispatchEvent(new Event('input'));
+              showToast('Голос розпізнано!', 'success');
+            };
+            rec.onerror = () => showToast('Не вдалося розпізнати голос. Перевірте дозвіл мікрофона.', 'warn');
+            rec.onend = () => btn.classList.remove('mic-recording', 'bg-rose-600');
+            rec.start();
+          } catch (e) {
+            btn.classList.remove('mic-recording', 'bg-rose-600');
+            showToast('Доступ до мікрофона обмежено в цьому режимі перегляду.', 'warn');
+          }
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+
+      const nameInput = document.getElementById('student-name');
+      const classSelect = document.getElementById('student-class');
+      nameInput.value = state.studentName;
+      classSelect.value = state.studentClass;
+
+      nameInput.addEventListener('input', () => { state.studentName = nameInput.value; saveState(); });
+      classSelect.addEventListener('change', () => { state.studentClass = classSelect.value; saveState(); });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      const modalScale = document.getElementById('modal-scale');
+      document.getElementById('btn-open-scale').addEventListener('click', () => modalScale.classList.remove('hidden'));
+      document.getElementById('btn-close-scale').addEventListener('click', () => modalScale.classList.add('hidden'));
+      modalScale.addEventListener('click', (e) => { if (e.target === modalScale) modalScale.classList.add('hidden'); });
+
+      const modalTeacher = document.getElementById('modal-teacher');
+      const pinGate = document.getElementById('teacher-pin-gate');
+      const teacherPanel = document.getElementById('teacher-panel');
+      const pinInput = document.getElementById('teacher-pin-input');
+      const pinError = document.getElementById('pin-error');
+      const gasCodePre = document.getElementById('gas-code-preview');
+      const gasUrlInput = document.getElementById('gas-url-input');
+      const toggleKeys = document.getElementById('toggle-show-keys');
+
+      gasCodePre.textContent = GAS_CODE_TEMPLATE;
+      gasUrlInput.value = state.gasUrl;
+
+      document.getElementById('btn-open-teacher').addEventListener('click', () => {
+        modalTeacher.classList.remove('hidden');
+        if (state.teacherMode) {
+          pinGate.classList.add('hidden');
+          teacherPanel.classList.remove('hidden');
+        } else {
+          pinGate.classList.remove('hidden');
+          teacherPanel.classList.add('hidden');
+          pinInput.value = '';
+          pinError.classList.add('hidden');
+          setTimeout(() => pinInput.focus(), 50);
+        }
+      });
+      document.getElementById('btn-close-teacher').addEventListener('click', () => modalTeacher.classList.add('hidden'));
+      modalTeacher.addEventListener('click', (e) => { if (e.target === modalTeacher) modalTeacher.classList.add('hidden'); });
+
+      document.getElementById('btn-verify-pin').addEventListener('click', () => {
+        if (pinInput.value.trim() === TEACHER_PIN) {
+          state.teacherMode = true;
+          pinGate.classList.add('hidden');
+          teacherPanel.classList.remove('hidden');
+          document.getElementById('teacher-badge').classList.remove('hidden');
+          showToast('Режим учителя активовано!', 'success');
+          render();
+        } else {
+          pinError.classList.remove('hidden');
+        }
+      });
+
+      toggleKeys.addEventListener('change', () => { state.showKeys = toggleKeys.checked; render(); });
+
+      document.getElementById('btn-save-gas-url').addEventListener('click', () => {
+        state.gasUrl = gasUrlInput.value.trim() || DEFAULT_GOOGLE_SCRIPT_URL;
+        saveState();
+        showToast('URL Google Apps Script збережено у цьому браузері!', 'success');
+        render();
+      });
+
+      document.getElementById('btn-copy-gas-code').addEventListener('click', () => {
+        copyText(GAS_CODE_TEMPLATE, 'Код Google Apps Script (6 клас) скопійовано!');
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        state.results = { track1: null, track2: null, track3: null, summative: null };
+        saveState();
+        showToast('Локальний прогрес очищено.', 'info');
+        render();
+      });
+
+      document.getElementById('btn-logout-teacher').addEventListener('click', () => {
+        state.teacherMode = false;
+        state.showKeys = false;
+        toggleKeys.checked = false;
+        document.getElementById('teacher-badge').classList.add('hidden');
+        modalTeacher.classList.add('hidden');
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>
