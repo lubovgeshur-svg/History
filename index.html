@@ -11,7 +11,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top left, #eef2ff 0%, #fffbeb 48%, #ecfdf5 100%);
+      background: radial-gradient(circle at top left, #eef2ff 0%, #fffbeb 48%, #ecfeff 100%);
       color: #0f172a;
     }
     .quest-card {
@@ -32,7 +32,7 @@
   <header class="bg-slate-900 text-white shadow-lg">
     <div class="max-w-6xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-amber-500 to-emerald-600 flex items-center justify-center shadow-inner shrink-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-amber-500 to-teal-500 flex items-center justify-center shadow-inner shrink-0">
           <i data-lucide="compass" class="w-6 h-6 text-white"></i>
         </div>
         <div>
@@ -40,7 +40,7 @@
             Історичні квести • І семестр
           </h1>
           <p class="text-xs text-slate-300">
-            Обери свій клас і предмет, пройди місії та отримай оцінки автоматично
+            Обери свій клас і предмет, пройди місії та збережи або надішли результат учителю
           </p>
         </div>
       </div>
@@ -52,8 +52,8 @@
   </header>
 
   <!-- Main -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 sm:py-10 flex flex-col justify-center">
-    <div class="text-center max-w-2xl mx-auto mb-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 sm:py-9 flex flex-col justify-center">
+    <div class="text-center max-w-2xl mx-auto mb-6">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm mb-3">
         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
         Історія та суспільство • 5–8 класи НУШ
@@ -62,11 +62,23 @@
         Обери свій клас і предмет
       </h2>
       <p class="text-sm sm:text-base text-slate-600">
-        Натисни на потрібну картку, введи прізвище та ім’я — результати автоматично надійдуть учителю.
+        Натисни на потрібну картку, введи прізвище та ім’я, пройди місії й обов’язково підтверди результат учителю.
       </p>
     </div>
 
-    <!-- Class & Subject Cards Grid -->
+    <!-- Mandatory Viber / Screenshot Banner -->
+    <div class="mb-7 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border-2 border-amber-300 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3 text-xs sm:text-sm text-amber-950 leading-relaxed">
+        <span class="text-xl shrink-0">📸</span>
+        <p>
+          <strong class="font-extrabold text-amber-900">ОБОВ’ЯЗКОВО для всіх учнів!</strong>
+          Після завершення місії <strong>зроби скріншот екрана з оцінкою</strong> або скопіюй текстовий звіт і <strong>надішли його вчителю у Viber</strong> (навіть якщо результат уже надіслано в таблицю).
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Class & Subject Cards Grid (3x2 balanced) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
       <!-- 5 Grade Card: DIS -->
@@ -219,10 +231,71 @@
         </div>
       </a>
 
+      <!-- 8 Grade Card: World History -->
+      <a href="./8klas_vsesvitnya_kvest.html"
+         class="quest-card group flex flex-col bg-white rounded-3xl border-2 border-cyan-100 hover:border-cyan-500 p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-cyan-800 via-teal-600 to-amber-600"></div>
+
+        <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-800 to-amber-700 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="compass" class="w-6 h-6"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-900 text-xs font-bold border border-cyan-200">
+            8 клас • Вступ, § 1–10
+          </span>
+        </div>
+
+        <div class="text-xs font-bold uppercase tracking-wider text-cyan-800 mb-1">
+          Всесвітня історія
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-cyan-800 transition">
+          Епоха відкриттів
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+          Доколумбова Америка, ВГВ, Відродження, Реформація, бароко, абсолютизм Франції та Нідерланди. 3 місії + фінал.
+        </p>
+
+        <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-800 via-teal-700 to-amber-700 group-hover:from-cyan-900 group-hover:to-amber-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <span>8 клас • Всесвітня історія</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+        </div>
+      </a>
+
+      <!-- 9 Grade Card: History of Ukraine -->
+      <a href="./9klas_istoriya_ukrainy_kvest.html"
+         class="quest-card group flex flex-col bg-white rounded-3xl border-2 border-indigo-100 hover:border-indigo-500 p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-900 via-rose-800 to-amber-600"></div>
+
+        <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-900 to-rose-800 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="landmark" class="w-6 h-6"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-900 text-xs font-bold border border-indigo-200">
+            9 клас • § 1–12
+          </span>
+        </div>
+
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+          Історія України • НУШ
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-indigo-900 transition">
+          Довге ХІХ століття
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+          Українські землі у складі двох імперій, модернізація, Кирило-Мефодіївське братство, «Руська трійця», «Весна народів» 1848–1849 рр.
+        </p>
+
+        <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-900 via-rose-800 to-amber-700 group-hover:from-indigo-950 group-hover:to-amber-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <span>9 клас • Історія України</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+        </div>
+      </a>
+
+
     </div>
 
     <!-- Tip Box -->
-    <div class="mt-8 bg-white/85 border border-slate-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-slate-600 shadow-sm">
+    <div class="mt-7 bg-white/85 border border-slate-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-slate-600 shadow-sm">
       <i data-lucide="info" class="w-5 h-5 text-indigo-500 shrink-0 mt-0.5"></i>
       <p>
         <strong class="text-slate-800">Підказка для учнів:</strong> у Місіях 1 і 2 є <strong>2 спроби</strong> — після першої спроби ти отримаєш підказки за параграфами й зможеш покращити оцінку, отримавши <strong>+1 формувальний бонус</strong>.
@@ -233,7 +306,7 @@
   <!-- Footer -->
   <footer class="py-4 text-center text-xs text-slate-500 border-t border-slate-200/70 bg-white/60">
     <div class="max-w-6xl mx-auto px-4">
-      Інтерактивний портал квестів • 5–8 класи • Автоматичне збереження результатів у Google Таблицю
+      Інтерактивний портал квестів • 5–9 класи • Звіт у Google Таблицю або скріншот / текстовий звіт у Viber вчителю
     </div>
   </footer>
 

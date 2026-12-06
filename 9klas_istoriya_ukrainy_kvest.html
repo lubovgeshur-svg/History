@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e1b4b'/%3E%3Cstop offset='55%25' stop-color='%23881337'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 46h32v4H16zM20 26h4v18h-4zM30 26h4v18h-4zM40 26h4v18h-4zM16 24l16-10 16 10z' fill='%23fef3c7'/%3E%3Ccircle cx='32' cy='19' r='2.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <title>Довге ХІХ століття • 9 клас • Історія України (НУШ, § 1–12)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #fdf8f6 52%, #fffbeb 100%);
+      color: #0f172a;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #164e63 0%, #c2410c 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(22, 78, 99, 0.30);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mic-recording {
+      animation: pulseMic 1s infinite;
+    }
+    @keyframes pulseMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-cyan-900 via-teal-800 to-amber-700 text-white shadow-lg no-print">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/35 flex items-center justify-center text-amber-100 shrink-0 shadow-inner">
+          <i data-lucide="compass" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight">
+            Історія України • 9 клас • Довге ХІХ століття
+          </h1>
+          <p class="text-xs text-amber-100">
+            НУШ • Вступ (§ 1–2), Розділ 1 (§ 3–8), Розділ 2 (§ 9–12): Дві імперії, модернізація, відродження, «Весна народів»
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-open-scale" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-medium transition">
+          <i data-lucide="award" class="w-4 h-4 text-amber-200"></i>
+          <span>Шкала 1–12</span>
+        </button>
+        <button id="btn-open-teacher" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/25 hover:bg-slate-900/40 border border-white/30 text-white text-xs font-medium transition">
+          <i data-lucide="key-round" class="w-4 h-4"></i>
+          <span>Учителю</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Student Identity Bar -->
+  <section class="bg-white border-b border-amber-100 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+        <label for="student-name" class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Дослідник / Дослідниця:</label>
+        <input id="student-name" type="text" placeholder="Прізвище та ім’я (напр. Ткаченко Софія)"
+          class="flex-1 min-w-[200px] max-w-xs px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        <select id="student-class" class="px-2.5 py-1.5 text-sm rounded-lg border border-slate-300 bg-slate-50 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="9 клас (Історія України)" selected>9 клас (Історія України)</option>
+          <option value="9-А (Історія України)">9-А (Історія України)</option>
+          <option value="9-Б (Історія України)">9-Б (Історія України)</option>
+          <option value="9-В (Історія України)">9-В (Історія України)</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-3 text-xs text-slate-600">
+        <span id="teacher-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Режим учителя активний
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 font-medium">
+          <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Дедлайн: 15 грудня
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white/90 border-b border-amber-100 sticky top-0 z-30 backdrop-blur no-print">
+    <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <button data-view="hub" class="nav-btn tab-active px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="map" class="w-4 h-4"></i> Огляд модулів
+      </button>
+      <button data-view="track1" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="hourglass" class="w-4 h-4 text-amber-600"></i> Модуль 1: Час і простір (ГР1)
+      </button>
+      <button data-view="track2" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="search-check" class="w-4 h-4 text-rose-500"></i> Модуль 2: Фактчекінг (ГР2)
+      </button>
+      <button data-view="track3" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="book-open-check" class="w-4 h-4 text-teal-600"></i> Модуль 3: Кейси (ГР3)
+      </button>
+      <button data-view="summative" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="trophy" class="w-4 h-4 text-orange-600"></i> Підсумкова (5 вар.)
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-amber-100 py-4 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-5xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+      <span>Історія України • 9 клас • НУШ (§ 1–12)</span>
+      <span id="footer-gas-status">Формувальне + бальне оцінювання (1–12) • Автозбір у Google Таблицю</span>
+    </div>
+  </footer>
+
+  <!-- Scale Modal -->
+  <div id="modal-scale" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="award" class="w-5 h-5 text-amber-500"></i> Як формується твоя оцінка (1–12)
+        </h2>
+        <button id="btn-close-scale" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-4 text-sm text-slate-700">
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <p class="font-semibold text-amber-900 mb-1">Формувальне оцінювання → Бальне (Місії 1–3)</p>
+          <p class="text-xs leading-relaxed text-amber-900/90">
+            У місіях 1 і 2 ти маєш <strong>2 спроби</strong>. Після <strong>Спроби 1 (тренувальної)</strong> система пояснює помилки та вказує точний параграф підручника. Якщо після короткої рефлексії ти проходиш <strong>Спробу 2 (інший варіант)</strong> і покращуєш результат, у журнал іде найкращий бал + <strong>+1 формувальний бонус</strong> за роботу над помилками (до 12 балів).
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-900 mb-2">Шкала Фінального квесту (24 тестові бали → 1–12):</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200"><strong class="text-rose-800">Початковий (1–3):</strong> 0–6 б.</div>
+            <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200"><strong class="text-amber-800">Середній (4–6):</strong> 7–12 б.</div>
+            <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200"><strong class="text-sky-800">Достатній (7–9):</strong> 13–18 б.</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong class="text-emerald-800">Високий (10–12):</strong> 19–24 б.</div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Формула: кожні 2 тестові бали = +1 бал до оцінки (23–24 б. = 12, 21–22 б. = 11, 19–20 б. = 10 тощо).</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <strong>Групи результатів НУШ:</strong>
+          <ul class="list-disc pl-4 mt-1 space-y-1 text-slate-600">
+            <li><strong>ГР1</strong> — Орієнтується в історичному часі та просторі (Місія 1)</li>
+            <li><strong>ГР2</strong> — Працює з інформацією історичного та суспільствознавчого змісту (Місія 2)</li>
+            <li><strong>ГР3</strong> — Виявляє повагу до спадщини, гідності та аналізує суспільні відносини (Місія 3)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Modal -->
+  <div id="modal-teacher" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="key-round" class="w-5 h-5 text-amber-500"></i> Кабінет учителя (9 клас • Історія України)
+        </h2>
+        <button id="btn-close-teacher" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="teacher-pin-gate" class="space-y-3">
+        <p class="text-sm text-slate-600">Введіть 4-значний PIN-код учителя, щоб відкрити ключі відповідей та налаштування автозбору в Google Таблицю.</p>
+        <div class="flex gap-2">
+          <input id="teacher-pin-input" type="password" maxlength="4" placeholder="PIN-код"
+            class="w-36 px-3 py-2 text-center tracking-widest font-bold text-lg rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <button id="btn-verify-pin" type="button" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition">
+            Увійти
+          </button>
+        </div>
+        <p id="pin-error" class="text-xs text-rose-600 hidden">Неправильний PIN-код. Спробуйте ще раз.</p>
+      </div>
+
+      <!-- Teacher Panel -->
+      <div id="teacher-panel" class="hidden space-y-5">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <div>
+            <p class="text-sm font-bold text-amber-900">Режим підсвічування ключів</p>
+            <p class="text-xs text-amber-800">Показує правильні відповіді у всіх місіях для швидкої перевірки.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input id="toggle-show-keys" type="checkbox" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-amber-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:after:translate-x-full"></div>
+          </label>
+        </div>
+
+        <div class="space-y-2">
+          <label for="gas-url-input" class="block text-sm font-bold text-slate-900">URL вебдодатка Google Apps Script (9 клас • Історія України)</label>
+          <p class="text-xs text-slate-500">Вставте URL розгорнутого скрипту для 9 класу (<code>https://script.google.com/macros/s/.../exec</code>).</p>
+          <div class="flex gap-2">
+            <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="btn-save-gas-url" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+              Зберегти
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-bold text-slate-900">Код Google Apps Script (<code>doPost</code>)</p>
+            <button id="btn-copy-gas-code" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати код
+            </button>
+          </div>
+          <pre id="gas-code-preview" class="p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] overflow-x-auto leading-relaxed max-h-48"></pre>
+          <p class="text-[11px] text-slate-500">
+            Інструкція: відкрийте Google Таблицю для 7 класу → <strong>Розширення → Apps Script</strong> → вставте код → <strong>Розгорнути → Нове розгортання → Вебдодаток</strong> (доступ: <em>Усі</em>) → надішліть URL, щоб вшити його в код.
+          </p>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
+          <button id="btn-reset-demo" type="button" class="text-xs text-rose-600 hover:text-rose-800 font-medium">
+            Очистити локальний прогрес у цьому браузері
+          </button>
+          <button id="btn-logout-teacher" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">
+            Вийти з режиму учителя
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // НАЛАШТУВАННЯ ВЧИТЕЛЯ (URL Google Таблиці для 9 класу підключено)
+    // =========================================================================
+    const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVknwDfPIDuquyqkbHz103PGSBM93IEULX_d1i-W6X1Cew7nA7XbLndQuMpDQRFN9L3w/exec';
+    const TEACHER_PIN = '2026';
+
+    const GAS_CODE_TEMPLATE = `function doPost(e) {
+  try {
+    var sheetName = '9_клас_ІУ_Результати';
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(sheetName);
+    if (!sheet) {
+      sheet = ss.insertSheet(sheetName);
+      sheet.appendRow([
+        'Дата і час', 'ПІБ учня', 'Клас', 'Місія / Робота',
+        'Група результатів', 'Варіант / Спроба', 'Тестовий бал',
+        'Формувальний бонус', 'Оцінка (1–12)', 'Час (сек)',
+        'Перемикань вкладок', 'Маркер ризику', 'Рефлексія учня'
+      ]);
+      sheet.getRange(1, 1, 1, 13).setFontWeight('bold').setBackground('#fef3c7');
+      sheet.setFrozenRows(1);
+    }
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      new Date().toLocaleString('uk-UA'),
+      data.studentName || 'Без імені',
+      data.studentClass || '9 клас (Історія України)',
+      data.trackTitle || '',
+      data.resultGroup || '',
+      data.attemptInfo || '',
+      data.rawScore || '',
+      data.formativeBonus || 0,
+      data.grade12 || '',
+      data.durationSec || 0,
+      data.tabSwitches || 0,
+      data.riskFlag || 'OK',
+      data.reflection || ''
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    // =========================================================================
+    // НАВЧАЛЬНИЙ КОНТЕНТ (Вступ § 1–2, Розділ 1 § 3–8, Розділ 2 § 9–12, О. Пометун та ін., Історія України 9 клас, 2026)
+    // МІСІЯ 1: Орієнтування в часі та просторі (ГР1) — 2 спроби по 10 аналітичних запитань
+    const TRACK1_SETS = {
+      "1": [
+            {
+                  "id": "t1_1_1",
+                  "q": "Які хронологічні межі в сучасній історичній науці охоплює поняття «довге ХІХ століття» в історії України?",
+                  "options": [
+                        "Від кінця XVIII ст. (розподілу українських земель між двома імперіями) до початку Першої світової війни (1914 р.)",
+                        "Рівно від 1 січня 1801 року до 31 грудня 1900 року",
+                        "Від Берестейської унії (1596 р.) до ліквідації Запорозької Січі (1775 р.)",
+                        "Від революції 1848 року до проголошення незалежності України (1991 р.)"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 1, с. 4–5",
+                  "hint": "Історики ведуть відлік від поділів Речі Посполитої та імперського перерозподілу українських земель наприкінці XVIII ст. до 1914 р."
+            },
+            {
+                  "id": "t1_1_2",
+                  "q": "Унаслідок яких подій кінця XVIII ст. Східна Галичина (1772 р.) та Буковина (1775 р.) опинилися у складі Австрійської імперії?",
+                  "options": [
+                        "Першого поділу Речі Посполитої (1772 р.) та австрійсько-османської угоди після російсько-турецької війни (1775 р.)",
+                        "Бухарестського (1812 р.) та Адріанопольського (1829 р.) мирних договорів",
+                        "Другого і третього поділів Речі Посполитої (1793 і 1795 рр.)",
+                        "Рішень Віденського конгресу після поразки Наполеона"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 1, с. 5–6",
+                  "hint": "У 1772 р. Австрія отримала Галичину за Першим поділом Речі Посполитої, а в 1775 р. — Буковину від Османської імперії."
+            },
+            {
+                  "id": "t1_1_3",
+                  "q": "Яку частку української етнічної території на початку ХІХ ст. контролювала Російська імперія та на скільки губерній вона її поділила?",
+                  "options": [
+                        "Близько 80% території (85% українського населення), поділеної на 3 генерал-губернаторства (9 губерній)",
+                        "Близько 15% території, поділеної на 12 округів і дистриктів",
+                        "Рівно 50% території, поділеної на 4 комітати (жупи)",
+                        "Усі 100% українських земель у складі єдиної Гетьманської автономії"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 2, с. 8–10",
+                  "hint": "Наддніпрянщину поділили на Малоросійське, Київське та Новоросійсько-Бессарабське генерал-губернаторства (по 3 губернії в кожному)."
+            },
+            {
+                  "id": "t1_1_4",
+                  "q": "Чим завершився перехід кошового отамана Йосипа Гладкого з частиною козаків Задунайської Січі на бік Росії під час війни 1828–1829 рр.?",
+                  "options": [
+                        "Турецька влада зруйнувала Задунайську Січ, а в Російській імперії створили Дунайське, а згодом Азовське козацьке військо",
+                        "Російський імператор відновив Гетьманщину та Запорозьку Січ на Дніпрі",
+                        "Задунайська Січ отримала повну незалежність у межах Османської імперії",
+                        "Козаків повернули на Правобережжя й наділили дворянськими правами"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 3, с. 21–22",
+                  "hint": "У 1828 р. Й. Гладкий перейшов на бік Росії; османи знищили Задунайську Січ, а переселені козаки сформували Азовське козацьке військо."
+            },
+            {
+                  "id": "t1_1_5",
+                  "q": "Яка подія 1843 року стала символом початку промислового перевороту в українських землях Наддніпрянщини?",
+                  "options": [
+                        "Відкриття фірмою «Брати Яхненки — Симиренко» першого в Україні й імперії парового цукрово-рафінадного заводу",
+                        "Скасування кріпосного права в Російській імперії",
+                        "Заснування першої цехової майстерні у Львові",
+                        "Відкриття першої залізниці між Києвом і Варшавою"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 4–5, с. 29–30",
+                  "hint": "Промисловий переворот — перехід від мануфактури до машинної фабрики з вільнонайманою працею; піонерами стали Яхненки та Симиренки."
+            },
+            {
+                  "id": "t1_1_6",
+                  "q": "Яке історичне значення мав анонімний трактат «Історія Русів», пов’язаний із Новгород-Сіверським автономістським гуртком?",
+                  "options": [
+                        "Він обґрунтував спадкоємність української державності від Русі до козаччини та надихнув покоління діячів національного відродження",
+                        "Це був офіційний указ російського царя про скасування козацького стану",
+                        "Це перший український підручник з агрономії та цукроваріння",
+                        "Це статут масонської ложі у Львові"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 6, с. 36–37",
+                  "hint": "«Історія Русів» подавала історію України до 1769 р. як історію окремого народу з правом на власну державність."
+            },
+            {
+                  "id": "t1_1_7",
+                  "q": "Яку форму державного устрою для слов’янських народів пропонувало Кирило-Мефодіївське братство у «Книзі буття українського народу»?",
+                  "options": [
+                        "Демократичну федерацію вільних і рівноправних слов’янських республік (на зразок США) без кріпацтва й самодержавства",
+                        "Унітарну російську республіку з повною асиміляцією всіх неросійських народів",
+                        "Відновлення абсолютної монархії на чолі з династією Романових",
+                        "Приєднання всіх слов’янських земель до Османської імперії"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 7, с. 44–46",
+                  "hint": "Кирило-мефодіївці (1845–1847) обстоювали рівноправний союз вільних слов’янських республік зі спільним Слов’янським собором."
+            },
+            {
+                  "id": "t1_1_8",
+                  "q": "Чому більшість українських селян Правобережжя НЕ підтримала Польське повстання 1830–1831 рр.?",
+                  "options": [
+                        "Польська шляхта прагнула відновити Річ Посполиту в кордонах 1772 р. і відмовилася ліквідувати кріпацтво та наділити селян землею",
+                        "На Правобережжі на той час кріпосне право вже давно було скасоване",
+                        "Повстання відбувалося виключно на Закарпатті та Буковині",
+                        "Російський імператор роздав українським селянам усі поміщицькі землі"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 8, с. 53–55",
+                  "hint": "Попри гасло «За нашу і вашу свободу!», шляхта не вирішила головного для селян аграрного питання."
+            },
+            {
+                  "id": "t1_1_9",
+                  "q": "Який вплив мали реформи Марії-Терезії та Йосифа II (70–80-ті рр. XVIII ст.) на українське населення Австрійської імперії?",
+                  "options": [
+                        "Обмежили панщину та особисту залежність селян, урівняли в правах Греко-католицьку церкву й відкрили шлях до освіти рідною мовою",
+                        "Повністю заборонили греко-католицькі парафії та запровадили довічну місячину",
+                        "Надали Східній Галичині повну державну незалежність від Відня",
+                        "Перетворили Буковину на центр важкого машинобудування Європи"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 9, с. 59–61",
+                  "hint": "Політика освіченого абсолютизму Габсбургів пом’якшила становище селян і сприяла формуванню освіченого греко-католицького духовенства."
+            },
+            {
+                  "id": "t1_1_10",
+                  "q": "Яка організація, створена 2 травня 1848 р. у Львові під час «Весни народів», стала першою українською легальною політичною організацією?",
+                  "options": [
+                        "Головна Руська Рада (на чолі з єпископом Григорієм Яхимовичем)",
+                        "Кирило-Мефодіївське братство",
+                        "Товариство об’єднаних слов’ян",
+                        "Новгород-Сіверський автономістський гурток"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 12, с. 73–74",
+                  "hint": "Головна Руська Рада видавала першу українську газету «Зоря Галицька» та затвердила синьо-жовтий прапор Галичини."
+            }
+      ],
+      "2": [
+            {
+                  "id": "t1_2_1",
+                  "q": "Яку соціальну групу в умовах колоніальної залежності України історики називають головним рушієм українського національного відродження в ХІХ ст.?",
+                  "options": [
+                        "Освічену інтелігенцію (письменників, учених, учителів, духовенство), а не національну буржуазію",
+                        "Виключно великих поміщиків-землевласників імперії",
+                        "Іноземних банкірів і купців Західної Європи",
+                        "Регулярну армію Російської та Австрійської імперій"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 1, с. 6–7",
+                  "hint": "Через колоніальний характер економіки власний прошарок українських підприємців був слабким, тому ініціативу взяла інтелігенція."
+            },
+            {
+                  "id": "t1_2_2",
+                  "q": "Який статус Одеси, запроваджений 10 травня 1817 р. (і чинний до 1858 р.), перетворив місто на головні торговельні ворота Півдня України?",
+                  "options": [
+                        "Порто-франко — право безмитного ввезення та вивезення товарів",
+                        "Магдебурзьке право з повним підпорядкуванням Речі Посполитій",
+                        "Статус військового поселення, закритого для іноземних суден",
+                        "Центр смуги осілості з забороною морської торгівлі"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 4–5, с. 32–33",
+                  "hint": "Режим порто-франко стимулював стрімкий експорт українського зерна та зростання міжнародної торгівлі в Одесі."
+            },
+            {
+                  "id": "t1_2_3",
+                  "q": "Чим різнилися погляди українських «автономістів» і «консерваторів» напередодні та під час Французько-російської війни 1812 р.?",
+                  "options": [
+                        "Автономісти сподівалися за підтримки Наполеона відновити козацьку автономію, а консерватори залишилися лояльними до російського престолу",
+                        "Автономісти вимагали посилити кріпацтво, а консерватори планували повстання в Парижі",
+                        "Обидві групи спільно підтримали Османську імперію",
+                        "Консерватори заснували Кирило-Мефодіївське братство, а автономісти — Головну Руську Раду"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 3, с. 18–19",
+                  "hint": "Серед автономістів були В. Лукашевич і В. Капніст, серед консерваторів — В. Кочубей; сам же Наполеон насправді планував поділити Україну."
+            },
+            {
+                  "id": "t1_2_4",
+                  "q": "Яка форма експлуатації селян у Наддніпрянщині першої половини ХІХ ст. передбачала цілковите позбавлення селянина землі й щоденну панщину за мізерний продовольчий пайок?",
+                  "options": [
+                        "Місячина",
+                        "Інвентарна реформа",
+                        "Чумацький промисел",
+                        "Порто-франко"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 4–5, с. 25",
+                  "hint": "Місячина була найжорстокішою формою кріпосницької експлуатації, що фактично наближала селян до рабів."
+            },
+            {
+                  "id": "t1_2_5",
+                  "q": "Який університет відкрили в 1805 році і він став першим потужним інтелектуальним центром українського національного відродження на Лівобережжі та Слобожанщині?",
+                  "options": [
+                        "Харківський університет",
+                        "Київський університет Святого Володимира",
+                        "Львівський університет",
+                        "Новоросійський університет в Одесі"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 6, с. 37–39",
+                  "hint": "У Харкові виходили «Украинский вестник» (1816) та альманахи романтиків, тоді як Київський університет відкрили лише в 1834 р."
+            },
+            {
+                  "id": "t1_2_6",
+                  "q": "Як відрізнялися програмні документи декабристів П. Пестеля («Руська правда») та М. Муравйова («Конституція») у питанні майбутнього України?",
+                  "options": [
+                        "П. Пестель бачив Росію унітарною республікою без прав для українців, а М. Муравйов — федерацією штатів (зокрема Українського та Чорноморського)",
+                        "П. Пестель вимагав повної незалежності України, а М. Муравйов — збереження кріпацтва",
+                        "Обидва документи передбачали об’єднання України з Австрійською імперією",
+                        "Декабристи взагалі не діяли на українських землях"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 8, с. 51–52",
+                  "hint": "Південне товариство (Тульчин, П. Пестель) обстоювало централізацію й асиміляцію, а Північне (М. Муравйов) — федеративний устрій."
+            },
+            {
+                  "id": "t1_2_7",
+                  "q": "Хто з діячів «будителів» Закарпаття заснував школи в понад 70 селах, створив перший народний буквар і написав знаменитий вірш «Присяга» («Я русин бил, єсмь і буду»)?",
+                  "options": [
+                        "Олександр Духнович",
+                        "Маркіян Шашкевич",
+                        "Михайло Максимович",
+                        "Микола Костомаров"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 10–11, с. 66–67",
+                  "hint": "О. Духнович (1803–1865) — провідний просвітник і «будитель» Закарпаття."
+            },
+            {
+                  "id": "t1_2_8",
+                  "q": "Чому альманах «Русалка Дністровая» (1837 р.), підготовлений «Руською трійцею», довелося друкувати в угорському місті Буда, а не у Львові?",
+                  "options": [
+                        "Через заборону австрійської та місцевої церковної цензури у Львові щодо видань живою народною українською мовою",
+                        "Тому що у Львові в XIX ст. не існувало жодної друкарні",
+                        "Через наказ російського царя Миколи І перенести друк до Угорщини",
+                        "Тому що книга була написана виключно угорською мовою"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 10–11, с. 70–71",
+                  "hint": "М. Шашкевич, І. Вагилевич та Я. Головацький обійшли львівську цензуру, надрукувавши збірку в Буді, хоча більшість накладу згодом конфіскували."
+            },
+            {
+                  "id": "t1_2_9",
+                  "q": "Яку головну вимогу обстоював український селянин-депутат Іван Капущак у своїй історичній промові в австрійському парламенті (рейхстазі) в 1848 році?",
+                  "options": [
+                        "Скасувати панщину без будь-якого грошового викупу поміщикам, адже селяни віками відпрацьовували за землю",
+                        "Зберегти панщину ще на 50 років для зміцнення економіки імперії",
+                        "Передати Буковину й Галичину під владу Російської імперії",
+                        "Заборонити українську мову в початкових школах Галичини"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 12, с. 77–78",
+                  "hint": "Промова І. Капущака стала першим яскравим виступом українського депутата на європейській парламентській трибуні."
+            },
+            {
+                  "id": "t1_2_10",
+                  "q": "Які три послідовні етапи українського національного відродження виокремлюють історики в «довгому ХІХ столітті»?",
+                  "options": [
+                        "Фольклорно-етнографічний → Культурницький → Політичний",
+                        "Військовий → Промисловий → Аграрний",
+                        "Козацький → Кріпосницький → Імперський",
+                        "Релігійний → Масонський → Революційний"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 6, с. 35",
+                  "hint": "Спочатку інтелігенція збирала фольклор і мову (кін. XVIII — 40-ві рр. XIX ст.), далі розвивала культуру й освіту, а наприкінці XIX ст. створила політичні партії."
+            }
+      ]
+};
+
+    // МІСІЯ 2: Критичний аналіз джерел і фактчекінг (ГР2) — 2 спроби по 8 тверджень (рівно 4 фейки)
+    const TRACK2_SETS = {
+      "1": [
+            {
+                  "id": "t2_1_1",
+                  "text": "Наприкінці XVIII ст. близько 80% українських етнічних земель опинилося під владою Російської імперії, а близько 15% — під владою Австрійської імперії.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: Російська імперія контролювала Наддніпрянщину (85% українського населення), Австрійська — Східну Галичину, Буковину й Закарпаття (§ 2, с. 8–10).",
+                  "ref": "§ 2, с. 8–10"
+            },
+            {
+                  "id": "t2_1_2",
+                  "text": "Після перемоги над Наполеоном у 1812–1813 роках російський імператор Олександр І виконав обіцянку й відновив козацьку автономію в Україні.",
+                  "isFake": true,
+                  "correction": "Імператор не відновив автономії: добровольчі козацькі полки розформували, а повстання Бузького козацького війська (1817 р.) жорстоко придушили (§ 3, с. 19–20).",
+                  "ref": "§ 3, с. 19–20"
+            },
+            {
+                  "id": "t2_1_3",
+                  "text": "У 1843 році торговий дім «Брати Яхненки — Симиренко» збудував перший в Україні та Російській імперії паровий цукрово-рафінадний завод.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: це стало яскравою ознакою початку промислового перевороту в Наддніпрянщині (§ 4–5, с. 29–30).",
+                  "ref": "§ 4–5, с. 29–30"
+            },
+            {
+                  "id": "t2_1_4",
+                  "text": "Кирило-Мефодіївське братство діяло легально у Львові за підтримки австрійського уряду і виступало за збереження абсолютної монархії.",
+                  "isFake": true,
+                  "correction": "Братство було першою українською таємною організацією в Києві (1845–1847 рр.), виступало за скасування кріпацтва й самодержавства та було розгромлене російською владою (§ 7, с. 42–47).",
+                  "ref": "§ 7, с. 42–47"
+            },
+            {
+                  "id": "t2_1_5",
+                  "text": "Політична нація об’єднує громадян на основі спільних законів, цінностей і прав, тоді як етнічна нація формується навколо спільного походження, мови й культури.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: в умовах бездержавності українці, поляки й чехи формувалися передусім за етнічною моделлю, а Франція чи США — за політичною (§ 8, с. 49–50).",
+                  "ref": "§ 8, с. 49–50"
+            },
+            {
+                  "id": "t2_1_6",
+                  "text": "Після придушення Польського повстання 1830–1831 рр. російська влада закрила Київський університет і відкрила натомість польський ліцей у Кременці.",
+                  "isFake": true,
+                  "correction": "Навпаки: російський уряд ліквідував Кременецький ліцей, а в 1834 р. заснував Київський університет Святого Володимира з метою русифікації Правобережжя (§ 8, с. 55).",
+                  "ref": "§ 8, с. 55"
+            },
+            {
+                  "id": "t2_1_7",
+                  "text": "У 1833 році у Львові Маркіян Шашкевич, Іван Вагилевич і Яків Головацький заснували гурток «Руська трійця», який видав альманах «Русалка Дністровая» (1837 р.).",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: «Руська трійця» започаткувала нову українську літературу народною мовою на західноукраїнських землях (§ 10–11, с. 69–71).",
+                  "ref": "§ 10–11, с. 69–71"
+            },
+            {
+                  "id": "t2_1_8",
+                  "text": "Під час «Весни народів» 1848 року жоден українець не був обраний до австрійського парламенту (рейхстагу).",
+                  "isFake": true,
+                  "correction": "У червні 1848 р. до австрійського парламенту обрали 39 українців від Галичини (зокрема Івана Капущака) та 5 українців-селян від Буковини (серед них Лук’яна Кобилицю) (§ 12, с. 77–78).",
+                  "ref": "§ 12, с. 77–78"
+            }
+      ],
+      "2": [
+            {
+                  "id": "t2_2_1",
+                  "text": "Модернізація ХІХ ст. означала перехід від традиційного аграрного суспільства та станових привілеїв до промислового виробництва, урбанізації та громадянських прав.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: це ключовий зміст модерної доби в Європі й Україні (§ 1, с. 4–5).",
+                  "ref": "§ 1, с. 4–5"
+            },
+            {
+                  "id": "t2_2_2",
+                  "text": "У 1817 році Одеса отримала статус «порто-франко», що означало повну заборону заходження іноземних торговельних кораблів у порт.",
+                  "isFake": true,
+                  "correction": "Порто-франко (1817–1858 рр.) — це, навпаки, режим вільної безмитної торгівлі, який спричинив бурхливий економічний розквіт Одеси (§ 4–5, с. 32–33).",
+                  "ref": "§ 4–5, с. 32–33"
+            },
+            {
+                  "id": "t2_2_3",
+                  "text": "Першим ректором Київського університету (1834 р.) став видатний учений і фольклорист Михайло Максимович, упорядник збірки «Малоросійські пісні» (1827 р.).",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: попри русифікаторські наміри влади, діяльність М. Максимовича перетворила Київ на новий центр українознавства (§ 6, с. 40).",
+                  "ref": "§ 6, с. 40"
+            },
+            {
+                  "id": "t2_2_4",
+                  "text": "За участь у Кирило-Мефодіївському братстві Тараса Шевченка нагородили стипендією для навчання в Італії.",
+                  "isFake": true,
+                  "correction": "Після розгрому братства в березні 1847 р. Тараса Шевченка віддали на 10 років у солдати в Оренбурзький край із суворою забороною писати й малювати (§ 7, с. 47).",
+                  "ref": "§ 7, с. 47"
+            },
+            {
+                  "id": "t2_2_5",
+                  "text": "У грудні 1825 — січні 1826 рр. на Київщині відбулося повстання Чернігівського полку під проводом Сергія Муравйова-Апостола.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: це був наймасштабніший збройний виступ декабристів на українських землях (§ 8, с. 52–53).",
+                  "ref": "§ 8, с. 52–53"
+            },
+            {
+                  "id": "t2_2_6",
+                  "text": "За етнічним складом у першій половині ХІХ ст. українці становили меншість населення в усіх трьох західноукраїнських регіонах — Галичині, Буковині й Закарпатті.",
+                  "isFake": true,
+                  "correction": "Українці становили переконливу більшість: 71% у Східній Галичині, 69% на Буковині та 80,5% на Закарпатті (§ 9, с. 61).",
+                  "ref": "§ 9, с. 61"
+            },
+            {
+                  "id": "t2_2_7",
+                  "text": "Реформи Марії-Терезії та Йосифа II урівняли в правах Греко-католицьку та Римо-католицьку церкви і сприяли відкриттю початкових шкіл рідною мовою.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: це створило сприятливіші культурні умови для національного руху в Австрійській імперії порівняно з Російською (§ 9, с. 59–61).",
+                  "ref": "§ 9, с. 59–61"
+            },
+            {
+                  "id": "t2_2_8",
+                  "text": "Першу українську газету «Зоря Галицька» почали видавати в Харкові у 1805 році за наказом генерала Кутузова.",
+                  "isFake": true,
+                  "correction": "Газету «Зоря Галицька» почала видавати Головна Руська Рада у Львові у травні 1848 р. під час революції «Весна народів» (§ 12, с. 74).",
+                  "ref": "§ 12, с. 74"
+            }
+      ]
+};
+
+    // МІСІЯ 3: Історичні кейси, дилеми та аргументація (ГР3) — 4 аналітичні кейси × 2 запитання
+    const TRACK3_CASES = [
+      {
+            "id": "c1",
+            "title": "Кейс 1: Дві імперії — два режими управління (§ 2, § 9)",
+            "source": "З матеріалів § 2 і § 9 (с. 8–14, 59–61): наприкінці XVIII — у першій половині ХІХ ст. українські землі були поділені між Російською (близько 80% території) та Австрійською (близько 15%) імперіями. В обох імперіях Україна залишалася сировинною колонією без власної державності. Проте в Російській імперії панувало жорстке самодержавство, кріпацтво (1783 р.) та русифікація, тоді як в Австрійській імперії реформи Марії-Терезії та Йосифа II обмежили панщину, урівняли Греко-католицьку церкву й відкрили доступ до освіти рідною мовою.",
+            "q1": "Який головний порівняльний висновок випливає з аналізу становища українців у двох імперіях у першій половині ХІХ ст.?",
+            "q1Options": [
+                  "Обидві імперії проводили колоніальну економічну політику, але конституційно-реформаторські кроки в Австрії дали українцям ширші легальні можливості для культурного й політичного розвитку",
+                  "Російська імперія гарантувала українцям повну автономію і парламент, а Австрія заборонила всі школи",
+                  "Жодної різниці між становищем селян і церкви в обох імперіях не існувало",
+                  "В Австрійській імперії українські землі стали головним індустріальним центром Європи"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Аргументуй (2 речення): назви одну спільну рису та одну принципову відмінність політики Російської й Австрійської імперій щодо українських земель.",
+            "q2Keywords": [
+                  "колоні",
+                  "сировин",
+                  "бездержав",
+                  "кріпацтв",
+                  "панщин",
+                  "русифікац",
+                  "церкв",
+                  "освіт",
+                  "реформ",
+                  "легальн",
+                  "греко-католиц",
+                  "австр",
+                  "російськ"
+            ],
+            "modelAnswer": "Спільною рисою була бездержавність українців і колоніальна експлуатація земель як аграрно-сировинного придатку. Відмінністю було те, що в Російській імперії панували жорстке кріпацтво й русифікація, тоді як в Австрійській імперії реформи Габсбургів обмежили панщину, підтримали Греко-католицьку церкву й початкову освіту рідною мовою."
+      },
+      {
+            "id": "c2",
+            "title": "Кейс 2: Дилема 1812 року — ілюзія «зовнішнього визволителя» (§ 3)",
+            "source": "З матеріалів § 3 (с. 18–20): у 1812 році під час Французько-російської війни українська еліта розкололася. Автономісти (В. Лукашевич, В. Капніст) сподівалися, що перемога Наполеона поверне Україні козацьку автономію. Консерватори підтримали Олександра І, який пообіцяв зберегти козацькі формування, і понад 60 тис. українців пішли в добровольче ополчення. Насправді ж Наполеон планував розчленувати Україну на три частини («наполеоніди»), а Олександр І після перемоги розформував козацькі полки й повернув селян у кріпацтво.",
+            "q1": "Який ключовий історичний урок демонструє поведінка обох імперій щодо українців у війні 1812 року?",
+            "q1Options": [
+                  "Жодна з імперій не прагнула справжньої свободи України: обидві використовували українців як військовий і ресурсний інструмент у власних геополітичних інтересах",
+                  "Наполеон реально відновив незалежну Українську державу в 1812 році",
+                  "Російський цар назавжди скасував кріпацтво в Україні в подяку за допомогу ополчення",
+                  "Українці взагалі не брали участі у подіях 1812–1813 років"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Поміркуй (2 речення): чому сподівання на «доброго імператора» або «зовнішнього визволителя» у 1812 р. виявилися марними для українців?",
+            "q2Keywords": [
+                  "інтерес",
+                  "імпер",
+                  "використан",
+                  "розділ",
+                  "поділ",
+                  "наполеонід",
+                  "обіцян",
+                  "розформува",
+                  "кріпацтв",
+                  "власн",
+                  "суб’єкт",
+                  "ресурс"
+            ],
+            "modelAnswer": "Обидві імперії керувалися виключно власними загарбницькими інтересами: Наполеон планував поділити Україну на залежні провінції, а російський цар після перемоги порушив обіцянки, розформував козацьке ополчення й посилив кріпосницький гніт."
+      },
+      {
+            "id": "c3",
+            "title": "Кейс 3: «Лабораторія української суспільної думки» (§ 7)",
+            "source": "З «Книги буття українського народу» Кирило-Мефодіївського братства (1845–1847 рр., § 7, с. 44–48): «І встане Україна з своєї могили, і знову озоветься до всіх братів своїх слов’ян… І не останеться ні царя, ні пана, ні кріпака…». Історик Михайло Грушевський згодом назвав діяльність кирило-мефодіївців «лабораторією української суспільної думки».",
+            "q1": "Чому створення Кирило-Мефодіївського братства означало якісно новий етап в історії українського національного руху Наддніпрянщини?",
+            "q1Options": [
+                  "Від збирання фольклору й культурництва українські діячі перейшли до формулювання цілісної політичної програми (федерація вільних республік, скасування кріпацтва й самодержавства)",
+                  "Братство вперше запропонувало відмовитися від української мови на користь латини",
+                  "Це була перша легальна політична партія у Державній думі",
+                  "Учасники братства виступали за відновлення кріпацтва в усій Європі"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Поясни (2 речення): які дві головні ідеї Кирило-Мефодіївського братства залишаються актуальними для сучасного демократичного суспільства?",
+            "q2Keywords": [
+                  "свобод",
+                  "рівн",
+                  "демократ",
+                  "республік",
+                  "прав",
+                  "людин",
+                  "союз",
+                  "націй",
+                  "народ",
+                  "гідн",
+                  "самовизнач",
+                  "тиран"
+            ],
+            "modelAnswer": "Ідеї рівності всіх громадян перед законом, поваги до людської гідності й свободи особистості (відмова від будь-якої тиранії та безправ’я), а також принцип добровільного рівноправного співробітництва вільних демократичних народів."
+      },
+      {
+            "id": "c4",
+            "title": "Кейс 4: «Весна народів» 1848–1849 рр. — народження політичної нації (§ 12)",
+            "source": "З відозви Головної Руської Ради від 10 травня 1848 р. (§ 12, с. 74–78): «Ми, русини галицькі, належимо до великого руського народу, котрий одним говорить язиком і 15 мільйонів виносить…». Того ж року в австрійському парламенті селянин Іван Капущак виступив проти викупу за скасовану панщину, а у Львові відбувся Собор руських учених і почала виходити газета «Зоря Галицька».",
+            "q1": "Який головний стратегічний прорив здійснила Головна Руська Рада у травні 1848 року?",
+            "q1Options": [
+                  "Вперше публічно й політично проголосила єдність західноукраїнського та наддніпрянського населення як єдиного 15-мільйонного українського народу з правом на власний розвиток",
+                  "Домоглася приєднання Галичини до Російської імперії",
+                  "Погодилася на повну полонізацію галицьких шкіл",
+                  "Оголосила війну Франції та Великій Британії"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Зроби висновок (2 речення): чому участь українських селян-депутатів (як-от І. Капущака) у парламенті 1848 р. стала переломним моментом для західноукраїнського суспільства?",
+            "q2Keywords": [
+                  "парламент",
+                  "досвід",
+                  "політич",
+                  "права",
+                  "голос",
+                  "селян",
+                  "суб’єкт",
+                  "панщин",
+                  "викуп",
+                  "демократ",
+                  "інтерес",
+                  "представ"
+            ],
+            "modelAnswer": "Українці вперше здобули легальний досвід парламентської політики: вчорашні безправні селяни змогли з трибуни рейхстагу захищати свої соціально-економічні права, що пробудило громадянську свідомість і політичну суб’єктність народу."
+      }
+];
+
+    // ФІНАЛЬНА ПІДСУМКОВА РОБОТА: 5 рівноцінних варіантів × 24 бали (шкала 1–12)
+    const SUMMATIVE_VARIANTS = {
+      "1": {
+            "title": "Варіант 1",
+            "block1Terms": [
+                  "Модернізація",
+                  "Уніфікація",
+                  "Місячина",
+                  "Промисловий переворот",
+                  "Порто-франко",
+                  "Фронтир",
+                  "Етнічна нація",
+                  "Смуга осілості"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Процес переходу від традиційного аграрного суспільства та станових привілеїв до індустріального суспільства, наукового мислення та громадянських прав.",
+                        "answer": "Модернізація",
+                        "insight": "§ 1, с. 4–5: саме модернізація визначала зміст «довгого ХІХ століття»."
+                  },
+                  {
+                        "situation": "Політика імперії, спрямована на приведення управління, законів і культури приєднаних земель до єдиного загальноімперського зразка.",
+                        "answer": "Уніфікація",
+                        "insight": "§ 2, с. 9–10: Російська імперія ліквідувала козацький устрій і поділила край на губернії."
+                  },
+                  {
+                        "situation": "Найжорстокіша форма кріпосницької експлуатації, за якої поміщик забирав у селянина землю і змушував щодня працювати на панщині за місячний продовольчий пайок.",
+                        "answer": "Місячина",
+                        "insight": "§ 4–5, с. 25: поширилася в Наддніпрянщині у першій половині ХІХ ст."
+                  },
+                  {
+                        "situation": "Перехід від ручної мануфактурної праці до великого машинного фабрично-заводського виробництва з використанням вільнонайманої праці.",
+                        "answer": "Промисловий переворот",
+                        "insight": "§ 4–5, с. 29–30: розпочався в Україні наприкінці 30-х — на початку 40-х рр. ХІХ ст."
+                  },
+                  {
+                        "situation": "Особливий торговельний режим безмитного ввезення та вивезення товарів, що діяв в Одесі у 1817–1858 рр.",
+                        "answer": "Порто-франко",
+                        "insight": "§ 4–5, с. 32–33: перетворив Одесу на провідний експортний порт імперії."
+                  },
+                  {
+                        "situation": "Спільнота людей, об’єднана передусім спільним походженням, мовою, історичною пам’яттю та культурними традиціями.",
+                        "answer": "Етнічна нація",
+                        "insight": "§ 8, с. 49–50: характерна модель націєтворення для бездержавних народів Східної Європи."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "v1_d1",
+                        "label": "Перший поділ Речі Посполитої — перехід Галичини до Австрії"
+                  },
+                  {
+                        "id": "v1_d2",
+                        "label": "Вихід друком «Енеїди» Івана Котляревського"
+                  },
+                  {
+                        "id": "v1_d3",
+                        "label": "Відкриття Харківського університету"
+                  },
+                  {
+                        "id": "v1_d4",
+                        "label": "Повстання Чернігівського полку декабристів на Київщині"
+                  },
+                  {
+                        "id": "v1_d5",
+                        "label": "Видання альманаху «Русалка Дністровая» в Буді"
+                  },
+                  {
+                        "id": "v1_d6",
+                        "label": "Створення Головної Руської Ради у Львові"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "v1_d4",
+                  "v1_d1",
+                  "v1_d6",
+                  "v1_d2",
+                  "v1_d5",
+                  "v1_d3"
+            ],
+            "block3Items": [
+                  {
+                        "id": "v1_f1",
+                        "text": "Після поділів Речі Посполитої (1772–1795) близько 80% українських етнічних земель опинилося у складі Російської імперії.",
+                        "isFake": false,
+                        "fixes": [
+                              "Близько 80% земель опинилося у складі Австрійської імперії",
+                              "Усі українські землі відійшли до Османської імперії",
+                              "Поділи Речі Посполитої відбулися у 1848–1849 рр."
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 2, с. 8–9)."
+                  },
+                  {
+                        "id": "v1_f2",
+                        "text": "Під час війни 1812 року Наполеон планував створити єдину незалежну Українську республіку зі столицею в Києві.",
+                        "isFake": true,
+                        "fixes": [
+                              "Наполеон планував розчленувати Україну на три залежні частини («наполеоніди») як буферну зону",
+                              "Наполеон передав усю Наддніпрянщину під владу Австрійської імперії",
+                              "Франція взагалі не воювала з Російською імперією у 1812 р."
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Ілюзії автономістів не відповідали реальним загарбницьким планам Наполеона (§ 3, с. 18)."
+                  },
+                  {
+                        "id": "v1_f3",
+                        "text": "Перший в Україні паровий цукрово-рафінадний завод відкрив торговий дім «Брати Яхненки — Симиренко» у 1843 році.",
+                        "isFake": false,
+                        "fixes": [
+                              "Перший паровий завод відкрили у Львові у 1772 році",
+                              "Цукрово-рафінадний завод збудував Устим Кармелюк на Поділлі",
+                              "Парові машини в Україні забороняли використовувати до 1914 року"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 4–5, с. 29–30)."
+                  },
+                  {
+                        "id": "v1_f4",
+                        "text": "Ідеологом Кирило-Мефодіївського братства був Олександр Духнович, а програмним документом — альманах «Русалка Дністровая».",
+                        "isFake": true,
+                        "fixes": [
+                              "Провідним ідеологом братства був Микола Костомаров, а головним програмним документом — «Книга буття українського народу»",
+                              "Ідеологом братства був Павло Пестель, а документом — «Руська правда»",
+                              "Ідеологом братства був Іван Капущак, а документом — «Зоря Галицька»"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! О. Духнович — будитель Закарпаття, а «Русалка Дністровая» — альманах «Руської трійці» (§ 7, с. 42–45)."
+                  },
+                  {
+                        "id": "v1_f5",
+                        "text": "Українські селяни Правобережжя масово приєдналися до Польського повстання 1830–1831 рр., бо шляхта роздала їм поміщицьку землю.",
+                        "isFake": true,
+                        "fixes": [
+                              "Українські селяни не підтримали повстання, оскільки польська шляхта відмовилася скасувати кріпацтво й наділити їх землею",
+                              "Повстання 1830–1831 рр. відбувалося виключно на Буковині",
+                              "Польське повстання завершилося перемогою і відновленням Речі Посполитої"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Соціальний конфлікт між шляхтою і селянами позбавив повстання підтримки українців (§ 8, с. 53–55)."
+                  },
+                  {
+                        "id": "v1_f6",
+                        "text": "У 1848 році Головна Руська Рада у Львові виступила проти видання газет українською мовою та за збереження панщини.",
+                        "isFake": true,
+                        "fixes": [
+                              "Головна Руська Рада заснувала першу українську газету «Зоря Галицька», відстоювала права українців і затвердила синьо-жовтий прапор",
+                              "Головна Руська Рада була таємним військовим штабом Наполеона",
+                              "Головна Руська Рада діяла в Харкові у 1805–1812 роках"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! ГРР очолила національно-політичний рух українців Галичини у 1848–1851 рр. (§ 12, с. 73–75)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "id": "v1_c1",
+                        "prompt": "Порівняй реформи Йосифа II в Австрійській імперії та політику російського царизму в Наддніпрянщині наприкінці XVIII ст. Який наслідок ця різниця мала для українського руху?",
+                        "options": [
+                              "У Галичині та на Закарпатті сформувалося освічене греко-католицьке духовенство — носій національної свідомості, тоді як у Наддніпрянщині національний рух розвивався в умовах жорсткої русифікації й цензури",
+                              "У Наддніпрянщині раніше виникли легальні українські політичні партії та газети, ніж у Галичині",
+                              "Обидві імперії ліквідували кріпацтво одночасно у 1783 році",
+                              "У Галичині повністю заборонили початкові школи рідною мовою"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 2, § 9–10: саме реформи Габсбургів створили ґрунт для діяльності Перемишльського гуртка та «Руської трійці»."
+                  },
+                  {
+                        "id": "v1_c2",
+                        "prompt": "Чому російський уряд у 1834 році відкрив Київський університет Святого Володимира, і який несподіваний для імперії результат це дало?",
+                        "options": [
+                              "Його відкрили для русифікації Правобережжя після польського повстання, але під ректорством М. Максимовича він став потужним осередком українського національного відродження",
+                              "Його відкрили на вимогу Кирило-Мефодіївського братства для підготовки козацьких старшин",
+                              "Університет працював лише один рік і не мав жодного впливу на культуру",
+                              "Університет готував виключно католицьких священників для Польщі"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 6, § 8: імперська політика русифікації обернулася зміцненням українського інтелектуального центру в Києві."
+                  }
+            ]
+      },
+      "2": {
+            "title": "Варіант 2",
+            "block1Terms": [
+                  "Національне відродження",
+                  "Смуга осілості",
+                  "Автономія",
+                  "Фронтир",
+                  "Чумацтво",
+                  "Політична нація",
+                  "«Будителі»",
+                  "Губернія"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Процес пробудження національної самосвідомості, розвитку рідної мови, культури та прагнення народу до політичного самовизначення.",
+                        "answer": "Національне відродження",
+                        "insight": "§ 1, § 6: пройшло три етапи — фольклорно-етнографічний, культурницький і політичний."
+                  },
+                  {
+                        "situation": "Визначена російським урядом територія (зокрема Правобережжя й Лівобережжя, але без Слобожанщини), за межами якої євреям заборонялося постійно проживати.",
+                        "answer": "Смуга осілості",
+                        "insight": "§ 2, с. 12: приклад дискримінаційної національної політики Російської імперії."
+                  },
+                  {
+                        "situation": "Право певної території на внутрішнє самоврядування у складі іншої держави.",
+                        "answer": "Автономія",
+                        "insight": "§ 3, с. 18–19: саме автономії прагнули українські автономісти в 1812 р. та Новгород-Сіверський гурток."
+                  },
+                  {
+                        "situation": "Прикордонна перехідна зона освоєння нових земель, де взаємодіяли різні культури й суспільні уклади (зокрема Південь України).",
+                        "answer": "Фронтир",
+                        "insight": "§ 3, с. 22–23: степове Причорномор’я було зоною колонізації й культурних контактів."
+                  },
+                  {
+                        "situation": "Спільнота громадян держави, об’єднана спільними законами, правами та цінностями незалежно від етнічного походження.",
+                        "answer": "Політична нація",
+                        "insight": "§ 8, с. 49–50: модель, характерна для США та Франції."
+                  },
+                  {
+                        "situation": "Діячі національно-культурного руху Закарпаття (А. Бачинський, О. Духнович та ін.), які розбудовували школи й пробуджували самосвідомість народу.",
+                        "answer": "«Будителі»",
+                        "insight": "§ 10–11, с. 65–67: вони заклали основи народної освіти на Закарпатті."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "v2_d1",
+                        "label": "Приєднання Буковини до Австрійської імперії"
+                  },
+                  {
+                        "id": "v2_d2",
+                        "label": "Другий поділ Речі Посполитої — перехід Правобережжя до Росії"
+                  },
+                  {
+                        "id": "v2_d3",
+                        "label": "Бухарестський мирний договір — приєднання Бессарабії до Росії"
+                  },
+                  {
+                        "id": "v2_d4",
+                        "label": "Запровадження статусу «порто-франко» в Одесі"
+                  },
+                  {
+                        "id": "v2_d5",
+                        "label": "Заснування гуртка «Руська трійця» у Львові"
+                  },
+                  {
+                        "id": "v2_d6",
+                        "label": "Виникнення Кирило-Мефодіївського братства в Києві"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "v2_d5",
+                  "v2_d2",
+                  "v2_d1",
+                  "v2_d6",
+                  "v2_d3",
+                  "v2_d4"
+            ],
+            "block3Items": [
+                  {
+                        "id": "v2_f1",
+                        "text": "У 1828 році кошовий отаман Йосип Гладкий перевів частину козаків Задунайської Січі на бік Росії, після чого османи зруйнували Січ.",
+                        "isFake": false,
+                        "fixes": [
+                              "Йосип Гладкий очолив Польське повстання у Варшаві в 1830 році",
+                              "Задунайську Січ заснували на річці Дніпро у 1848 році",
+                              "Османи зберегли Задунайську Січ до 1914 року"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 3, с. 21–22)."
+                  },
+                  {
+                        "id": "v2_f2",
+                        "text": "В Україні в першій половині ХІХ ст. майже не було ярмарків, а цукровий буряк зовсім не вирощували.",
+                        "isFake": true,
+                        "fixes": [
+                              "В Україні відбувалося 40% усіх ярмарків імперії (найбільші — в Харкові), а українські губернії давали 75,8% посівів цукрового буряку",
+                              "Ярмарки дозволяли проводити лише в Закарпатті раз на десять років",
+                              "Цукровий буряк вирощували виключно в Сибіру"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Україна була головним центром ярмаркової торгівлі й цукроваріння імперії (§ 4–5, с. 26–28)."
+                  },
+                  {
+                        "id": "v2_f3",
+                        "text": "Трактат «Історія Русів» був знайдений у 1828 році та надрукований у 1846 році, справивши величезний вплив на Тараса Шевченка і Миколу Костомарова.",
+                        "isFake": false,
+                        "fixes": [
+                              "«Історію Русів» написав австрійський імператор Йосиф II німецькою мовою",
+                              "Трактат був виданий у Львові у 1772 році",
+                              "У творі заперечувалося існування українського козацтва"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 6, с. 36–37)."
+                  },
+                  {
+                        "id": "v2_f4",
+                        "text": "Павло Пестель у «Руській правді» пропонував створити незалежну Українську державу зі столицею у Львові.",
+                        "isFake": true,
+                        "fixes": [
+                              "П. Пестель відстоював унітарну централізовану російську республіку з асиміляцією всіх неросійських народів",
+                              "П. Пестель був головою Головної Руської Ради в Галичині",
+                              "П. Пестель підтримував збереження самодержавства Романових"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Навіть революційна програма Південного товариства декабристів ігнорувала національні права українців (§ 8, с. 51)."
+                  },
+                  {
+                        "id": "v2_f5",
+                        "text": "Закарпаття на початку ХІХ ст. перебувало у складі Російської імперії та поділялося на три генерал-губернаторства.",
+                        "isFake": true,
+                        "fixes": [
+                              "Закарпаття входило до Угорського королівства у складі Австрійської імперії та поділялося на 4 комітати (жупи)",
+                              "Закарпаття було незалежною республікою під протекторатом Франції",
+                              "Закарпаття належало Османській імперії до 1848 року"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Закарпаття перебувало під владою Габсбургів (Угорське королівство) (§ 2, с. 10; § 9, с. 58)."
+                  },
+                  {
+                        "id": "v2_f6",
+                        "text": "Собор руських учених у жовтні 1848 р. у Львові вирішив перевести всі українські школи на латинську абетку й німецьку мову.",
+                        "isFake": true,
+                        "fixes": [
+                              "Собор руських учених обстоював розвиток освіти живою народною українською мовою на основі кирилиці",
+                              "Собор руських учених відбувся у Києві у 1834 році",
+                              "Собор заборонив видавати книжки для народу"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! З’їзд близько 100 діячів закріпив курс на народну мову й кириличний правопис (§ 12, с. 75–76)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "id": "v2_c1",
+                        "prompt": "Чому промисловий розвиток західноукраїнських земель у складі Австрійської імперії був у 5 разів нижчим, ніж у чеських і німецьких провінціях імперії?",
+                        "options": [
+                              "Відень розглядав Галичину, Буковину й Закарпаття як аграрно-сировинну колонію та ринок збуту для товарів із західних провінцій імперії",
+                              "На західноукраїнських землях взагалі не було населення й природних ресурсів",
+                              "Галичина відмовилася торгувати з будь-якими європейськими країнами",
+                              "Австрійська імперія передала всі заводи Галичини українським селянам"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 9, с. 61–62: колоніальна модель гальмувала індустріалізацію західноукраїнських земель."
+                  },
+                  {
+                        "id": "v2_c2",
+                        "prompt": "Чим принципово відрізнялася позиція Товариства об’єднаних слов’ян (Новоград-Волинський, 1823 р.) від програми П. Пестеля?",
+                        "options": [
+                              "Товариство об’єднаних слов’ян виступало за демократичну федерацію рівноправних слов’янських народів, тоді як П. Пестель — за жорстку унітарну державу",
+                              "Товариство об’єднаних слов’ян захищало кріпацтво й абсолютизм",
+                              "Товариство діяло в Парижі під керівництвом Наполеона",
+                              "Жодної різниці між ними не було"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 8, с. 51–52: ідеї слов’янської федерації пізніше творчо розвинули кирило-мефодіївці."
+                  }
+            ]
+      },
+      "3": {
+            "title": "Варіант 3",
+            "block1Terms": [
+                  "Губернія",
+                  "Колоніальна модель",
+                  "Чумацькі промисли",
+                  "Масонські ложі",
+                  "Освічений абсолютизм",
+                  "Панщина",
+                  "Опришки",
+                  "Сейм"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Основна адміністративно-територіальна одиниця Російської імперії (поділялася на повіти й волості).",
+                        "answer": "Губернія",
+                        "insight": "§ 2, с. 9–10: українські землі Наддніпрянщини входили до 9 губерній."
+                  },
+                  {
+                        "situation": "Економічна залежність, за якої край постачає метрополії дешеву сировину й продовольство та купує дорогі готові промислові товари.",
+                        "answer": "Колоніальна модель",
+                        "insight": "§ 1, с. 6–7: була характерна для українських земель в обох імперіях."
+                  },
+                  {
+                        "situation": "Торговельно-візницьке підприємництво українців, які валками возів доставляли сіль із Криму та рибу з Дону по всій Україні (до 150 тис. возів).",
+                        "answer": "Чумацькі промисли",
+                        "insight": "§ 4–5, с. 28–29: чумацтво сприяло накопиченню первісного капіталу в Україні."
+                  },
+                  {
+                        "situation": "Таємні релігійно-етичні та просвітницькі товариства кінця XVIII — початку ХІХ ст., до яких належали багато представників української еліти (І. Котляревський, В. Лукашевич).",
+                        "answer": "Масонські ложі",
+                        "insight": "§ 8, с. 50–51: діяли в Києві, Одесі, Полтаві, Харкові, Львові; заборонені в Росії у 1822 р."
+                  },
+                  {
+                        "situation": "Політика монархів XVIII ст. (Марії-Терезії та Йосифа II), які проводили реформи «згори» в дусі ідей Просвітництва для зміцнення держави.",
+                        "answer": "Освічений абсолютизм",
+                        "insight": "§ 9, с. 59–61: обмеження панщини, релігійна терпимість, початкові школи."
+                  },
+                  {
+                        "situation": "Учасники селянського повстанського руху в Карпатах проти соціального гноблення (зокрема загін Мирона Штолюка у 1819–1825 рр.).",
+                        "answer": "Опришки",
+                        "insight": "§ 9, с. 63: форма стихійного селянського протесту на західноукраїнських землях."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "v3_d1",
+                        "label": "Заснування Львівського університету та «Руського інституту» (Studium Ruthenum)"
+                  },
+                  {
+                        "id": "v3_d2",
+                        "label": "Третій поділ Речі Посполитої — приєднання Західної Волині до Росії"
+                  },
+                  {
+                        "id": "v3_d3",
+                        "label": "Французько-російська війна — формування українських добровольчих козацьких полків"
+                  },
+                  {
+                        "id": "v3_d4",
+                        "label": "Початок Польського повстання під гаслом «За нашу і вашу свободу!»"
+                  },
+                  {
+                        "id": "v3_d5",
+                        "label": "Селянське повстання на Буковині під проводом Лук’яна Кобилиці"
+                  },
+                  {
+                        "id": "v3_d6",
+                        "label": "Слов’янський з’їзд у Празі та створення Галицько-Руської матиці"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "v3_d3",
+                  "v3_d6",
+                  "v3_d1",
+                  "v3_d4",
+                  "v3_d2",
+                  "v3_d5"
+            ],
+            "block3Items": [
+                  {
+                        "id": "v3_f1",
+                        "text": "Після приєднання Криму до Російської імперії кримські татари зазнавали утисків і вимушених переселень, через що на початку ХХ ст. становили лише близько 20% населення півострова.",
+                        "isFake": false,
+                        "fixes": [
+                              "Кримські татари отримали власний парламент і повну незалежність у 1783 році",
+                              "Частка кримських татар у Криму зросла до 95%",
+                              "Крим ніколи не входив до складу Російської імперії"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 2, с. 13–14)."
+                  },
+                  {
+                        "id": "v3_f2",
+                        "text": "У 1817 році Бузьке козацьке військо добровільно і мирно розпустилося, отримавши в нагороду землі в Галичині.",
+                        "isFake": true,
+                        "fixes": [
+                              "Бузькі козаки підняли повстання (1817 р.) проти переведення у військові поселенці, яке царський уряд жорстоко придушив і ліквідував військо",
+                              "Бузьке козацьке військо об’єдналося з Наполеоном у 1817 році",
+                              "Бузьке військо заснувало місто Одесу в 1817 році"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Повстання бузьких козаків 1817 р. було придушене військами (§ 3, с. 20)."
+                  },
+                  {
+                        "id": "v3_f3",
+                        "text": "Іван Котляревський під час війни 1812 року формував 5-й український козацький кінний полк на Полтавщині.",
+                        "isFake": false,
+                        "fixes": [
+                              "Іван Котляревський командував французькою армією під Лейпцигом",
+                              "Іван Котляревський очолював Головну Руську Раду у Львові",
+                              "Іван Котляревський був першим ректором Київського університету"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 3, с. 19)."
+                  },
+                  {
+                        "id": "v3_f4",
+                        "text": "Першим ректором Київського університету (1834 р.) був Маркіян Шашкевич.",
+                        "isFake": true,
+                        "fixes": [
+                              "Першим ректором Київського університету був Михайло Максимович, а М. Шашкевич очолював «Руську трійцю» у Львові",
+                              "Першим ректором Київського університету був Лук’ян Кобилиця",
+                              "Київський університет відкрили лише у 1848 році"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! М. Максимович — видатний учений-енциклопедист і перший ректор Київського університету (§ 6, с. 40)."
+                  },
+                  {
+                        "id": "v3_f5",
+                        "text": "«Холерні бунти» 1831 року спалахнули в Одесі через скасування статусу порто-франко.",
+                        "isFake": true,
+                        "fixes": [
+                              "«Холерні бунти» 1831 р. відбулися на Закарпатті внаслідок епідемії холери, голоду та жорстких карантинних обмежень влади",
+                              "«Холерні бунти» відбулися у Харкові через відкриття університету",
+                              "Статус порто-франко в Одесі скасували в 1795 році"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! «Холерні бунти» 1831 р. стали масовим соціальним протестом селян Закарпаття (§ 9, с. 63)."
+                  },
+                  {
+                        "id": "v3_f6",
+                        "text": "Першою українською політичною організацією, що виникла 2 травня 1848 р. у Львові, було Кирило-Мефодіївське братство.",
+                        "isFake": true,
+                        "fixes": [
+                              "2 травня 1848 р. у Львові створили Головну Руську Раду, а Кирило-Мефодіївське братство діяло в Києві в 1845–1847 рр.",
+                              "2 травня 1848 р. у Львові заснували Південне товариство декабристів",
+                              "У 1848 році в Галичині не створювали жодних українських організацій"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Головна Руська Рада очолила український рух у Галичині під час «Весни народів» (§ 12, с. 73–74)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "id": "v3_c1",
+                        "prompt": "Чому історики наголошують на неоднозначності постаті Устима Кармелюка (Поділля, перша половина ХІХ ст.)?",
+                        "options": [
+                              "У народній пам’яті він став романтизованим символом боротьби проти кріпацтва, водночас архівні дослідження (зокрема В. Дячка) фіксують і кримінальні напади його загонів на селян та міщан",
+                              "Історики сумніваються, чи жив Устим Кармелюк у ХІХ столітті, чи в часи Київської Русі",
+                              "Він одночасно був губернатором Києва і депутатом австрійського парламенту",
+                              "Усі джерела описують його виключно як заможного цукрозаводчика"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 8, с. 56–57: критична робота з джерелами вимагає розрізняти фольклорний міф та історичні факти."
+                  },
+                  {
+                        "id": "v3_c2",
+                        "prompt": "Яке значення мала діяльність перемишльського гуртка греко-католицького духовенства (М. Левицький, І. Могильницький) у 1816–1820-х рр.?",
+                        "options": [
+                              "Вони заснували сотні парафіяльних шкіл і дяко-вчительський інститут (1817 р.), обстоюючи самостійність української мови та заклавши основу для «Руської трійці»",
+                              "Вони підготували збройне повстання проти Австрії в 1817 році",
+                              "Вони перевели всі богослужіння на французьку мову",
+                              "Вони збудували перший паровий цукровий завод у Галичині"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 10–11, с. 67–69: Перемишль став першим осередком національного пробудження в Галичині."
+                  }
+            ]
+      },
+      "4": {
+            "title": "Варіант 4",
+            "block1Terms": [
+                  "«Довге ХІХ століття»",
+                  "Нація",
+                  "Автономісти",
+                  "Ярмарки",
+                  "Романтизм",
+                  "«Весна народів»",
+                  "Рейхстаг",
+                  "«Інвентарі»"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Історичний період від кінця XVIII ст. до початку Першої світової війни (1914 р.), позначений модернізацією та формуванням сучасних націй.",
+                        "answer": "«Довге ХІХ століття»",
+                        "insight": "§ 1, с. 4–5: хронологічні межі ключових трансформацій модерної доби."
+                  },
+                  {
+                        "situation": "Представники української шляхетсько-дворянської еліти на початку ХІХ ст. (В. Лукашевич, В. Капніст), які прагнули відновлення самоврядування України.",
+                        "answer": "Автономісти",
+                        "insight": "§ 3, с. 18–19: протистояли проімперським консерваторам під час війни 1812 р."
+                  },
+                  {
+                        "situation": "Європейська ідейно-мистецька течія першої половини ХІХ ст., що пробудила глибокий інтерес до народної мови, фольклору, козацької минувшини та національної самобутності.",
+                        "answer": "Романтизм",
+                        "insight": "§ 6, с. 35–38: потужно вплинув на харківських романтиків, «Руську трійцю» та Т. Шевченка."
+                  },
+                  {
+                        "situation": "Документи австрійської аграрної реформи кінця XVIII ст., які фіксували точні розміри селянських повинностей, обмежуючи сваволю поміщиків.",
+                        "answer": "«Інвентарі»",
+                        "insight": "§ 9, с. 59–60: частина реформ Марії-Терезії та Йосифа II."
+                  },
+                  {
+                        "situation": "Хвиля демократичних і національно-визвольних революцій 1848–1849 рр. у Європі, що охопила й західноукраїнські землі Австрійської імперії.",
+                        "answer": "«Весна народів»",
+                        "insight": "§ 12, с. 72–73: дала поштовх скасуванню панщини та створенню Головної Руської Ради."
+                  },
+                  {
+                        "situation": "Загальноімперський парламент Австрійської імперії (1848 р.), до якого вперше були обрані українські депутати Галичини й Буковини.",
+                        "answer": "Рейхстаг",
+                        "insight": "§ 12, с. 77–78: у ньому пролунала знаменита промова селянина Івана Капущака."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "v4_d1",
+                        "label": "Заснування Чорноморського козацького війська (згодом переселеного на Кубань)"
+                  },
+                  {
+                        "id": "v4_d2",
+                        "label": "Вихід «Грамматики малороссийского наречия» Олексія Павловського"
+                  },
+                  {
+                        "id": "v4_d3",
+                        "label": "Перехід Йосипа Гладкого на бік Росії та зруйнування Задунайської Січі"
+                  },
+                  {
+                        "id": "v4_d4",
+                        "label": "Заснування Київського університету Святого Володимира"
+                  },
+                  {
+                        "id": "v4_d5",
+                        "label": "Відкриття першого парового цукрового заводу Яхненків — Симиренка"
+                  },
+                  {
+                        "id": "v4_d6",
+                        "label": "Розгром Кирило-Мефодіївського братства російською владою"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "v4_d5",
+                  "v4_d1",
+                  "v4_d4",
+                  "v4_d2",
+                  "v4_d6",
+                  "v4_d3"
+            ],
+            "block3Items": [
+                  {
+                        "id": "v4_f1",
+                        "text": "Наприкінці XVIII ст. у 1793 та 1795 роках унаслідок Другого і Третього поділів Речі Посполитої Правобережжя та Західна Волинь відійшли до Російської імперії.",
+                        "isFake": false,
+                        "fixes": [
+                              "Правобережжя відійшло до Австрійської імперії у 1793 році",
+                              "Волинь увійшла до складу Франції у 1795 році",
+                              "Речі Посполитої не існувало вже у XVII столітті"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 1, с. 5–6)."
+                  },
+                  {
+                        "id": "v4_f2",
+                        "text": "У 1805 році відкрили Київський університет, а в 1834 році — Харківський університет.",
+                        "isFake": true,
+                        "fixes": [
+                              "Навпаки: Харківський університет відкрили у 1805 р., а Київський — у 1834 р.",
+                              "Обидва університети відкрили у 1848 році",
+                              "У Наддніпрянщині в ХІХ ст. не було жодного університету"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Харківський (1805) був першим університетом у Наддніпрянщині, Київський відкрили в 1834 р. (§ 6, с. 37, 40)."
+                  },
+                  {
+                        "id": "v4_f3",
+                        "text": "У 1827 році Михайло Максимович видав збірку «Малоросійські пісні», що стала знаковою подією фольклорно-етнографічного етапу відродження.",
+                        "isFake": false,
+                        "fixes": [
+                              "Збірку «Малоросійські пісні» видав Павло Пестель у Тульчині",
+                              "М. Максимович був австрійським генералом",
+                              "Збірка була присвячена історії Римської імперії"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 6, с. 40)."
+                  },
+                  {
+                        "id": "v4_f4",
+                        "text": "Печатка Кирило-Мефодіївського братства містила гасло «Держава — це я», а учасники планували насильницьку війну проти всіх сусідніх народів.",
+                        "isFake": true,
+                        "fixes": [
+                              "На печатці братства було викарбувано євангельське гасло «І пізнаєте істину, і істина визволить вас», а діячі прагнули мирного християнського та демократичного об’єднання слов’ян",
+                              "Гаслом братства було «За нашу і вашу свободу!», і воно діяло у Варшаві",
+                              "Кирило-Мефодіївське братство виступало за зміцнення російського самодержавства"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Братчики відстоювали мирний, реформаторсько-просвітницький шлях змін і свободу народів (§ 7, с. 43–46)."
+                  },
+                  {
+                        "id": "v4_f5",
+                        "text": "У 1843–1844 роках Лук’ян Кобилиця очолив селянське повстання на Полтавщині проти фірми Симиренка.",
+                        "isFake": true,
+                        "fixes": [
+                              "Лук’ян Кобилиця очолив селянське повстання на Буковині (охопило 22 села), а в 1848 р. став депутатом австрійського парламенту",
+                              "Лук’ян Кобилиця очолював повстання Чернігівського полку декабристів",
+                              "Лук’ян Кобилиця був засновником «Руської трійці»"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Л. Кобилиця — легендарний ватажок буковинських селян (§ 9, с. 63–64; § 12, с. 78)."
+                  },
+                  {
+                        "id": "v4_f6",
+                        "text": "1 листопада 1848 року австрійська армія підтримала повстанців у Львові та подарувала університету нову бібліотеку.",
+                        "isFake": true,
+                        "fixes": [
+                              "Австрійські війська піддали Львів артилерійському бомбардуванню для придушення повстання, під час якого згоріло близько 40 тис. томів університетської бібліотеки",
+                              "1 листопада 1848 р. у Львові не відбувалося жодних революційних подій",
+                              "Львів у 1848 році захопили війська Наполеона"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Бомбардування Львова 1–2 листопада 1848 р. стало початком наступу реакції та воєнного стану (§ 12, с. 76–77)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "id": "v4_c1",
+                        "prompt": "Чому Городищенський завод Яхненків — Симиренка (40-ві рр. ХІХ ст.) історики називають прикладом соціально відповідального підприємництва модерної доби?",
+                        "options": [
+                              "Власники використовували вільнонайману працю, запровадили сучасні парові технології й створили для робітників соціальну інфраструктуру (житло, лікарню, школу, театр)",
+                              "Вони першими запровадили 7-денну панщину та місячину",
+                              "Завод фінансувався виключно коштом французького уряду",
+                              "На заводі заборонили використовувати будь-які механізми"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 4–5, с. 30: українські підприємці довели перевагу вільнонайманої праці й технологій над кріпосництвом."
+                  },
+                  {
+                        "id": "v4_c2",
+                        "prompt": "Чому в 1848 році на Слов’янському з’їзді в Празі українська та польська делегації підписали компромісну угоду, і чому вона залишилася нереалізованою?",
+                        "options": [
+                              "Угода передбачала рівноправність української й польської мов та автономію Галичини, але поразка революції і повернення імперського абсолютизму зірвали її втілення",
+                              "Угода передбачала ліквідацію всіх українських шкіл у Галичині",
+                              "Українську делегацію взагалі не допустили на з’їзд у Празі",
+                              "Угода була повністю виконана вже в липні 1848 року"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 12, с. 75: з’їзд у Празі показав прагнення українців до дипломатичного діалогу й рівноправ’я."
+                  }
+            ]
+      },
+      "5": {
+            "title": "Варіант 5",
+            "block1Terms": [
+                  "Генерал-губернаторство",
+                  "Панщина",
+                  "«Руська трійця»",
+                  "Галицько-Руська матиця",
+                  "Головна Руська Рада",
+                  "Азовське козацьке військо",
+                  "Декабристи",
+                  "Маніфест"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Велике військово-адміністративне об’єднання в Російській імперії, що охоплювало по 3 губернії (Малоросійське, Київське, Новоросійсько-Бессарабське).",
+                        "answer": "Генерал-губернаторство",
+                        "insight": "§ 2, с. 9: посилювало централізований контроль Петербурга над Наддніпрянщиною."
+                  },
+                  {
+                        "situation": "Примусова безоплатна праця кріпосного селянина в господарстві поміщика (у Наддніпрянщині фактично сягала 4–6 днів на тиждень).",
+                        "answer": "Панщина",
+                        "insight": "§ 4–5, с. 24–25: головне гальмо економічної модернізації країни."
+                  },
+                  {
+                        "situation": "Козацьке формування, створене після Адріанопольського миру 1829 р. між Бердянськом і Маріуполем із колишніх задунайців (скасоване у 1864 р.).",
+                        "answer": "Азовське козацьке військо",
+                        "insight": "§ 3, с. 22: остання сторінка існування козацьких військ на теренах Півдня України."
+                  },
+                  {
+                        "situation": "Учасники таємних дворянських організацій у Російській імперії, які виступали проти самодержавства і кріпацтва та підняли повстання у грудні 1825 р.",
+                        "answer": "Декабристи",
+                        "insight": "§ 8, с. 51–53: в Україні діяли Південне товариство та Товариство об’єднаних слов’ян."
+                  },
+                  {
+                        "situation": "Гурток семінаристів у Львові (1833 р. — М. Шашкевич, І. Вагилевич, Я. Головацький), що видав альманах «Русалка Дністровая».",
+                        "answer": "«Руська трійця»",
+                        "insight": "§ 10–11, с. 69–71: започаткували нову українську літературу в Галичині."
+                  },
+                  {
+                        "situation": "Культурно-просвітницьке видавниче товариство, засноване в липні 1848 р. у Львові (видало понад 80 доступних книжок для народу, зокрема «Читанку» М. Шашкевича).",
+                        "answer": "Галицько-Руська матиця",
+                        "insight": "§ 12, с. 75: поширювало освіту й знання рідною мовою серед широких верств населення."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "v5_d1",
+                        "label": "Закріпачення селян Лівобережної та Слобідської України російським урядом"
+                  },
+                  {
+                        "id": "v5_d2",
+                        "label": "Перейменування Хаджибея на Одесу"
+                  },
+                  {
+                        "id": "v5_d3",
+                        "label": "Заснування першої української газети в Наддніпрянщині «Харьковский еженедельник»"
+                  },
+                  {
+                        "id": "v5_d4",
+                        "label": "Видання збірки «Малоросійські пісні» Михайлом Максимовичем"
+                  },
+                  {
+                        "id": "v5_d5",
+                        "label": "Промова Маркіяна Шашкевича українською мовою в семінарії («Голос галичан»)"
+                  },
+                  {
+                        "id": "v5_d6",
+                        "label": "Вибори українських депутатів до Австрійського парламенту (рейхстагу)"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "v5_d4",
+                  "v5_d2",
+                  "v5_d6",
+                  "v5_d1",
+                  "v5_d5",
+                  "v5_d3"
+            ],
+            "block3Items": [
+                  {
+                        "id": "v5_f1",
+                        "text": "За Бухарестським мирним договором 1812 року до Російської імперії відійшли Бессарабія та придунайські фортеці Ізмаїл, Кілія, Аккерман і Хотин.",
+                        "isFake": false,
+                        "fixes": [
+                              "Бухарестський мир передав Крим Османській імперії",
+                              "За Бухарестським миром Галичина відійшла до Росії",
+                              "Договір 1812 року був підписаний між Францією та Австрією"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 3, с. 17)."
+                  },
+                  {
+                        "id": "v5_f2",
+                        "text": "В Україні в першій половині ХІХ ст. національно-визвольний рух очолили великі українські промисловці-фабриканти, оскільки інтелігенція була байдужою до мови й культури.",
+                        "isFake": true,
+                        "fixes": [
+                              "Через колоніальну економіку українська буржуазія була слабкою, тому провідну роль у національному відродженні взяла освічена інтелігенція",
+                              "Національний рух очолив російський цар Микола І",
+                              "У першій половині ХІХ ст. в Україні не існувало жодного культурного руху"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Інтелігенція стала головним рушієм національного пробудження (§ 1, с. 7)."
+                  },
+                  {
+                        "id": "v5_f3",
+                        "text": "Буковина з 1849 року стала окремою провінцією (коронним краєм) у складі Австрійської імперії.",
+                        "isFake": false,
+                        "fixes": [
+                              "Буковина у 1849 році увійшла до складу Київського генерал-губернаторства",
+                              "Буковина була незалежною державою з 1775 року",
+                              "Буковина ніколи не належала Австрійській імперії"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 2, с. 10)."
+                  },
+                  {
+                        "id": "v5_f4",
+                        "text": "Трактат «Історія Русів» написав Олександр Духнович на Закарпатті в 1848 році.",
+                        "isFake": true,
+                        "fixes": [
+                              "«Історію Русів» створили в колах Новгород-Сіверського автономістського гуртка (кін. XVIII — поч. ХІХ ст.) на Чернігово-Сіверщині",
+                              "«Історію Русів» написав Іван Капущак у Відні",
+                              "«Історія Русів» була статутом Північного товариства декабристів"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Твір походить із середовища лівобережної козацької старшини — автономістів (§ 6, с. 36–37)."
+                  },
+                  {
+                        "id": "v5_f5",
+                        "text": "Після розгрому Кирило-Мефодіївського братства в 1847 році всіх його учасників відпустили без покарання.",
+                        "isFake": true,
+                        "fixes": [
+                              "Учасників суворо покарали: М. Гулака ув’язнили на 3 роки, М. Костомарова заслали в Саратов, а Т. Шевченка віддали на 10 років у солдати із забороною писати й малювати",
+                              "Усіх братчиків обрали депутатами австрійського парламенту",
+                              "Братство добровільно розпустилося в 1812 році"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Російський царизм жорстоко розправився з першою українською таємною політичною організацією (§ 7, с. 47)."
+                  },
+                  {
+                        "id": "v5_f6",
+                        "text": "Олександр Духнович закликав закарпатців відмовитися від рідної мови та закрити сільські школи.",
+                        "isFake": true,
+                        "fixes": [
+                              "О. Духнович відкрив школи в понад 70 селах Закарпаття, написав буквар і присвятив життя збереженню рідної мови та самосвідомості",
+                              "О. Духнович був отаманом Задунайської Січі",
+                              "О. Духнович очолював повстання Чернігівського полку"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! О. Духнович — найвидатніший «будитель» Закарпаття (§ 10–11, с. 66–67)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "id": "v5_c1",
+                        "prompt": "Порівняй роль Харкова (поч. ХІХ ст.) і Києва (з 1830–40-х рр.) в українському національному відродженні Наддніпрянщини.",
+                        "options": [
+                              "Харків (університет 1805 р., преса, романтики) дав старт фольклорно-етнографічному етапу, а Київ (університет 1834 р., Кирило-Мефодіївське братство 1845–1847 рр.) перевів рух на політичний рівень",
+                              "Харків і Київ перебували у складі Австрійської імперії",
+                              "У Харкові забороняли будь-які газети, а в Києві не було університету",
+                              "Обидва міста відігравали роль лише морських портів порто-франко"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 6–7: центр відродження поступово переміщувався з Харкова до Києва, поглиблюючись від культури до політики."
+                  },
+                  {
+                        "id": "v5_c2",
+                        "prompt": "Чому історики вважають 1848 рік («Весна народів») переломним у формуванні української ідентичності на західноукраїнських землях?",
+                        "options": [
+                              "Було скасовано панщину, створено першу політичну організацію (ГРР), засновано газету «Зоря Галицька», проголошено єдність із наддніпрянцями та здобуто перший парламентський досвід",
+                              "Західноукраїнські землі стали незалежною державою ще в травні 1848 р.",
+                              "У 1848 році на Закарпатті винайшли перший паровий цукровий завод",
+                              "У 1848 році Австрія передала Галичину Польщі"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 12, с. 73–79: за два революційні роки галицькі українці пройшли шлях від підданих до свідомої політичної спільноти."
+                  }
+            ]
+      }
+};
+
+    const STORAGE_KEY = 'ukrhist9_sem1_hub_v1';
+
+    let state = {
+      view: 'hub',
+      studentName: '',
+      studentClass: '9 клас (Історія України)',
+      gasUrl: DEFAULT_GOOGLE_SCRIPT_URL,
+      teacherMode: false,
+      showKeys: false,
+      results: {
+        track1: null,
+        track2: null,
+        track3: null,
+        summative: null
+      },
+      session: {
+        startTime: null,
+        tabSwitches: 0,
+        track1Attempt: 1,
+        track1Answers: {},
+        track1Checked: false,
+        track1Reflection: '',
+        track2Attempt: 1,
+        track2Fakes: {},
+        track2Fixes: {},
+        track2Checked: false,
+        track2Reflection: '',
+        track3Answers: {},
+        track3Checked: false,
+        track3Reflection: '',
+        summativeVariant: 1,
+        sumB1: {},
+        sumB2Order: [],
+        sumB3Fakes: {},
+        sumB3Fixes: {},
+        sumB4: {},
+        sumReflection: '',
+        sumChecked: false
+      }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.studentName) state.studentName = parsed.studentName;
+          if (parsed.studentClass) state.studentClass = parsed.studentClass;
+          if (parsed.gasUrl && !DEFAULT_GOOGLE_SCRIPT_URL) state.gasUrl = parsed.gasUrl;
+          if (parsed.results) state.results = { ...state.results, ...parsed.results };
+        }
+      } catch (e) { /* sandbox-safe */ }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const v = parseInt(params.get('v'), 10);
+        if (v === 1 || v === 2) state.session.summativeVariant = v;
+        else state.session.summativeVariant = Math.random() < 0.5 ? 1 : 2;
+      } catch (e) {
+        state.session.summativeVariant = 1;
+      }
+      state.session.sumB2Order = [...SUMMATIVE_VARIANTS[state.session.summativeVariant].block2InitialOrder];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          gasUrl: state.gasUrl,
+          results: state.results
+        }));
+      } catch (e) { /* sandbox-safe */ }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.view !== 'hub' && state.session.startTime) {
+        state.session.tabSwitches += 1;
+      }
+    });
+
+    // =========================================================================
+    // УТИЛІТИ
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-slate-900 text-white',
+        success: 'bg-emerald-700 text-white',
+        warn: 'bg-amber-600 text-white',
+        error: 'bg-rose-700 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3600);
+    }
+
+    function copyText(text, successMsg = 'Скопійовано в буфер обміну!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Не вдалося скопіювати автоматично.', 'warn');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function computeRiskFlag(durationSec, tabSwitches) {
+      const flags = [];
+      if (durationSec < 35) flags.push(`Дуже швидко (${durationSec}с)`);
+      if (tabSwitches >= 3) flags.push(`Перемикань вкладок: ${tabSwitches}`);
+      return flags.length ? flags.join('; ') : 'OK';
+    }
+
+    function ensureStudentName() {
+      const input = document.getElementById('student-name');
+      const name = (input.value || '').trim();
+      if (!name) {
+        showToast('Спочатку впишіть своє прізвище та ім’я у верхньому полі!', 'warn');
+        input.focus();
+        input.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+        setTimeout(() => input.classList.remove('ring-2', 'ring-rose-500', 'border-rose-500'), 2200);
+        return false;
+      }
+      state.studentName = name;
+      saveState();
+      return true;
+    }
+
+    async function sendToGoogleSheets(payload, trackKey) {
+      const url = (state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim();
+      if (!url) {
+        showToast('URL Google Таблиці для 9 класу (Історія України) ще не підключений учителем. Скопіюйте текстовий звіт або збережіть PDF.', 'warn');
+        return false;
+      }
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (state.results[trackKey]) {
+          state.results[trackKey].sent = true;
+          saveState();
+        }
+        showToast('Результат успішно надіслано в Google Таблицю вчителя!', 'success');
+        render();
+        return true;
+      } catch (err) {
+        showToast('Помилка з’єднання. Зробіть скріншот екрана або скопіюйте звіт і надішліть у Viber вчителю.', 'error');
+        return false;
+      }
+    }
+
+    function getLevelLabel(grade12) {
+      if (grade12 >= 10) return { label: 'Високий рівень', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+      if (grade12 >= 7) return { label: 'Достатній рівень', cls: 'bg-sky-100 text-sky-800 border-sky-200' };
+      if (grade12 >= 4) return { label: 'Середній рівень', cls: 'bg-amber-100 text-amber-800 border-amber-200' };
+      return { label: 'Початковий рівень', cls: 'bg-rose-100 text-rose-800 border-rose-200' };
+    }
+
+    function startTrackTimer() {
+      state.session.startTime = Date.now();
+      state.session.tabSwitches = 0;
+    }
+
+    function getElapsedSec() {
+      if (!state.session.startTime) return 0;
+      return Math.max(1, Math.round((Date.now() - state.session.startTime) / 1000));
+    }
+
+    // =========================================================================
+    // ГОЛОВНА СТОРІНКА (КАРТА ЕКСПЕДИЦІЇ)
+    // =========================================================================
+    function renderHub() {
+      const r = state.results;
+      const completedCount = [r.track1, r.track2, r.track3, r.summative].filter(Boolean).length;
+      const grades = [r.track1, r.track2, r.track3, r.summative].filter(Boolean).map(x => x.grade12);
+      const avgGrade = grades.length ? (grades.reduce((a, b) => a + b, 0) / grades.length).toFixed(1) : '—';
+
+      const cardStatus = (res) => {
+        if (!res) return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Не пройдено</span>`;
+        const lvl = getLevelLabel(res.grade12);
+        return `<span class="px-2.5 py-1 rounded-full text-xs font-bold border ${lvl.cls}">${res.grade12} / 12 б.</span>`;
+      };
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- Hero Banner -->
+          <div class="bg-white rounded-3xl border-2 border-amber-100 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> Історія України • 9 клас (НУШ) • § 1–12 • Оцінювання за ГР1–ГР3
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Аналітична лабораторія: Україна в «довгому ХІХ столітті» (1772–1849)
+                </h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Зароби до <strong>3 поточних оцінок</strong> у місіях 1–3 та склади <strong>Підсумкову роботу (5 вар.)</strong>. У місіях 1 і 2 після Спроби 1 ти отримаєш підказки за параграфами й зможеш пройти Спробу 2, щоб отримати <strong>+1 формувальний бонус</strong>.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 shrink-0">
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-center min-w-[115px]">
+                  <div class="text-2xl font-extrabold text-amber-800">${completedCount} / 4</div>
+                  <div class="text-xs text-amber-700 font-semibold">Місій пройдено</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 text-center min-w-[115px]">
+                  <div class="text-2xl font-extrabold text-teal-800">${avgGrade}</div>
+                  <div class="text-xs text-teal-700 font-semibold">Середній бал</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress & Badges -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+                <span>Прогрес проходження модулів</span>
+                <span class="text-amber-700">${Math.round((completedCount / 4) * 100)}%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-teal-600 transition-all duration-500" style="width: ${Math.round((completedCount / 4) * 100)}%"></div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track1 ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>🧭</span><span>Хронолог епохи</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track2 ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>🔎</span><span>Історичний детектив</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track3 ? 'bg-teal-50 border-teal-300 text-teal-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>⚖️</span><span>Аналітик джерел</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.summative ? 'bg-orange-50 border-orange-300 text-orange-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>🌍</span><span>Магістр історії</span>
+                </div>
+              </div>
+            </div>
+            <!-- Mandatory Viber / Screenshot Reminder -->
+            <div class="mt-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border-2 border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-2.5 text-xs sm:text-sm text-amber-950 leading-snug">
+                <span class="text-lg shrink-0">📸</span>
+                <div>
+                  <strong class="font-extrabold text-amber-900">ОБОВ’ЯЗКОВО! Не забудь зберегти результат:</strong>
+                  після проходження кожної місії <strong>зроби скріншот екрана</strong> або натисни <strong>«Копіювати звіт для Viber»</strong> і надішли його вчителю у Viber.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Track Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">
+                    <i data-lucide="hourglass" class="w-3.5 h-3.5"></i> Поточна №1 • ГР1
+                  </span>
+                  ${cardStatus(r.track1)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Модуль 1 (ГР1): Час і простір двох імперій (§ 1–12)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  10 аналітичних запитань про поділи Речі Посполитої, дві імперії, модернізацію, відродження та «Весну народів» (§ 1–12). Є 2 спроби!
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 5–7 хв</span>
+                <button data-goto="track1" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track1 ? 'Переглянути / Покращити' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 text-xs font-bold">
+                    <i data-lucide="search-check" class="w-3.5 h-3.5"></i> Поточна №2 • ГР2
+                  </span>
+                  ${cardStatus(r.track2)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Модуль 2: Фактчекінг джерел (ГР2)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  8 історичних тез за § 1–12: знайди рівно 4 фейки й обери аргументоване спростування. Є Спроба 2!
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 7–10 хв</span>
+                <button data-goto="track2" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track2 ? 'Переглянути / Покращити' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold">
+                    <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i> Поточна №3 • ГР3
+                  </span>
+                  ${cardStatus(r.track3)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">[9 кл. ІУ] Модуль 3 (ГР3): Історичні дилеми й аргументація (§ 1–12)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  4 аналітичні кейси з першоджерелами: політика двох імперій, дилема 1812 р., «Книга буття» кирило-мефодіївців, парламентаризм 1848 р.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 8–10 хв</span>
+                <button data-goto="track3" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track3 ? 'Переглянути результат' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-950 via-indigo-950 to-rose-950 text-white rounded-2xl p-5 shadow-md card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold">
+                    <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Підсумкова (5 вар.) • ГР1–ГР3
+                  </span>
+                  ${r.summative ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950">${r.summative.grade12} / 12 б.</span>` : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-amber-100">Підсумкова</span>`}
+                </div>
+                <h3 class="text-lg font-bold mb-1">Підсумкова робота за І семестр • Історія України 9 клас (§ 1–12 • 5 варіантів)</h3>
+                <p class="text-xs sm:text-sm text-amber-100/90">
+                  4 когнітивні блоки на 24 бали (шкала 1–12): Радар понять, Ефект доміно, Фактчекінг і Кабінет дослідника. 2 рівноцінні варіанти.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-white/15">
+                <span class="text-xs text-amber-200 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 15–20 хв</span>
+                <button data-goto="summative" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition">
+                  ${r.summative ? 'Переглянути картку' : 'Пройти Підсумкова (5 вар.) →'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          ${completedCount > 0 ? renderPortfolioSummary() : ''}
+        </div>
+      `;
+    }
+
+    function renderPortfolioSummary() {
+      const r = state.results;
+      const rows = [
+        { name: 'Місія 1: Відкриття, ідеї та держави (ГР1)', res: r.track1 },
+        { name: 'Модуль 2: Фактчекінг джерел (ГР2) (ГР2)', res: r.track2 },
+        { name: 'Модуль 3: Історичні дилеми й аргументація (ГР3)', res: r.track3 },
+        { name: 'Підсумкова робота (Історія України 9 клас, § 1–12)', res: r.summative }
+      ];
+      return `
+        <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm print-card">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Зведена картка досягнень • 9 клас (Історія України • ГР1–ГР3)</h3>
+              <p class="text-xs text-slate-500">Дослідник: <strong>${state.studentName || 'не вказано'}</strong> (${state.studentClass})</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button id="btn-copy-portfolio" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати звіт для Viber
+              </button>
+              <button id="btn-print-page" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Зберегти PDF
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2 pr-3 font-semibold">Місія</th>
+                  <th class="py-2 px-3 font-semibold">Оцінка (1–12)</th>
+                  <th class="py-2 pl-3 font-semibold">Статус відправки</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${rows.map(row => `
+                  <tr>
+                    <td class="py-2.5 pr-3 font-medium text-slate-800">${row.name}</td>
+                    <td class="py-2.5 px-3 font-bold ${row.res ? 'text-amber-800' : 'text-slate-400'}">${row.res ? row.res.grade12 + ' / 12' : '—'}</td>
+                    <td class="py-2.5 pl-3">
+                      ${!row.res ? '<span class="text-slate-400">Очікує</span>' : (row.res.sent ? '<span class="text-emerald-700 font-semibold">✓ Надіслано в таблицю</span>' : '<span class="text-amber-700 font-medium">Збережено локально</span>')}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 1 (ГР1)
+    // =========================================================================
+    function renderTrack1() {
+      const attempt = state.session.track1Attempt;
+      const questions = TRACK1_SETS[attempt];
+      const checked = state.session.track1Checked;
+      const ans = state.session.track1Answers;
+      const saved = state.results.track1;
+
+      let correctCount = 0;
+      if (checked) {
+        questions.forEach((item, idx) => { if (ans[idx] === item.correct) correctCount++; });
+      }
+      const rawGrade12 = Math.max(1, Math.min(12, Math.round((correctCount / questions.length) * 11) + (correctCount === questions.length ? 1 : 0)));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Поточна оцінка №1 • ГР1</span>
+                <span class="px-2.5 py-0.5 rounded-md ${attempt === 1 ? 'bg-sky-100 text-sky-900' : 'bg-emerald-100 text-emerald-900'} text-xs font-bold">
+                  ${attempt === 1 ? 'Спроба 1 (Формувальна)' : 'Спроба 2 (Залікова + бонус)'}
+                </span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">[9 кл. ІУ] Модуль 1 (ГР1): Час і простір «довгого ХІХ ст.» (§ 1–12)</h2>
+              <p class="text-xs text-slate-600 mt-1">Обери правильну відповідь у кожному із 10 запитань. Після перевірки ти побачиш точні підказки за параграфами.</p>
+            </div>
+            <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 no-print">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> До огляду
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${questions.map((item, idx) => {
+              const userChoice = ans[idx];
+              const isCorrect = checked && userChoice === item.correct;
+              const isWrong = checked && userChoice !== item.correct;
+              return `
+                <div class="bg-white rounded-xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/30' : isWrong ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200'} p-4 shadow-sm">
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <p class="text-sm font-bold text-slate-900"><span class="text-amber-700 mr-1">${idx + 1}.</span> ${item.q}</p>
+                    <span class="text-[11px] font-medium text-slate-400 shrink-0">${item.ref}</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${item.options.map((opt, oIdx) => {
+                      const selected = userChoice === oIdx;
+                      const showKeyHighlight = state.teacherMode && state.showKeys && oIdx === item.correct;
+                      let btnCls = 'border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-slate-700';
+                      if (selected && !checked) btnCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold ring-1 ring-amber-600';
+                      if (checked && oIdx === item.correct) btnCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                      if (checked && selected && oIdx !== item.correct) btnCls = 'border-rose-500 bg-rose-100 text-rose-950 font-semibold';
+                      if (showKeyHighlight && !checked) btnCls += ' ring-2 ring-teal-500 bg-teal-50';
+                      return `
+                        <button type="button" ${checked ? 'disabled' : ''} data-t1-q="${idx}" data-t1-o="${oIdx}"
+                          class="text-left px-3 py-2.5 rounded-lg border text-xs sm:text-sm transition ${btnCls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${checked ? `
+                    <div class="mt-3 p-2.5 rounded-lg text-xs ${isCorrect ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                      <strong>${isCorrect ? '✓ Правильно!' : '💡 Повтори (' + item.ref + '):'}</strong> ${item.hint}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Відповіли на <strong>${Object.keys(ans).length} із ${questions.length}</strong> запитань</span>
+              <button id="btn-check-t1" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition">
+                Перевірити Спробу ${attempt}
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track1', {
+            attempt,
+            correctCount,
+            total: questions.length,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track1Reflection,
+            canRetryAttempt2: attempt === 1,
+            resultGroup: 'ГР1 (Час і простір)',
+            trackTitle: '[9 кл. ІУ] Модуль 1 (ГР1): Час і простір «довгого ХІХ ст.» (§ 1–12)'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 2 (ГР2)
+    // =========================================================================
+    function renderTrack2() {
+      const attempt = state.session.track2Attempt;
+      const items = TRACK2_SETS[attempt];
+      const checked = state.session.track2Checked;
+      const fakes = state.session.track2Fakes;
+      const fixes = state.session.track2Fixes;
+      const selectedFakeCount = Object.values(fakes).filter(Boolean).length;
+      const saved = state.results.track2;
+
+      let pts = 0;
+      if (checked) {
+        items.forEach((it) => {
+          if (it.isFake && fakes[it.id]) {
+            pts += 1;
+            if (fixes[it.id] === it.correctFix) pts += 1;
+          }
+        });
+      }
+      const rawGrade12 = pts === 0 ? 1 : Math.min(12, Math.round((pts / 8) * 12));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-900 text-xs font-bold">Поточна оцінка №2 • ГР2</span>
+                <span class="px-2.5 py-0.5 rounded-md ${attempt === 1 ? 'bg-sky-100 text-sky-900' : 'bg-emerald-100 text-emerald-900'} text-xs font-bold">
+                  ${attempt === 1 ? 'Спроба 1 (Формувальна)' : 'Спроба 2 (Залікова + бонус)'}
+                </span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Модуль 2: Фактчекінг джерел (ГР2) — знайди 4 фейки</h2>
+              <p class="text-xs text-slate-600 mt-1">Серед 8 тверджень за § 1–12 (Історія України, 9 клас) чотири правдиві й <strong>рівно 4 містять помилку</strong>. Познач фейки та обери правильне виправлення.</p>
+            </div>
+            <div class="flex items-center gap-3 no-print">
+              <span class="px-3 py-1.5 rounded-lg ${selectedFakeCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} text-xs font-bold">
+                Позначено фейків: ${selectedFakeCount} / 4
+              </span>
+              <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> До огляду
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${items.map((it, idx) => {
+              const markedFake = !!fakes[it.id];
+              const chosenFix = fixes[it.id];
+              const showKey = state.teacherMode && state.showKeys;
+              let borderCls = 'border-slate-200';
+              if (checked) {
+                if (it.isFake && markedFake && chosenFix === it.correctFix) borderCls = 'border-emerald-400 bg-emerald-50/40';
+                else if (!it.isFake && !markedFake) borderCls = 'border-emerald-200 bg-emerald-50/20';
+                else borderCls = 'border-rose-300 bg-rose-50/30';
+              }
+              return `
+                <div class="bg-white rounded-xl border ${borderCls} p-4 shadow-sm">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1 flex-1">
+                      <p class="text-sm font-medium text-slate-900 leading-snug">
+                        <strong class="text-slate-500 mr-1">${idx + 1}.</strong> ${it.text}
+                      </p>
+                      ${showKey ? `<p class="text-[11px] font-bold text-amber-700">Ключ учителя: ${it.isFake ? 'ФЕЙК → ' + it.fixes[it.correctFix] : 'ПРАВДА'}</p>` : ''}
+                    </div>
+                    <button type="button" ${checked ? 'disabled' : ''} data-t2-toggle="${it.id}"
+                      class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${markedFake ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-rose-50 hover:border-rose-300'}">
+                      ${markedFake ? '🚩 Позначено як фейк' : 'Позначити фейк'}
+                    </button>
+                  </div>
+
+                  ${markedFake ? `
+                    <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+                      <p class="text-xs font-semibold text-slate-700">Обери правильне виправлення:</p>
+                      ${it.fixes.map((fx, fIdx) => {
+                        const sel = chosenFix === fIdx;
+                        let fCls = 'border-slate-200 hover:border-amber-400 text-slate-700';
+                        if (sel && !checked) fCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold';
+                        if (checked && it.isFake && fIdx === it.correctFix) fCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                        if (checked && sel && (!it.isFake || fIdx !== it.correctFix)) fCls = 'border-rose-500 bg-rose-100 text-rose-950';
+                        return `
+                          <button type="button" ${checked ? 'disabled' : ''} data-t2-fix-id="${it.id}" data-t2-fix-idx="${fIdx}"
+                            class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${fCls}">
+                            ${fx}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+
+                  ${checked ? `
+                    <div class="mt-3 p-2.5 rounded-lg text-xs bg-slate-50 border border-slate-200 text-slate-700">
+                      <strong>${it.isFake ? '🔎 Розбір (' + it.ref + '):' : '✓ Підтвердження (' + it.ref + '):'}</strong> ${it.insight}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Позначено <strong>${selectedFakeCount} із 4</strong> фейків</span>
+              <button id="btn-check-t2" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition">
+                Перевірити Спробу ${attempt}
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track2', {
+            attempt,
+            correctCount: pts,
+            total: 8,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track2Reflection,
+            canRetryAttempt2: attempt === 1,
+            resultGroup: 'ГР2 (Робота з інформацією)',
+            trackTitle: '[9 кл. ІУ] Модуль 2 (ГР2): Критичний аналіз і фактчекінг (§ 1–12)'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 3 (ГР3)
+    // =========================================================================
+    function renderTrack3() {
+      const checked = state.session.track3Checked;
+      const ans = state.session.track3Answers;
+      const saved = state.results.track3;
+
+      let totalQ = 0, correctCount = 0;
+      TRACK3_CASES.forEach(c => {
+        c.questions.forEach((q, qIdx) => {
+          totalQ++;
+          if (checked && ans[`${c.id}_${qIdx}`] === q.correct) correctCount++;
+        });
+      });
+      const rawGrade12 = correctCount === 0 ? 1 : Math.min(12, Math.round((correctCount / totalQ) * 12));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-teal-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-900 text-xs font-bold">Поточна оцінка №3 • ГР3</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Модуль 3 (ГР3): Історичні дилеми й аргументація (§ 1–12)</h2>
+              <p class="text-xs text-slate-600 mt-1">Проаналізуй 4 дослідницькі кейси та дай обґрунтовані відповіді на 2 запитання до кожного.</p>
+            </div>
+            <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 no-print">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> До огляду
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            ${TRACK3_CASES.map((c) => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">${c.badge}</span>
+                  <h3 class="text-base font-bold text-slate-900 mt-0.5">${c.title}</h3>
+                  <div class="mt-2 p-3.5 rounded-xl bg-amber-50/60 border-l-4 border-teal-600 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    ${c.story}
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  ${c.questions.map((q, qIdx) => {
+                    const key = `${c.id}_${qIdx}`;
+                    const userChoice = ans[key];
+                    const isCorr = checked && userChoice === q.correct;
+                    return `
+                      <div class="space-y-2">
+                        <p class="text-sm font-semibold text-slate-900">${qIdx + 1}) ${q.q}</p>
+                        <div class="grid grid-cols-1 gap-1.5">
+                          ${q.options.map((opt, oIdx) => {
+                            const sel = userChoice === oIdx;
+                            const showKey = state.teacherMode && state.showKeys && oIdx === q.correct;
+                            let cls = 'border-slate-200 hover:border-teal-400 text-slate-700';
+                            if (sel && !checked) cls = 'border-teal-600 bg-teal-50 text-teal-950 font-semibold';
+                            if (checked && oIdx === q.correct) cls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                            if (checked && sel && oIdx !== q.correct) cls = 'border-rose-500 bg-rose-100 text-rose-950';
+                            if (showKey && !checked) cls += ' ring-2 ring-amber-400 bg-amber-50';
+                            return `
+                              <button type="button" ${checked ? 'disabled' : ''} data-t3-key="${key}" data-t3-o="${oIdx}"
+                                class="text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">
+                                ${opt}
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                        ${checked ? `
+                          <div class="p-2.5 rounded-lg text-xs ${isCorr ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-950'}">
+                            <strong>${isCorr ? '✓ Чудовий аналіз!' : '💡 Інсайт:'}</strong> ${q.insight}
+                          </div>
+                        ` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Відповіли на <strong>${Object.keys(ans).length} із ${totalQ}</strong> запитань</span>
+              <button id="btn-check-t3" type="button" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition">
+                Завершити і перевірити кейси
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track3', {
+            attempt: 1,
+            correctCount,
+            total: totalQ,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track3Reflection,
+            canRetryAttempt2: false,
+            resultGroup: 'ГР3 (Аналіз суспільства та спадщини)',
+            trackTitle: '[9 кл. ІУ] Модуль 3 (ГР3): Історичні дилеми й аргументація (§ 1–12)'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // КАРТКА ЗВОРОТНОГО ЗВ'ЯЗКУ (МІСІЇ 1–3)
+    // =========================================================================
+    function renderTrackFeedbackPanel(trackKey, cfg) {
+      const finalGrade = cfg.saved ? cfg.saved.grade12 : cfg.rawGrade12;
+      const bonus = cfg.saved ? (cfg.saved.bonus || 0) : 0;
+      const lvl = getLevelLabel(finalGrade);
+
+      return `
+        <div class="bg-white rounded-2xl border-2 border-amber-500/30 p-5 sm:p-6 shadow-md space-y-4 print-card fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Картка зворотного зв’язку • ${cfg.resultGroup}</p>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${state.studentName || 'Учень'} (${state.studentClass})</h3>
+              <p class="text-xs text-slate-500">${cfg.trackTitle} • Спроба ${cfg.attempt}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-3xl font-extrabold text-amber-800">${finalGrade} <span class="text-base font-semibold text-slate-400">/ 12</span></div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${lvl.cls}">${lvl.label}</span>
+              ${bonus > 0 ? `<div class="text-[11px] font-bold text-emerald-700 mt-1">+${bonus} формувальний бонус враховано!</div>` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong>Тестовий результат:</strong> ${cfg.correctCount} із ${cfg.total} балів.
+              <p class="text-slate-600 mt-1">
+                ${cfg.correctCount === cfg.total ? 'Бездоганна робота! Ти справжній знавець Стародавнього світу.' : 'Переглянь підказки вище — там вказано параграфи підручника для швидкого повторення.'}
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+              <label for="refl-${trackKey}" class="block font-bold text-amber-950 mb-1">Формувальна рефлексія (напиши або надиктуй голосом 🎙️):</label>
+              <div class="flex gap-1.5">
+                <input id="refl-${trackKey}" type="text" value="${(cfg.reflectionVal || '').replace(/"/g, '&quot;')}"
+                  placeholder="Напр.: запам’ятав різницю між тотемізмом і фетишизмом"
+                  class="flex-1 px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button type="button" data-voice-target="refl-${trackKey}" title="Надиктувати голосом (українською)"
+                  class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 transition">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2 no-print">
+            <span>📸 <strong>Не забудь!</strong> Зроби <strong>скріншот оцінки</strong> або надішли скопійований текстовий звіт у <strong>Viber</strong> вчителю.</span>
+
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 no-print">
+            <div class="flex flex-wrap gap-2">
+              ${cfg.canRetryAttempt2 ? `
+                <button data-retry-a2="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i> Пройти Спробу 2 (новий варіант + бонус)
+                </button>
+              ` : ''}
+              <button data-send-track="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                <i data-lucide="send" class="w-4 h-4"></i> ${cfg.saved && cfg.saved.sent ? 'Надіслати повторно' : 'Надіслати вчителю в таблицю'}
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-copy-track="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Звіт для Viber
+              </button>
+              <button id="btn-print-card" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ФІНАЛЬНИЙ КВЕСТ (ПІДСУМКОВА РОБОТА, 24 бали -> 1–12, 2 варіанти)
+    // =========================================================================
+    function renderSummative() {
+      const vNum = state.session.summativeVariant;
+      const v = SUMMATIVE_VARIANTS[vNum];
+      const checked = state.session.sumChecked;
+      const s = state.session;
+      const showKey = state.teacherMode && state.showKeys;
+      const selectedFakeCount = Object.values(s.sumB3Fakes).filter(Boolean).length;
+
+      let b1Score = 0, b2Score = 0, b3Score = 0, b4Score = 0;
+      if (checked) {
+        v.block1Items.forEach((it, idx) => { if (s.sumB1[idx] === it.answer) b1Score++; });
+        v.block2Correct.forEach((it, idx) => { if (s.sumB2Order[idx] === it.id) b2Score++; });
+        v.block3Items.forEach((it) => {
+          if (it.isFake && s.sumB3Fakes[it.id]) {
+            b3Score++;
+            if (s.sumB3Fixes[it.id] === it.correctFix) b3Score++;
+          }
+        });
+        v.block4Cases.forEach((c) => { if (s.sumB4[c.id] === c.correct) b4Score += 2; });
+      }
+      const total24 = b1Score + b2Score + b3Score + b4Score;
+      const grade12 = total24 === 0 ? 1 : Math.ceil(total24 / 2);
+      const lvl = getLevelLabel(grade12);
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-gradient-to-r from-slate-950 via-indigo-950 to-rose-950 text-white rounded-2xl p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-200 text-xs font-bold">Підсумкова (5 вар.) • Підсумкова робота • 24 бали → 1–12</span>
+              <h2 class="text-lg sm:text-xl font-extrabold mt-1">Історія України (9 клас): Довге ХІХ століття (§ 1–12)</h2>
+              <p class="text-xs text-amber-100/90 mt-0.5">5 рівноцінних варіантів • 4 когнітивні блоки (24 б. → 1–12) + рефлексія за ГР1–ГР3.</p>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <div class="inline-flex flex-wrap rounded-xl bg-white/10 p-1 gap-0.5">
+                ${[1, 2, 3, 4, 5].map(n => `<button type="button" data-sum-variant="${n}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${vNum === n ? 'bg-amber-400 text-slate-950' : 'text-amber-100 hover:bg-white/10'}">В${n}</button>`).join('')}
+              </div>
+              <button data-goto="hub" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">До огляду</button>
+            </div>
+          </div>
+
+          <!-- БЛОК 1 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 1. Радар понять</h3>
+                <p class="text-xs text-slate-500">Добери точний термін до кожної ситуації (2 слова у списку зайві).</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b1Score + ' / 6 б.' : '6 балів'}</span>
+            </div>
+            <div class="space-y-3">
+              ${v.block1Items.map((it, idx) => {
+                const val = s.sumB1[idx] || '';
+                const ok = checked && val === it.answer;
+                return `
+                  <div class="p-3.5 rounded-xl border ${checked ? (ok ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-slate-50/50'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex-1">
+                      <p class="text-xs sm:text-sm text-slate-800 font-medium"><strong>${idx + 1}.</strong> ${it.situation}</p>
+                      ${showKey ? `<p class="text-[11px] font-bold text-amber-700 mt-1">Ключ: ${it.answer}</p>` : ''}
+                      ${checked ? `<p class="text-[11px] mt-1 ${ok ? 'text-emerald-800' : 'text-rose-800'}"><strong>${ok ? '✓ Правильно!' : 'Правильно: ' + it.answer + '.'}</strong> ${it.insight}</p>` : ''}
+                    </div>
+                    <select ${checked ? 'disabled' : ''} data-sum-b1="${idx}" class="sm:w-52 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                      <option value="">— Обери термін —</option>
+                      ${v.block1Terms.map(t => `<option value="${t}" ${val === t ? 'selected' : ''}>${t}</option>`).join('')}
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 2 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 2. Ефект доміно (Лінія часу)</h3>
+                <p class="text-xs text-slate-500">Розташуй етапи від найдавнішого (1) до найпізнішого (6) кнопками Вгору / Вниз.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b2Score + ' / 6 б.' : '6 балів'}</span>
+            </div>
+            <div class="space-y-2">
+              ${s.sumB2Order.map((id, idx) => {
+                const item = v.block2Correct.find(x => x.id === id);
+                const correctPos = v.block2Correct.findIndex(x => x.id === id);
+                const isExact = checked && correctPos === idx;
+                return `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${checked ? (isExact ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-white'}">
+                    <div class="flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-lg bg-amber-700 text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <div>
+                        <p class="text-xs sm:text-sm font-medium text-slate-800">${item ? item.label : ''}</p>
+                        ${showKey || (checked && !isExact) ? `<p class="text-[11px] font-semibold text-amber-700">Правильна позиція: №${correctPos + 1}</p>` : ''}
+                      </div>
+                    </div>
+                    ${!checked ? `
+                      <div class="flex items-center gap-1 shrink-0 no-print">
+                        <button type="button" data-sum-b2-move="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''}
+                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Вгору">
+                          <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" data-sum-b2-move="${idx}" data-dir="1" ${idx === s.sumB2Order.length - 1 ? 'disabled' : ''}
+                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Вниз">
+                          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 3 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 3. Фактчекінг (рівно 4 фейки)</h3>
+                <p class="text-xs text-slate-500">1 бал за виявлення фейку + 1 бал за правильне виправлення.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg ${selectedFakeCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} text-xs font-bold">
+                  Фейків: ${selectedFakeCount} / 4
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b3Score + ' / 8 б.' : '8 балів'}</span>
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${v.block3Items.map((it, idx) => {
+                const marked = !!s.sumB3Fakes[it.id];
+                const chosenFix = s.sumB3Fixes[it.id];
+                return `
+                  <div class="p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                      <div class="flex-1">
+                        <p class="text-xs sm:text-sm font-medium text-slate-800"><strong>${idx + 1}.</strong> ${it.text}</p>
+                        ${showKey ? `<p class="text-[11px] font-bold text-amber-700 mt-1">Ключ: ${it.isFake ? 'ФЕЙК → ' + it.fixes[it.correctFix] : 'ПРАВДА'}</p>` : ''}
+                      </div>
+                      <button type="button" ${checked ? 'disabled' : ''} data-sum-b3-toggle="${it.id}"
+                        class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${marked ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-rose-50'}">
+                        ${marked ? '🚩 Фейк' : 'Позначити фейк'}
+                      </button>
+                    </div>
+                    ${marked ? `
+                      <div class="pl-2 border-l-2 border-rose-300 space-y-1.5">
+                        ${it.fixes.map((fx, fIdx) => {
+                          const sel = chosenFix === fIdx;
+                          let fCls = 'border-slate-200 hover:border-amber-400 text-slate-700';
+                          if (sel && !checked) fCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold';
+                          if (checked && it.isFake && fIdx === it.correctFix) fCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                          if (checked && sel && (!it.isFake || fIdx !== it.correctFix)) fCls = 'border-rose-500 bg-rose-100 text-rose-950';
+                          return `
+                            <button type="button" ${checked ? 'disabled' : ''} data-sum-b3-fix-id="${it.id}" data-sum-b3-fix-idx="${fIdx}"
+                              class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${fCls}">
+                              ${fx}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                    ${checked ? `<p class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg">${it.insight}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 4 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 4. Кабінет дослідника (Високий рівень)</h3>
+                <p class="text-xs text-slate-500">2 проблемні ситуації по 2 бали кожна.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b4Score + ' / 4 б.' : '4 бали'}</span>
+            </div>
+            <div class="space-y-4">
+              ${v.block4Cases.map((c, idx) => {
+                const chosen = s.sumB4[c.id];
+                return `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <h4 class="text-sm font-bold text-slate-900">${idx + 1}. ${c.title}</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.prompt}</p>
+                    <div class="space-y-1.5">
+                      ${c.options.map((opt, oIdx) => {
+                        const sel = chosen === oIdx;
+                        let cls = 'bg-white border-slate-200 hover:border-teal-400 text-slate-700';
+                        if (sel && !checked) cls = 'border-teal-600 bg-teal-50 text-teal-950 font-semibold';
+                        if (checked && oIdx === c.correct) cls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                        if (checked && sel && oIdx !== c.correct) cls = 'border-rose-500 bg-rose-100 text-rose-950';
+                        if (showKey && !checked && oIdx === c.correct) cls += ' ring-2 ring-amber-400';
+                        return `
+                          <button type="button" ${checked ? 'disabled' : ''} data-sum-b4-id="${c.id}" data-sum-b4-idx="${oIdx}"
+                            class="w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">
+                            ${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                    ${checked ? `<p class="text-xs text-teal-900 bg-teal-50 p-2.5 rounded-lg"><strong>💡 Інсайт:</strong> ${c.insight}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 5 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Блок 5. Самооцінка (напиши або надиктуй голосом 🎙️ — не знижує оцінку)</h3>
+            <div class="flex gap-2">
+              <input id="sum-reflection-input" type="text" value="${(s.sumReflection || '').replace(/"/g, '&quot;')}"
+                placeholder="Одне відкриття або запитання після цієї мандрівки Раннім Новим часом..."
+                class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button type="button" data-voice-target="sum-reflection-input" title="Надиктувати голосом (українською)"
+                class="px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="mic" class="w-4 h-4"></i> Голосом
+              </button>
+            </div>
+          </section>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex justify-end no-print">
+              <button id="btn-check-summative" type="button" class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-md transition">
+                Завершити і перевірити Підсумкова (5 вар.)
+              </button>
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl border-2 border-amber-500/40 p-6 shadow-md space-y-4 print-card fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Підсумкова картка І семестру • 9 клас (Історія України) • ${v.title}</p>
+                  <h3 class="text-xl font-extrabold text-slate-900">${state.studentName || 'Учень'} (${state.studentClass})</h3>
+                  <p class="text-xs text-slate-500">Тестовий бал: <strong>${total24} / 24</strong> (Б1: ${b1Score}/6 • Б2: ${b2Score}/6 • Б3: ${b3Score}/8 • Б4: ${b4Score}/4)</p>
+                </div>
+                <div class="text-right">
+                  <div class="text-4xl font-extrabold text-amber-800">${grade12} <span class="text-base font-semibold text-slate-400">/ 12</span></div>
+                  <span class="inline-block mt-1 px-3 py-0.5 rounded-full text-xs font-bold border ${lvl.cls}">${lvl.label}</span>
+                </div>
+              </div>
+              <div class="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2 no-print">
+                <span>📸 <strong>Не забудь!</strong> Зроби <strong>скріншот підсумкової оцінки</strong> або надішли скопійований звіт у <strong>Viber</strong> вчителю.</span>
+
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+                <button data-send-track="summative" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+                  <i data-lucide="send" class="w-4 h-4"></i> ${state.results.summative && state.results.summative.sent ? 'Надіслати повторно в таблицю' : 'Надіслати вчителю в Google Таблицю'}
+                </button>
+                <div class="flex gap-2">
+                  <button data-copy-track="summative" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Звіт для Viber
+                  </button>
+                  <button id="btn-print-card" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ЛОГІКА ПЕРЕВІРКИ, НАВІГАЦІЇ ТА ГОЛОСУ
+    // =========================================================================
+    function switchView(newView) {
+      state.view = newView;
+      if (newView !== 'hub') startTrackTimer();
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.view === newView) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-700', 'hover:bg-amber-50');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-700', 'hover:bg-amber-50');
+        }
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildTextReport(trackKey) {
+      const r = state.results[trackKey];
+      if (!r) return '';
+      return [
+        `🏛️ 9 клас • Історія України (§ 1–12)`,
+        `👤 Учень: ${state.studentName || 'Не вказано'} (${state.studentClass})`,
+        `📌 Робота: ${r.trackTitle}`,
+        `🎯 Група результатів: ${r.resultGroup}`,
+        `⭐ Оцінка: ${r.grade12} / 12 (${r.rawScore})`,
+        r.bonus ? `✨ Формувальний бонус: +${r.bonus} бал` : null,
+        `⏱ Час: ${r.durationSec} сек | Ризик: ${r.riskFlag}`,
+        r.reflection ? `💬 Рефлексія: ${r.reflection}` : null
+      ].filter(Boolean).join('\n');
+    }
+
+    function finalizeTrackResult(trackKey, payloadMeta) {
+      const durationSec = getElapsedSec();
+      const tabSwitches = state.session.tabSwitches;
+      const riskFlag = computeRiskFlag(durationSec, tabSwitches);
+
+      const prev = state.results[trackKey];
+      let finalGrade = payloadMeta.rawGrade12;
+      let bonus = 0;
+
+      if (payloadMeta.attempt === 2) {
+        const prevGrade = prev ? (prev.attempt1Grade || prev.grade12) : 0;
+        if (payloadMeta.rawGrade12 > prevGrade || payloadMeta.rawGrade12 >= 10) {
+          bonus = 1;
+          finalGrade = Math.min(12, Math.max(payloadMeta.rawGrade12 + bonus, prevGrade));
+        } else {
+          finalGrade = Math.max(payloadMeta.rawGrade12, prevGrade);
+        }
+      }
+
+      if (finalGrade >= 10 && typeof window.confetti === 'function') {
+        try { window.confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } }); } catch (e) {}
+      }
+
+      state.results[trackKey] = {
+        trackTitle: payloadMeta.trackTitle,
+        resultGroup: payloadMeta.resultGroup,
+        attemptInfo: payloadMeta.attemptInfo,
+        rawScore: payloadMeta.rawScore,
+        attempt1Grade: payloadMeta.attempt === 1 ? payloadMeta.rawGrade12 : (prev ? prev.attempt1Grade : payloadMeta.rawGrade12),
+        bonus,
+        grade12: finalGrade,
+        durationSec,
+        tabSwitches,
+        riskFlag,
+        reflection: payloadMeta.reflection || '',
+        sent: false
+      };
+      saveState();
+
+      if ((state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim()) {
+        const res = state.results[trackKey];
+        sendToGoogleSheets({
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          trackTitle: res.trackTitle,
+          resultGroup: res.resultGroup,
+          attemptInfo: res.attemptInfo,
+          rawScore: res.rawScore,
+          formativeBonus: res.bonus,
+          grade12: res.grade12,
+          durationSec: res.durationSec,
+          tabSwitches: res.tabSwitches,
+          riskFlag: res.riskFlag,
+          reflection: res.reflection
+        }, trackKey);
+      }
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (state.view === 'hub') root.innerHTML = renderHub();
+      else if (state.view === 'track1') root.innerHTML = renderTrack1();
+      else if (state.view === 'track2') root.innerHTML = renderTrack2();
+      else if (state.view === 'track3') root.innerHTML = renderTrack3();
+      else if (state.view === 'summative') root.innerHTML = renderSummative();
+
+      const footerStatus = document.getElementById('footer-gas-status');
+      if (footerStatus && (state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim()) {
+        footerStatus.className = 'text-emerald-700 font-semibold';
+        footerStatus.textContent = '✓ Google Таблиця (9 клас • Історія України) підключена • Оцінювання НУШ 1–12';
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.goto));
+      });
+
+      document.querySelectorAll('[data-t1-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track1Answers[parseInt(btn.dataset.t1Q, 10)] = parseInt(btn.dataset.t1O, 10);
+          render();
+        });
+      });
+      const btnCheckT1 = document.getElementById('btn-check-t1');
+      if (btnCheckT1) {
+        btnCheckT1.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const qs = TRACK1_SETS[state.session.track1Attempt];
+          if (Object.keys(state.session.track1Answers).length < qs.length) {
+            showToast('Дайте відповідь на всі 10 запитань перед перевіркою!', 'warn');
+            return;
+          }
+          let corr = 0;
+          qs.forEach((it, i) => { if (state.session.track1Answers[i] === it.correct) corr++; });
+          const rawGrade12 = Math.max(1, Math.min(12, Math.round((corr / qs.length) * 11) + (corr === qs.length ? 1 : 0)));
+          state.session.track1Checked = true;
+          finalizeTrackResult('track1', {
+            trackTitle: '[9 кл. ІУ] Модуль 1 (ГР1): Час і простір «довгого ХІХ ст.» (§ 1–12)',
+            resultGroup: 'ГР1 (Час і простір)',
+            attempt: state.session.track1Attempt,
+            attemptInfo: `Спроба ${state.session.track1Attempt}`,
+            rawScore: `${corr}/${qs.length}`,
+            rawGrade12,
+            reflection: state.session.track1Reflection
+          });
+          showToast(state.session.track1Attempt === 1 ? 'Спробу 1 перевірено! Переглянь підказки або покращ бал у Спробі 2.' : 'Спробу 2 зараховано з формувальним бонусом!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-t2-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.t2Toggle;
+          const marked = !!state.session.track2Fakes[id];
+          const count = Object.values(state.session.track2Fakes).filter(Boolean).length;
+          if (!marked && count >= 4) {
+            showToast('Можна позначити рівно 4 фейки! Спочатку зніміть позначку з іншого твердження.', 'warn');
+            return;
+          }
+          state.session.track2Fakes[id] = !marked;
+          if (!state.session.track2Fakes[id]) delete state.session.track2Fixes[id];
+          render();
+        });
+      });
+      document.querySelectorAll('[data-t2-fix-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track2Fixes[btn.dataset.t2FixId] = parseInt(btn.dataset.t2FixIdx, 10);
+          render();
+        });
+      });
+      const btnCheckT2 = document.getElementById('btn-check-t2');
+      if (btnCheckT2) {
+        btnCheckT2.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const count = Object.values(state.session.track2Fakes).filter(Boolean).length;
+          if (count !== 4) {
+            showToast('Позначте рівно 4 фейкові твердження та оберіть виправлення!', 'warn');
+            return;
+          }
+          const items = TRACK2_SETS[state.session.track2Attempt];
+          let pts = 0;
+          items.forEach(it => {
+            if (it.isFake && state.session.track2Fakes[it.id]) {
+              pts++;
+              if (state.session.track2Fixes[it.id] === it.correctFix) pts++;
+            }
+          });
+          const rawGrade12 = pts === 0 ? 1 : Math.min(12, Math.round((pts / 8) * 12));
+          state.session.track2Checked = true;
+          finalizeTrackResult('track2', {
+            trackTitle: '[9 кл. ІУ] Модуль 2 (ГР2): Критичний аналіз і фактчекінг (§ 1–12)',
+            resultGroup: 'ГР2 (Робота з інформацією)',
+            attempt: state.session.track2Attempt,
+            attemptInfo: `Спроба ${state.session.track2Attempt}`,
+            rawScore: `${pts}/8`,
+            rawGrade12,
+            reflection: state.session.track2Reflection
+          });
+          showToast('Фактчекінг перевірено!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-t3-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track3Answers[btn.dataset.t3Key] = parseInt(btn.dataset.t3O, 10);
+          render();
+        });
+      });
+      const btnCheckT3 = document.getElementById('btn-check-t3');
+      if (btnCheckT3) {
+        btnCheckT3.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          let totalQ = 0, corr = 0;
+          TRACK3_CASES.forEach(c => {
+            c.questions.forEach((q, qIdx) => {
+              totalQ++;
+              if (state.session.track3Answers[`${c.id}_${qIdx}`] === q.correct) corr++;
+            });
+          });
+          if (Object.keys(state.session.track3Answers).length < totalQ) {
+            showToast('Дайте відповіді на всі 8 запитань у 4 кейсах!', 'warn');
+            return;
+          }
+          const rawGrade12 = corr === 0 ? 1 : Math.min(12, Math.round((corr / totalQ) * 12));
+          state.session.track3Checked = true;
+          finalizeTrackResult('track3', {
+            trackTitle: '[9 кл. ІУ] Модуль 3 (ГР3): Історичні дилеми й аргументація (§ 1–12)',
+            resultGroup: 'ГР3 (Аналіз суспільства та спадщини)',
+            attempt: 1,
+            attemptInfo: 'Залікова',
+            rawScore: `${corr}/${totalQ}`,
+            rawGrade12,
+            reflection: state.session.track3Reflection
+          });
+          showToast('Кейси перевірено!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-retry-a2]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.retryA2;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (tk === 'track1') {
+            state.session.track1Reflection = reflEl ? reflEl.value.trim() : '';
+            state.session.track1Attempt = 2;
+            state.session.track1Answers = {};
+            state.session.track1Checked = false;
+          } else if (tk === 'track2') {
+            state.session.track2Reflection = reflEl ? reflEl.value.trim() : '';
+            state.session.track2Attempt = 2;
+            state.session.track2Fakes = {};
+            state.session.track2Fixes = {};
+            state.session.track2Checked = false;
+          }
+          startTrackTimer();
+          showToast('Відкрито Спробу 2 (новий варіант). Покращення результату дає +1 формувальний бонус!', 'info');
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-sum-variant]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = parseInt(btn.dataset.sumVariant, 10);
+          state.session.summativeVariant = v;
+          state.session.sumB1 = {};
+          state.session.sumB2Order = [...SUMMATIVE_VARIANTS[v].block2InitialOrder];
+          state.session.sumB3Fakes = {};
+          state.session.sumB3Fixes = {};
+          state.session.sumB4 = {};
+          state.session.sumChecked = false;
+          startTrackTimer();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b1]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          state.session.sumB1[parseInt(sel.dataset.sumB1, 10)] = sel.value;
+        });
+      });
+      document.querySelectorAll('[data-sum-b2-move]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.sumB2Move, 10);
+          const dir = parseInt(btn.dataset.dir, 10);
+          const target = idx + dir;
+          const arr = state.session.sumB2Order;
+          if (target >= 0 && target < arr.length) {
+            [arr[idx], arr[target]] = [arr[target], arr[idx]];
+            render();
+          }
+        });
+      });
+      document.querySelectorAll('[data-sum-b3-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.sumB3Toggle;
+          const marked = !!state.session.sumB3Fakes[id];
+          const count = Object.values(state.session.sumB3Fakes).filter(Boolean).length;
+          if (!marked && count >= 4) {
+            showToast('Ліміт: можна позначити рівно 4 фейки!', 'warn');
+            return;
+          }
+          state.session.sumB3Fakes[id] = !marked;
+          if (!state.session.sumB3Fakes[id]) delete state.session.sumB3Fixes[id];
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b3-fix-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.sumB3Fixes[btn.dataset.sumB3FixId] = parseInt(btn.dataset.sumB3FixIdx, 10);
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b4-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.sumB4[btn.dataset.sumB4Id] = parseInt(btn.dataset.sumB4Idx, 10);
+          render();
+        });
+      });
+      const sumRefl = document.getElementById('sum-reflection-input');
+      if (sumRefl) {
+        sumRefl.addEventListener('input', () => { state.session.sumReflection = sumRefl.value; });
+      }
+      const btnCheckSum = document.getElementById('btn-check-summative');
+      if (btnCheckSum) {
+        btnCheckSum.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const v = SUMMATIVE_VARIANTS[state.session.summativeVariant];
+          let b1 = 0, b2 = 0, b3 = 0, b4 = 0;
+          v.block1Items.forEach((it, idx) => { if (state.session.sumB1[idx] === it.answer) b1++; });
+          v.block2Correct.forEach((it, idx) => { if (state.session.sumB2Order[idx] === it.id) b2++; });
+          v.block3Items.forEach(it => {
+            if (it.isFake && state.session.sumB3Fakes[it.id]) {
+              b3++;
+              if (state.session.sumB3Fixes[it.id] === it.correctFix) b3++;
+            }
+          });
+          v.block4Cases.forEach(c => { if (state.session.sumB4[c.id] === c.correct) b4 += 2; });
+          const total24 = b1 + b2 + b3 + b4;
+          const grade12 = total24 === 0 ? 1 : Math.ceil(total24 / 2);
+          state.session.sumChecked = true;
+          finalizeTrackResult('summative', {
+            trackTitle: '[9 кл. ІУ] Підсумкова робота (§ 1–12)',
+            resultGroup: 'ГР1–ГР3 (Комплексна)',
+            attempt: 1,
+            attemptInfo: `Варіант ${state.session.summativeVariant}`,
+            rawScore: `${total24}/24`,
+            rawGrade12: grade12,
+            reflection: state.session.sumReflection
+          });
+          showToast(`Підсумкова (5 вар.) перевірено! Оцінка: ${grade12} / 12 балів.`, 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-send-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.sendTrack;
+          const res = state.results[tk];
+          if (!res) return;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (reflEl) { res.reflection = reflEl.value.trim(); saveState(); }
+          sendToGoogleSheets({
+            studentName: state.studentName,
+            studentClass: state.studentClass,
+            trackTitle: res.trackTitle,
+            resultGroup: res.resultGroup,
+            attemptInfo: res.attemptInfo,
+            rawScore: res.rawScore,
+            formativeBonus: res.bonus || 0,
+            grade12: res.grade12,
+            durationSec: res.durationSec,
+            tabSwitches: res.tabSwitches,
+            riskFlag: res.riskFlag,
+            reflection: res.reflection
+          }, tk);
+        });
+      });
+
+      document.querySelectorAll('[data-copy-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.copyTrack;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (reflEl && state.results[tk]) { state.results[tk].reflection = reflEl.value.trim(); saveState(); }
+          copyText(buildTextReport(tk), 'Текстовий звіт скопійовано! Надішли його у Viber учителю або зроби скріншот екрана.');
+        });
+      });
+
+      const btnCopyPortfolio = document.getElementById('btn-copy-portfolio');
+      if (btnCopyPortfolio) {
+        btnCopyPortfolio.addEventListener('click', () => {
+          const lines = [
+            `🏛️ Зведений звіт • 9 клас Історія України (§ 1–12)`,
+            `👤 ${state.studentName || 'Учень'} (${state.studentClass})`,
+            ...['track1', 'track2', 'track3', 'summative'].filter(k => state.results[k]).map(k => {
+              const x = state.results[k];
+              return `• ${x.trackTitle}: ${x.grade12}/12 (${x.rawScore})`;
+            })
+          ];
+          copyText(lines.join('\n'), 'Зведений звіт скопійовано! Надішли його у Viber учителю або зроби скріншот екрана.');
+        });
+      }
+
+      const btnPrint = document.getElementById('btn-print-card') || document.getElementById('btn-print-page');
+      if (btnPrint) btnPrint.addEventListener('click', () => window.print());
+
+      document.querySelectorAll('[data-voice-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) {
+            showToast('Ваш браузер не підтримує голосовий ввід. Спробуйте Chrome або введіть текст вручну.', 'warn');
+            return;
+          }
+          const targetInput = document.getElementById(btn.dataset.voiceTarget);
+          if (!targetInput) return;
+          try {
+            const rec = new SpeechRec();
+            rec.lang = 'uk-UA';
+            rec.interimResults = false;
+            rec.maxAlternatives = 1;
+            btn.classList.add('mic-recording', 'bg-rose-600');
+            showToast('🎙️ Слухаю... Говоріть українською!', 'info');
+            rec.onresult = (event) => {
+              const spoken = event.results[0][0].transcript;
+              targetInput.value = targetInput.value ? (targetInput.value + ' ' + spoken) : spoken;
+              targetInput.dispatchEvent(new Event('input'));
+              showToast('Голос розпізнано!', 'success');
+            };
+            rec.onerror = () => showToast('Не вдалося розпізнати голос. Перевірте дозвіл мікрофона.', 'warn');
+            rec.onend = () => btn.classList.remove('mic-recording', 'bg-rose-600');
+            rec.start();
+          } catch (e) {
+            btn.classList.remove('mic-recording', 'bg-rose-600');
+            showToast('Доступ до мікрофона обмежено в цьому режимі перегляду.', 'warn');
+          }
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+
+      const nameInput = document.getElementById('student-name');
+      const classSelect = document.getElementById('student-class');
+      nameInput.value = state.studentName;
+      classSelect.value = state.studentClass;
+
+      nameInput.addEventListener('input', () => { state.studentName = nameInput.value; saveState(); });
+      classSelect.addEventListener('change', () => { state.studentClass = classSelect.value; saveState(); });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      const modalScale = document.getElementById('modal-scale');
+      document.getElementById('btn-open-scale').addEventListener('click', () => modalScale.classList.remove('hidden'));
+      document.getElementById('btn-close-scale').addEventListener('click', () => modalScale.classList.add('hidden'));
+      modalScale.addEventListener('click', (e) => { if (e.target === modalScale) modalScale.classList.add('hidden'); });
+
+      const modalTeacher = document.getElementById('modal-teacher');
+      const pinGate = document.getElementById('teacher-pin-gate');
+      const teacherPanel = document.getElementById('teacher-panel');
+      const pinInput = document.getElementById('teacher-pin-input');
+      const pinError = document.getElementById('pin-error');
+      const gasCodePre = document.getElementById('gas-code-preview');
+      const gasUrlInput = document.getElementById('gas-url-input');
+      const toggleKeys = document.getElementById('toggle-show-keys');
+
+      gasCodePre.textContent = GAS_CODE_TEMPLATE;
+      gasUrlInput.value = state.gasUrl;
+
+      document.getElementById('btn-open-teacher').addEventListener('click', () => {
+        modalTeacher.classList.remove('hidden');
+        if (state.teacherMode) {
+          pinGate.classList.add('hidden');
+          teacherPanel.classList.remove('hidden');
+        } else {
+          pinGate.classList.remove('hidden');
+          teacherPanel.classList.add('hidden');
+          pinInput.value = '';
+          pinError.classList.add('hidden');
+          setTimeout(() => pinInput.focus(), 50);
+        }
+      });
+      document.getElementById('btn-close-teacher').addEventListener('click', () => modalTeacher.classList.add('hidden'));
+      modalTeacher.addEventListener('click', (e) => { if (e.target === modalTeacher) modalTeacher.classList.add('hidden'); });
+
+      document.getElementById('btn-verify-pin').addEventListener('click', () => {
+        if (pinInput.value.trim() === TEACHER_PIN) {
+          state.teacherMode = true;
+          pinGate.classList.add('hidden');
+          teacherPanel.classList.remove('hidden');
+          document.getElementById('teacher-badge').classList.remove('hidden');
+          showToast('Режим учителя активовано!', 'success');
+          render();
+        } else {
+          pinError.classList.remove('hidden');
+        }
+      });
+
+      toggleKeys.addEventListener('change', () => { state.showKeys = toggleKeys.checked; render(); });
+
+      document.getElementById('btn-save-gas-url').addEventListener('click', () => {
+        state.gasUrl = gasUrlInput.value.trim() || DEFAULT_GOOGLE_SCRIPT_URL;
+        saveState();
+        showToast('URL Google Apps Script збережено у цьому браузері!', 'success');
+        render();
+      });
+
+      document.getElementById('btn-copy-gas-code').addEventListener('click', () => {
+        copyText(GAS_CODE_TEMPLATE, 'Код Google Apps Script (9 клас • Історія України) скопійовано!');
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        state.results = { track1: null, track2: null, track3: null, summative: null };
+        saveState();
+        showToast('Локальний прогрес очищено.', 'info');
+        render();
+      });
+
+      document.getElementById('btn-logout-teacher').addEventListener('click', () => {
+        state.teacherMode = false;
+        state.showKeys = false;
+        toggleKeys.checked = false;
+        document.getElementById('teacher-badge').classList.add('hidden');
+        modalTeacher.classList.add('hidden');
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>
