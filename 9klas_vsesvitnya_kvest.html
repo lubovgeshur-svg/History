@@ -1,0 +1,3309 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23064e3b'/%3E%3Cstop offset='55%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23fef3c7' stroke-width='2.6'/%3E%3Cellipse cx='32' cy='32' rx='9' ry='19' fill='none' stroke='%23a7f3d0' stroke-width='2'/%3E%3Cline x1='13' y1='32' x2='51' y2='32' stroke='%23a7f3d0' stroke-width='2'/%3E%3Cpath d='M32 13v38' stroke='%23fde68a' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <title>Епоха революцій і націй • 9 клас • Всесвітня історія (НУШ, Вступ, § 1–8)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 52%, #fffbeb 100%);
+      color: #0f172a;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #164e63 0%, #c2410c 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(22, 78, 99, 0.30);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mic-recording {
+      animation: pulseMic 1s infinite;
+    }
+    @keyframes pulseMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-cyan-900 via-teal-800 to-amber-700 text-white shadow-lg no-print">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/35 flex items-center justify-center text-amber-100 shrink-0 shadow-inner">
+          <i data-lucide="compass" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight">
+            Всесвітня історія • 9 клас • Епоха революцій і націй
+          </h1>
+          <p class="text-xs text-amber-100">
+            НУШ • Вступ, Розділ 1 (§ 1–3), Розділ 2 (§ 4–8): Французька революція, Наполеон, індустріалізація, Британія, Франція, «Весна народів», Італія
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-open-scale" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-medium transition">
+          <i data-lucide="award" class="w-4 h-4 text-amber-200"></i>
+          <span>Шкала 1–12</span>
+        </button>
+        <button id="btn-open-teacher" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/25 hover:bg-slate-900/40 border border-white/30 text-white text-xs font-medium transition">
+          <i data-lucide="key-round" class="w-4 h-4"></i>
+          <span>Учителю</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Student Identity Bar -->
+  <section class="bg-white border-b border-amber-100 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+        <label for="student-name" class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Дослідник / Дослідниця:</label>
+        <input id="student-name" type="text" placeholder="Прізвище та ім’я (напр. Ткаченко Софія)"
+          class="flex-1 min-w-[200px] max-w-xs px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        <select id="student-class" class="px-2.5 py-1.5 text-sm rounded-lg border border-slate-300 bg-slate-50 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="9 клас (Всесвітня історія)" selected>9 клас (Всесвітня історія)</option>
+          <option value="9-А (Всесвітня)">9-А (Всесвітня)</option>
+          <option value="9-Б (Всесвітня)">9-Б (Всесвітня)</option>
+          <option value="9-В (Всесвітня)">9-В (Всесвітня)</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-3 text-xs text-slate-600">
+        <span id="teacher-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Режим учителя активний
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 font-medium">
+          <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Дедлайн: 15 грудня
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white/90 border-b border-amber-100 sticky top-0 z-30 backdrop-blur no-print">
+    <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <button data-view="hub" class="nav-btn tab-active px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="map" class="w-4 h-4"></i> Огляд модулів
+      </button>
+      <button data-view="track1" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="hourglass" class="w-4 h-4 text-amber-600"></i> Модуль 1: Час і простір (ГР1)
+      </button>
+      <button data-view="track2" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="search-check" class="w-4 h-4 text-rose-500"></i> Модуль 2: Фактчекінг (ГР2)
+      </button>
+      <button data-view="track3" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="book-open-check" class="w-4 h-4 text-teal-600"></i> Модуль 3: Кейси (ГР3)
+      </button>
+      <button data-view="summative" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="trophy" class="w-4 h-4 text-orange-600"></i> Підсумкова (5 вар.)
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-amber-100 py-4 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-5xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+      <span>Всесвітня історія • 9 клас • НУШ (Вступ, § 1–8)</span>
+      <span id="footer-gas-status">Формувальне + бальне оцінювання (1–12) • Автозбір у Google Таблицю</span>
+    </div>
+  </footer>
+
+  <!-- Scale Modal -->
+  <div id="modal-scale" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="award" class="w-5 h-5 text-amber-500"></i> Як формується твоя оцінка (1–12)
+        </h2>
+        <button id="btn-close-scale" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-4 text-sm text-slate-700">
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <p class="font-semibold text-amber-900 mb-1">Формувальне оцінювання → Бальне (Місії 1–3)</p>
+          <p class="text-xs leading-relaxed text-amber-900/90">
+            У місіях 1 і 2 ти маєш <strong>2 спроби</strong>. Після <strong>Спроби 1 (тренувальної)</strong> система пояснює помилки та вказує точний параграф підручника. Якщо після короткої рефлексії ти проходиш <strong>Спробу 2 (інший варіант)</strong> і покращуєш результат, у журнал іде найкращий бал + <strong>+1 формувальний бонус</strong> за роботу над помилками (до 12 балів).
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-900 mb-2">Шкала Фінального квесту (24 тестові бали → 1–12):</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200"><strong class="text-rose-800">Початковий (1–3):</strong> 0–6 б.</div>
+            <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200"><strong class="text-amber-800">Середній (4–6):</strong> 7–12 б.</div>
+            <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200"><strong class="text-sky-800">Достатній (7–9):</strong> 13–18 б.</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong class="text-emerald-800">Високий (10–12):</strong> 19–24 б.</div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Формула: кожні 2 тестові бали = +1 бал до оцінки (23–24 б. = 12, 21–22 б. = 11, 19–20 б. = 10 тощо).</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <strong>Групи результатів НУШ:</strong>
+          <ul class="list-disc pl-4 mt-1 space-y-1 text-slate-600">
+            <li><strong>ГР1</strong> — Орієнтується в історичному часі та просторі (Місія 1)</li>
+            <li><strong>ГР2</strong> — Працює з інформацією історичного та суспільствознавчого змісту (Місія 2)</li>
+            <li><strong>ГР3</strong> — Виявляє повагу до спадщини, гідності та аналізує суспільні відносини (Місія 3)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Modal -->
+  <div id="modal-teacher" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="key-round" class="w-5 h-5 text-amber-500"></i> Кабінет учителя (9 клас • Всесвітня історія)
+        </h2>
+        <button id="btn-close-teacher" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="teacher-pin-gate" class="space-y-3">
+        <p class="text-sm text-slate-600">Введіть 4-значний PIN-код учителя, щоб відкрити ключі відповідей та налаштування автозбору в Google Таблицю.</p>
+        <div class="flex gap-2">
+          <input id="teacher-pin-input" type="password" maxlength="4" placeholder="PIN-код"
+            class="w-36 px-3 py-2 text-center tracking-widest font-bold text-lg rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <button id="btn-verify-pin" type="button" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition">
+            Увійти
+          </button>
+        </div>
+        <p id="pin-error" class="text-xs text-rose-600 hidden">Неправильний PIN-код. Спробуйте ще раз.</p>
+      </div>
+
+      <!-- Teacher Panel -->
+      <div id="teacher-panel" class="hidden space-y-5">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <div>
+            <p class="text-sm font-bold text-amber-900">Режим підсвічування ключів</p>
+            <p class="text-xs text-amber-800">Показує правильні відповіді у всіх місіях для швидкої перевірки.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input id="toggle-show-keys" type="checkbox" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-amber-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:after:translate-x-full"></div>
+          </label>
+        </div>
+
+        <div class="space-y-2">
+          <label for="gas-url-input" class="block text-sm font-bold text-slate-900">URL вебдодатка Google Apps Script (9 клас • Всесвітня історія)</label>
+          <p class="text-xs text-slate-500">Вставте URL розгорнутого скрипту для 9 класу (<code>https://script.google.com/macros/s/.../exec</code>).</p>
+          <div class="flex gap-2">
+            <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="btn-save-gas-url" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+              Зберегти
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-bold text-slate-900">Код Google Apps Script (<code>doPost</code>)</p>
+            <button id="btn-copy-gas-code" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати код
+            </button>
+          </div>
+          <pre id="gas-code-preview" class="p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] overflow-x-auto leading-relaxed max-h-48"></pre>
+          <p class="text-[11px] text-slate-500">
+            Інструкція: відкрийте Google Таблицю для 7 класу → <strong>Розширення → Apps Script</strong> → вставте код → <strong>Розгорнути → Нове розгортання → Вебдодаток</strong> (доступ: <em>Усі</em>) → надішліть URL, щоб вшити його в код.
+          </p>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
+          <button id="btn-reset-demo" type="button" class="text-xs text-rose-600 hover:text-rose-800 font-medium">
+            Очистити локальний прогрес у цьому браузері
+          </button>
+          <button id="btn-logout-teacher" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">
+            Вийти з режиму учителя
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // НАЛАШТУВАННЯ ВЧИТЕЛЯ (URL Google Таблиці для 9 класу підключено)
+    // =========================================================================
+    const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVknwDfPIDuquyqkbHz103PGSBM93IEULX_d1i-W6X1Cew7nA7XbLndQuMpDQRFN9L3w/exec';
+    const TEACHER_PIN = '2026';
+
+    const GAS_CODE_TEMPLATE = `function doPost(e) {
+  try {
+    var sheetName = '9_клас_ВІ_Результати';
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(sheetName);
+    if (!sheet) {
+      sheet = ss.insertSheet(sheetName);
+      sheet.appendRow([
+        'Дата і час', 'ПІБ учня', 'Клас', 'Місія / Робота',
+        'Група результатів', 'Варіант / Спроба', 'Тестовий бал',
+        'Формувальний бонус', 'Оцінка (1–12)', 'Час (сек)',
+        'Перемикань вкладок', 'Маркер ризику', 'Рефлексія учня'
+      ]);
+      sheet.getRange(1, 1, 1, 13).setFontWeight('bold').setBackground('#fef3c7');
+      sheet.setFrozenRows(1);
+    }
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      new Date().toLocaleString('uk-UA'),
+      data.studentName || 'Без імені',
+      data.studentClass || '9 клас (Всесвітня історія)',
+      data.trackTitle || '',
+      data.resultGroup || '',
+      data.attemptInfo || '',
+      data.rawScore || '',
+      data.formativeBonus || 0,
+      data.grade12 || '',
+      data.durationSec || 0,
+      data.tabSwitches || 0,
+      data.riskFlag || 'OK',
+      data.reflection || ''
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    // =========================================================================
+    // НАВЧАЛЬНИЙ КОНТЕНТ (Вступ, Розділ 1 § 1–3, Розділ 2 § 4–8, О. Пометун, О. Дудар, Всесвітня історія 9 клас, 2026)
+    // МОДУЛЬ 1: Орієнтування в часі та просторі (ГР1) — 2 спроби по 10 аналітичних запитань
+    const TRACK1_SETS = {
+      "1": [
+            {
+                  "id": "w9_t1_1_1",
+                  "q": "Які дві історичні події британський історик Ерік Гобсбаум визначив як хронологічні межі «довгого ХІХ століття»?",
+                  "options": [
+                        "Від початку Великої французької революції (1789 р.) до початку Першої світової війни (1914 р.)",
+                        "Від відкриття Америки Колумбом (1492 р.) до Віденського конгресу (1815 р.)",
+                        "Від Липневої революції у Франції (1830 р.) до об’єднання Італії (1870 р.)",
+                        "Рівно від 1 січня 1801 року до 31 грудня 1900 року"
+                  ],
+                  "correct": 0,
+                  "ref": "Вступ, с. 6–7",
+                  "hint": "Е. Гобсбаум назвав цю добу часом «подвійної революції» (індустріальної та політичної), що тривала у 1789–1914 рр."
+            },
+            {
+                  "id": "w9_t1_1_2",
+                  "q": "Який документ, ухвалений Установчими зборами Франції 26 серпня 1789 р., вперше законодавчо проголосив рівність усіх громадян у правах?",
+                  "options": [
+                        "Декларація прав людини і громадянина",
+                        "Цивільний кодекс (Кодекс Наполеона)",
+                        "Конституційна хартія Луї XVIII",
+                        "Народна хартія чартистів"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 1, с. 14",
+                  "hint": "Цей документ став ідейним фундаментом нової Конституції Франції 1791 року."
+            },
+            {
+                  "id": "w9_t1_1_3",
+                  "q": "Яка подія 9 листопада 1799 року (18 брюмера) завершила Французьку революцію та відкрила епоху Консульства?",
+                  "options": [
+                        "Державний переворот Наполеона Бонапарта й усунення Директорії",
+                        "Термідоріанський переворот і страта Максиміліана Робесп’єра",
+                        "Захоплення Бастилії парижанами",
+                        "Битва біля Ватерлоо та зречення імператора"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 2–3, с. 21",
+                  "hint": "Після 18 брюмера 1799 р. Наполеон став Першим консулом і зосередив у своїх руках виконавчу владу."
+            },
+            {
+                  "id": "w9_t1_1_4",
+                  "q": "Яку головну мету переслідували монархи Австрії, Пруссії та Росії, підписавши 26 вересня 1815 р. договір про створення Священного союзу?",
+                  "options": [
+                        "Створити дієвий механізм для збереження «легітимності» монархів та силового придушення будь-яких революційних рухів у Європі",
+                        "Поширити ідеї республіканізму й загального виборчого права на весь континент",
+                        "Об’єднати Італію та Німеччину в єдині демократичні держави",
+                        "Запровадити континентальну блокаду проти Франції"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 2–3, с. 27",
+                  "hint": "У 1820-х рр. Священний союз підтримав австрійську інтервенцію для придушення революції в Італії."
+            },
+            {
+                  "id": "w9_t1_1_5",
+                  "q": "Який винахідник у 1825 році побудував першу у світі громадську міжміську залізничну лінію з використанням локомотивів?",
+                  "options": [
+                        "Джордж Стефенсон",
+                        "Алессандро Вольта",
+                        "Майкл Фарадей",
+                        "Пітер Дюран"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 4, с. 32",
+                  "hint": "А. Вольта створив гальванічний елемент (1800), П. Дюран — консервну банку (1810), М. Фарадей — принцип електромагнітної індукції (1831)."
+            },
+            {
+                  "id": "w9_t1_1_6",
+                  "q": "Яка політична ідеологія XIX ст. виникла як реакція на радикалізм Французької революції та обстоювала збереження традицій, монархії, авторитету Церкви й еволюційний розвиток?",
+                  "options": [
+                        "Консерватизм (Едмунд Берк, Жозеф де Местр)",
+                        "Лібералізм",
+                        "Соціалізм (Карл Маркс, Фрідріх Енгельс)",
+                        "Радикальний якобінізм"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 4, с. 36",
+                  "hint": "Консерватори скептично ставилися до революційних потрясінь і захищали стабільність традиційних інститутів."
+            },
+            {
+                  "id": "w9_t1_1_7",
+                  "q": "Що було головним результатом Першої парламентської реформи 1832 року у Великій Британії?",
+                  "options": [
+                        "Ліквідація «гнилих містечок», передання місць промисловим містам і майже подвоєння кількості виборців",
+                        "Надання виборчого права всім жінкам та робітникам без майнового цензу",
+                        "Скасування Палати громад і передання всієї влади королю",
+                        "Запровадження «хлібних законів» на користь лендлордів"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 5, с. 39–40",
+                  "hint": "Реформу 1832 р. провели віги; вона довела можливість мирних політичних змін, хоча робітники й жінки ще не отримали права голосу."
+            },
+            {
+                  "id": "w9_t1_1_8",
+                  "q": "Що стало безпосереднім приводом до спалаху Липневої революції 1830 року у Франції?",
+                  "options": [
+                        "Видання королем Карлом Х Ордонансів Сен-Клу, які фактично скасовували Хартію 1814 р., розпускали парламент і запроваджували жорстку цензуру",
+                        "Поразка Наполеона III у франко-прусській війні",
+                        "Введення «національних майстерень» у Парижі",
+                        "Повернення Наполеона I з острова Ельба"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 6, с. 47",
+                  "hint": "27 липня 1830 р. парижани повстали проти реакційної політики Карла X, що призвело до встановлення Липневої монархії Луї-Філіппа."
+            },
+            {
+                  "id": "w9_t1_1_9",
+                  "q": "Яку назву отримав патріотичний рух за об’єднання роздробленої Італії та звільнення її земель від австрійського панування?",
+                  "options": [
+                        "Рисорджименто",
+                        "Чартизм",
+                        "Фритредерство",
+                        "Консульство"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 8, с. 58",
+                  "hint": "Центром Рисорджименто стало Сардинське королівство (П’ємонт) на чолі з Віктором Емануїлом II та прем’єром Камілло Кавуром."
+            },
+            {
+                  "id": "w9_t1_1_10",
+                  "q": "Який вирішальний внесок зробив Джузеппе Гарібальді в об’єднання Італії у 1860 році?",
+                  "options": [
+                        "Здійснив «похід тисячі» на Сицилію й південь Італії, завоював Королівство обох Сицилій та урочисто передав ці землі королю Віктору Емануїлу II",
+                        "Підписав Віденський конгрес і розділив Італію на 7 держав",
+                        "Очолив австрійські війська у битві під Сольферино",
+                        "Проголосив Папу Пія IX імператором усієї Європи"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 8, с. 61",
+                  "hint": "«Похід тисячі» забезпечив об’єднання півночі й півдня країни, що дало змогу в березні 1861 р. проголосити Королівство Італія."
+            }
+      ],
+      "2": [
+            {
+                  "id": "w9_t1_2_1",
+                  "q": "Чому період якобінської диктатури (1793–1794 рр.) у Франції завершився Термідоріанським переворотом у липні 1794 року?",
+                  "options": [
+                        "Масовий революційний терор (до 40 тис. страчених) та одноосібна тиранія Робесп’єра викликали страх і обурення навіть серед самих депутатів Конвенту",
+                        "Якобінці добровільно повернули престол династії Бурбонів",
+                        "Франція повністю капітулювала перед Австрією у 1794 році",
+                        "Директорія була створена ще до початку Французької революції"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 1, с. 18",
+                  "hint": "Навіть впливовий революціонер Жорж Дантон став жертвою терору; у липні 1794 р. Робесп’єра заарештували й стратили."
+            },
+            {
+                  "id": "w9_t1_2_2",
+                  "q": "У якій битві 1805 року адмірал Гораціо Нельсон розгромив об’єднаний франко-іспанський флот, забезпечивши Великій Британії панування на морі?",
+                  "options": [
+                        "Біля мису Трафальгар",
+                        "Під Аустерліцом",
+                        "Біля Лейпцига («Битва народів»)",
+                        "Під Ватерлоо"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 2–3, с. 24",
+                  "hint": "На суші Наполеон переміг під Аустерліцом (грудень 1805 р.), але на морі після Трафальгара панувала Британія."
+            },
+            {
+                  "id": "w9_t1_2_3",
+                  "q": "Яку державу рішеннями Віденського конгресу (1815 р.) наділили гарантією «вічного нейтралітету»?",
+                  "options": [
+                        "Швейцарію (утворену з 19 кантонів)",
+                        "Королівство Нідерланди",
+                        "Пруссію",
+                        "Сардинське королівство"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 2–3, с. 26",
+                  "hint": "Віденський конгрес перекроїв карту Європи, створив Німецький союз і закріпив «вічний нейтралітет» Швейцарії."
+            },
+            {
+                  "id": "w9_t1_2_4",
+                  "q": "Чому саме Велика Британія в першій половині ХІХ ст. здобула неформальний статус «майстерні світу»?",
+                  "options": [
+                        "Завдяки поєднанню покладів вугілля й заліза, парових машин, захисту приватної власності, потужного флоту, колоній і політики вільної торгівлі",
+                        "Через запровадження жорсткого кріпосного права та закриття всіх портів для торгівлі",
+                        "Оскільки в інших країнах Європи взагалі не було населення",
+                        "Завдяки повному підпорядкуванню британської економіки Франції"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 4, с. 31; § 5, с. 42",
+                  "hint": "Символом індустріального лідерства Британії стала Всесвітня виставка промислових товарів у Лондоні 1851 року."
+            },
+            {
+                  "id": "w9_t1_2_5",
+                  "q": "Яку економічну політику, що передбачала скасування мит і торговельних обмежень між країнами, утвердила Велика Британія після скасування «хлібних законів»?",
+                  "options": [
+                        "Фритредерство (політику вільної торгівлі)",
+                        "Континентальну блокаду",
+                        "Кріпосництво",
+                        "Утопічний соціалізм"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 5, с. 42",
+                  "hint": "Перехід від протекціонізму до фритредерства ознаменував перемогу промислової буржуазії над земельною аристократією."
+            },
+            {
+                  "id": "w9_t1_2_6",
+                  "q": "Яка колонія Великої Британії у 1867 році отримала статус домініону (проміжної форми між самоврядною колонією та суверенною державою)?",
+                  "options": [
+                        "Канада",
+                        "Індія",
+                        "Гонконг",
+                        "Алжир"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 5, с. 43",
+                  "hint": "Індія залишалася прямою колонією («перлиною імперії»), Гонконг британці отримали від Китаю, а Алжир захопила Франція."
+            },
+            {
+                  "id": "w9_t1_2_7",
+                  "q": "Хто з правителів Франції в грудні 1851 року здійснив державний переворот проти Другої республіки, а в 1852 році проголосив себе імператором Наполеоном III?",
+                  "options": [
+                        "Луї-Наполеон Бонапарт (племінник Наполеона I)",
+                        "Луї-Філіпп Орлеанський",
+                        "Карл Х Бурбон",
+                        "Жорж-Ежен Осман"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 6, с. 50",
+                  "hint": "Саме Наполеона III письменник Віктор Гюго гостро викрив у памфлеті «Наполеон Малий. Історія одного злочину»."
+            },
+            {
+                  "id": "w9_t1_2_8",
+                  "q": "Яку масштабну містобудівну трансформацію здійснили у Франції за часів Другої імперії (1852–1870 рр.)?",
+                  "options": [
+                        "Перебудову Парижа за проєктом барона Жоржа-Ежена Османа (широкі проспекти, парки, нові колектори й акведуки)",
+                        "Перенесення столиці Франції з Парижа до Алжиру",
+                        "Повну заборону будівництва залізниць і вокзалів",
+                        "Знесення всіх промислових підприємств столиці"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 6, с. 50",
+                  "hint": "Османізація Парижа модернізувала транспорт, покращила санітарно-епідеміологічну ситуацію й сформувала сучасний вигляд міста."
+            },
+            {
+                  "id": "w9_t1_2_9",
+                  "q": "За допомогою чиєї військової інтервенції австрійський імператор Франц-Йосиф I у серпні 1849 року придушив Угорську революцію (Лайоша Кошута)?",
+                  "options": [
+                        "Армії Російської імперії (імператора Миколи I)",
+                        "Флоту Великої Британії",
+                        "Військ Джузеппе Гарібальді",
+                        "Національної гвардії Франкфуртського парламенту"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 7, с. 56",
+                  "hint": "Російський царизм виступив «жандармом Європи», допомігши Габсбургам розгромити незалежну Угорську республіку."
+            },
+            {
+                  "id": "w9_t1_2_10",
+                  "q": "Яка подія 1870 року завершила територіальне об’єднання Італії та поклала край світській владі Папи Римського?",
+                  "options": [
+                        "Захоплення Риму італійськими військами після відкликання французького гарнізону на франко-прусську війну",
+                        "Битва під Маджентою та Сольферино",
+                        "Укладення Тільзітського миру",
+                        "Скликання Паризького мирного конгресу"
+                  ],
+                  "correct": 0,
+                  "ref": "§ 8, с. 61–62",
+                  "hint": "У 1866 р. Італія приєднала Венецію, у 1870 р. зайняла Рим, а в 1871 р. Рим офіційно став столицею Королівства Італія."
+            }
+      ]
+};
+
+    // МОДУЛЬ 2: Критичний аналіз джерел і фактчекінг (ГР2) — 2 спроби по 8 тверджень (рівно 4 фейки)
+    const TRACK2_SETS = {
+      "1": [
+            {
+                  "id": "w9_t2_1_1",
+                  "text": "Напередодні Французької революції 1789 р. Генеральні штати не скликали протягом 175 років (з 1614 р.), а основний тягар податків ніс безправний третій стан.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: привілейовані духовенство й дворянство податків не платили, що й стало однією з ключових причин революції (§ 1, с. 12).",
+                  "ref": "§ 1, с. 12"
+            },
+            {
+                  "id": "w9_t2_1_2",
+                  "text": "Цивільний кодекс Наполеона 1804 року надав жінкам рівні з чоловіками виборчі та майнові права.",
+                  "isFake": true,
+                  "correction": "Навпаки: Кодекс Наполеона узаконив рівноправність громадян-чоловіків і приватну власність, але закріпив безправне становище жінки (§ 2–3, с. 22).",
+                  "ref": "§ 2–3, с. 22"
+            },
+            {
+                  "id": "w9_t2_1_3",
+                  "text": "Після поразки під Ватерлоо 18 червня 1815 року Наполеон вдруге зрікся престолу і був засланий на острів Святої Єлени.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: це поклало край «Ста дням» Наполеона (§ 2–3, с. 25).",
+                  "ref": "§ 2–3, с. 25"
+            },
+            {
+                  "id": "w9_t2_1_4",
+                  "text": "Чартисти у Великій Британії домоглися негайного ухвалення парламентом усіх трьох своїх петицій («Народної хартії») ще в 1848 році.",
+                  "isFake": true,
+                  "correction": "Усі три петиції чартистів парламент відхилив, проте більшість їхніх демократичних вимог було реалізовано пізніше — на початку ХХ ст. (§ 5, с. 40).",
+                  "ref": "§ 5, с. 40"
+            },
+            {
+                  "id": "w9_t2_1_5",
+                  "text": "Під час Великого голоду в Ірландії (1845–1849 рр.) британський уряд, керуючись принципом laissez-faire, не вжив достатніх заходів, що призвело до загибелі майже мільйона людей.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: понад мільйон ірландців також емігрувало, а антибританські настрої різко зросли (§ 5, с. 42).",
+                  "ref": "§ 5, с. 42"
+            },
+            {
+                  "id": "w9_t2_1_6",
+                  "text": "Під час Липневої монархії (1830–1848 рр.) король Луї-Філіпп Орлеанський відмовився від колоніальних війн і повернув Алжир Османській імперії.",
+                  "isFake": true,
+                  "correction": "Навпаки: Франція провела жорстоку військову кампанію 1830–1847 рр. і захопила Алжир, який понад 130 років перебував під французьким пануванням (§ 6, с. 48–49).",
+                  "ref": "§ 6, с. 48–49"
+            },
+            {
+                  "id": "w9_t2_1_7",
+                  "text": "Під час «Весни народів» (1848–1849 рр.) Франкфуртський парламент ухвалив проєкт імперської конституції, але німецькі монархи відмовилися його визнати.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: революція в Німеччині зазнала поразки і тоді не привела до об’єднання країни (§ 7, с. 54–55).",
+                  "ref": "§ 7, с. 54–55"
+            },
+            {
+                  "id": "w9_t2_1_8",
+                  "text": "Італію у 1861 році об’єднала Австрійська імперія, яка добровільно передала П’ємонту Ломбардію, Венецію та Рим без жодної війни.",
+                  "isFake": true,
+                  "correction": "Австрія була головним ворогом Рисорджименто: Ломбардію здобули у війні 1859 р., Венецію — у 1866 р., а Рим приєднали у 1870 р. (§ 8, с. 61–62).",
+                  "ref": "§ 8, с. 61–62"
+            }
+      ],
+      "2": [
+            {
+                  "id": "w9_t2_2_1",
+                  "text": "Лібералізм ХІХ ст. обстоював індивідуальні свободи (слова, віросповідання, приватної власності), конституційне обмеження влади, верховенство закону та парламентаризм.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: лібералізм став ідейним рушієм більшості реформ і революцій «довгого ХІХ ст.» (§ 4, с. 36).",
+                  "ref": "§ 4, с. 36"
+            },
+            {
+                  "id": "w9_t2_2_2",
+                  "text": "За рішеннями Віденського конгресу 1815 року Франція зберегла всі завойовані Наполеоном території й не сплачувала жодних контрибуцій.",
+                  "isFake": true,
+                  "correction": "Франція втратила всі завойовані території, повернулася до кордонів 1790 р. і мусила сплатити 700 млн франків контрибуції (§ 2–3, с. 26).",
+                  "ref": "§ 2–3, с. 26"
+            },
+            {
+                  "id": "w9_t2_2_3",
+                  "text": "У 1831 році Майкл Фарадей відкрив принцип електромагнітної індукції, що став основою для генерації електроенергії.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: це одне з ключових відкриттів, яке підготувало другий етап індустріальної революції (§ 4, с. 32).",
+                  "ref": "§ 4, с. 32"
+            },
+            {
+                  "id": "w9_t2_2_4",
+                  "text": "«Опіумні війни» 1839–1842 та 1856–1860 рр. Велика Британія вела проти Італії за контроль над островом Сицилія.",
+                  "isFake": true,
+                  "correction": "«Опіумні війни» Британія вела проти Китаю, унаслідок чого отримала в довічне користування Гонконг і відкрила китайські порти (§ 5, с. 44).",
+                  "ref": "§ 5, с. 44"
+            },
+            {
+                  "id": "w9_t2_2_5",
+                  "text": "Закон про «мільярд емігрантам» (1825 р.) короля Карла X передбачав грошову компенсацію дворянам за втрачені під час революції землі й викликав обурення суспільства.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: реакційна політика Карла X прискорила вибух Липневої революції 1830 р. (§ 6, с. 46–47).",
+                  "ref": "§ 6, с. 46–47"
+            },
+            {
+                  "id": "w9_t2_2_6",
+                  "text": "У 1848 році заборона політичних «бенкетних кампаній» у Парижі призвела до зміцнення влади Луї-Філіппа ще на 30 років.",
+                  "isFake": true,
+                  "correction": "Заборона політичного бенкету в лютому 1848 р. спровокувала Лютневу революцію, зречення Луї-Філіппа та проголошення Другої Французької Республіки (§ 6, с. 49).",
+                  "ref": "§ 6, с. 49"
+            },
+            {
+                  "id": "w9_t2_2_7",
+                  "text": "На західноукраїнських землях головним здобутком «Весни народів» 1848 р. стало скасування панщини та створення першої української політичної організації — Головної Руської Ради.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: хоча національне питання не було вирішене, революція відкрила шлях до аграрних змін і політичної активності українців (§ 7, с. 56–57).",
+                  "ref": "§ 7, с. 56–57"
+            },
+            {
+                  "id": "w9_t2_2_8",
+                  "text": "У березні 1861 року в Римі проголосили Італійську республіку на чолі з президентом Камілло Кавуром.",
+                  "isFake": true,
+                  "correction": "У березні 1861 р. в Турині проголосили Королівство Італія (конституційну монархію) на чолі з королем Віктором Емануїлом II, а Рим приєднали лише у 1870 р. (§ 8, с. 61).",
+                  "ref": "§ 8, с. 61"
+            }
+      ]
+};
+
+    // МОДУЛЬ 3: Історичні дилеми, ідеології та аргументація (ГР3) — 4 аналітичні кейси × 2 запитання
+    const TRACK3_CASES = [
+      {
+            "id": "w9_c1",
+            "title": "Кейс 1: Парадокс революції — від Декларації прав до «деспотизму свободи» (§ 1)",
+            "source": "З промови якобінця Жана-Поля Марата в Національному Конвенті (1793 р., § 1, с. 17–18): «Свободу потрібно встановлювати силою, і зараз настав момент, коли необхідно негайно організувати деспотизм свободи, щоб змести з лиця землі деспотизм королів». Унаслідок якобінського терору було страчено до 40 тисяч осіб, включно з колишніми лідерами революції (жирондистами, Ж. Дантоном), а згодом — і самим М. Робесп’єром.",
+            "q1": "Яку головну політичну закономірність ілюструє крилатий вислів «Революції, як бог Сатурн, поїдають своїх дітей» на прикладі Французької революції?",
+            "q1Options": [
+                  "Спроба нав’язати «свободу» через терор і знищення політичної опозиції руйнує самі права людини й неминуче обертається проти організаторів терору",
+                  "Якобінський терор миттєво встановив стабільну демократію та добробут у Франції",
+                  "Декларація прав людини і громадянина прямо дозволяла страти без суду",
+                  "Французька революція взагалі не мала політичних клубів і боротьби за владу"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Аргументуй (2 речення): чому розправа з політичною опозицією та «деспотизм свободи» суперечили ідеалам Декларації прав людини і громадянина 1789 р.?",
+            "q2Keywords": [
+                  "прав",
+                  "свобод",
+                  "терор",
+                  "насильств",
+                  "диктатур",
+                  "закон",
+                  "опозиц",
+                  "рівн",
+                  "суд",
+                  "тирані",
+                  "демократ",
+                  "контрол"
+            ],
+            "modelAnswer": "Декларація 1789 р. гарантувала рівність перед законом, свободу думки та захист від свавілля влади, тоді як якобінський терор запровадив тотальний контроль, переслідування «підозрілих» і показові страти опонентів, фактично замінивши королівський деспотизм революційною тиранією."
+      },
+      {
+            "id": "w9_c2",
+            "title": "Кейс 2: Кодекс Наполеона — прогрес власності чи крок назад для прав людини? (§ 2–3)",
+            "source": "З Цивільного кодексу Наполеона 1804 р. (§ 2–3, с. 22): «Стаття 544. Власністю є право користуватися і розпоряджатися речами найбільш абсолютним чином… Стаття 545. Ніхто не може бути примушеним до уступки своєї власності, якщо це не робиться з причини суспільної користі і за справедливе й попереднє відшкодування». Водночас Кодекс закріпив правову залежність жінок від чоловіків та позбавив їх політичних прав.",
+            "q1": "Яку суперечливу природу Цивільного кодексу Наполеона (1804 р.) відзначають сучасні історики?",
+            "q1Options": [
+                  "Він закріпив прогресивні для ХІХ ст. принципи недоторканності приватної власності й рівності чоловіків перед законом, але водночас обмежив права жінок",
+                  "Він повністю відновив феодальні привілеї дворянства і кріпацтво у Франції",
+                  "Кодекс ніколи не діяв за межами Парижа і не вплинув на інші країни",
+                  "Кодекс скасував приватну власність і запровадив комунізм"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Поясни (2 речення): чому положення Кодексу Наполеона про приватну власність стали привабливими для понад 70 держав світу, але не відповідають сучасним стандартам прав людини в повному обсязі?",
+            "q2Keywords": [
+                  "власн",
+                  "підприєм",
+                  "рівн",
+                  "жінк",
+                  "гендер",
+                  "дискримін",
+                  "виборч",
+                  "прогрес",
+                  "економік",
+                  "закон",
+                  "прав"
+            ],
+            "modelAnswer": "Чіткий захист приватної власності, свободи підприємництва та рівності чоловіків перед законом створював надійну основу для ринкової економіки й правової держави. Проте Кодекс не відповідає сучасним стандартам прав людини через правову дискримінацію жінок і відсутність загального виборчого права."
+      },
+      {
+            "id": "w9_c3",
+            "title": "Кейс 3: «Майстерня світу» та «темний бік» вільної торгівлі (§ 4–5)",
+            "source": "З матеріалів § 5 (с. 42–43): у середині ХІХ ст. Велика Британія володіла майже половиною світового торговельного флоту, Лондон став фінансовим центром світу, а символом прогресу була Всесвітня виставка 1851 р. Водночас в Ірландії — фактичній колонії британської корони — Великий голод 1845–1849 рр. забрав життя майже мільйона людей і змусив понад мільйон емігрувати, бо уряд дотримувався принципу невтручання в економіку (laissez-faire).",
+            "q1": "Яку головну суперечність економічного успіху Великої Британії в середині ХІХ ст. розкриває приклад Ірландії?",
+            "q1Options": [
+                  "Економічне процвітання метрополії та політика вільного ринку без соціальної відповідальності держави поєднувалися з колоніальною експлуатацією та гуманітарними катастрофами",
+                  "Вільний ринок автоматично й без помилок вирішив усі продовольчі проблеми Ірландії",
+                  "Ірландія у 1845–1849 рр. була найбагатшим індустріальним регіоном Європи",
+                  "Британський уряд заборонив будь-яку торгівлю в Лондоні у 1851 році"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Поміркуй (2 речення): чому під час гострих гуманітарних криз (як-от Великий голод в Ірландії) держава не може покладатися виключно на принцип невтручання (laissez-faire)?",
+            "q2Keywords": [
+                  "держав",
+                  "допомог",
+                  "втручан",
+                  "ринок",
+                  "життя",
+                  "голод",
+                  "відповідальн",
+                  "соціальн",
+                  "продовольств",
+                  "захист",
+                  "прибутк"
+            ],
+            "modelAnswer": "Вільний ринок орієнтований передусім на прибуток, а не на порятунок людей, які втратили засоби до існування. Під час катастрофи лише швидке державне втручання (продовольча допомога, заборона вивезення харчів, соціальна підтримка) здатне запобігти масовій смертності."
+      },
+      {
+            "id": "w9_c4",
+            "title": "Кейс 4: Рисорджименто — об’єднання Італії «згори» чи «знизу»? (§ 8)",
+            "source": "З матеріалів § 8 (с. 58–62): об’єднання Італії відбувалося двома шляхами. «Згори» діяли король П’ємонту Віктор Емануїл II та прем’єр-міністр граф Камілло Кавур (економічна модернізація, дипломатичний союз із Францією 1859 р. та Пруссією 1866 р.). «Знизу» діяли патріоти-революціонери на чолі з Джузеппе Мадзіні та Джузеппе Гарібальді («похід тисячі» 1860 р.). Згодом Кавур зауважив: «Італію ми зробили, тепер черга за італійцями».",
+            "q1": "Який висновок щодо шляхів об’єднання Італії є історично найбільш обґрунтованим?",
+            "q1Options": [
+                  "Успіх Рисорджименто забезпечило поєднання обох шляхів: дипломатії й реформ П’ємонту («згори») та народно-патріотичного руху Гарібальді й Мадзіні («знизу»)",
+                  "Італію об’єднали виключно мирними переговорами на Віденському конгресі",
+                  "Гарібальді воював на боці Австрії проти Віктора Емануїла II",
+                  "П’ємонт відмовився від будь-якої співпраці з європейськими державами"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Поясни (2 речення): як ти розумієш знамениту фразу Камілло Кавура «Італію ми зробили, тепер черга за італійцями»?",
+            "q2Keywords": [
+                  "наці",
+                  "єдн",
+                  "ідентичн",
+                  "громадян",
+                  "роздроблен",
+                  "держав",
+                  "свідом",
+                  "регіон",
+                  "спільн",
+                  "культур",
+                  "мов"
+            ],
+            "modelAnswer": "Політично об’єднати кордони роздроблених князівств в одну державу було лише першим кроком. Складнішим завданням стало сформувати спільну громадянську й національну ідентичність, єдину мову, економіку та почуття солідарності між мешканцями різних регіонів Італії."
+      }
+];
+
+    // ФІНАЛЬНА ПІДСУМКОВА РОБОТА: 5 рівноцінних варіантів × 24 бали (шкала 1–12)
+    const SUMMATIVE_VARIANTS = {
+      "1": {
+            "title": "Варіант 1",
+            "block1Terms": [
+                  "Конституційна монархія",
+                  "Контрибуція",
+                  "Урбанізація",
+                  "Фритредерство",
+                  "Чартизм",
+                  "Рисорджименто",
+                  "Домініон",
+                  "Ідеологія"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Форма правління, за якої влада монарха обмежена конституцією, законодавчі функції належать парламенту, а виконавчі — уряду.",
+                        "answer": "Конституційна монархія",
+                        "insight": "§ 1, с. 15: запроваджена у Франції Конституцією 1791 р. та діяла у Великій Британії."
+                  },
+                  {
+                        "situation": "Примусові післявоєнні платежі, які переможена держава сплачує державам-переможницям (зокрема 700 млн франків із Франції у 1815 р.).",
+                        "answer": "Контрибуція",
+                        "insight": "§ 2–3, с. 26: одне з рішень Віденського конгресу щодо Франції."
+                  },
+                  {
+                        "situation": "Процес стрімкого зростання та розвитку міст, збільшення частки міського населення та поширення міського способу життя.",
+                        "answer": "Урбанізація",
+                        "insight": "§ 4, с. 31, 33: нерозривно пов’язана з індустріальною революцією ХІХ ст."
+                  },
+                  {
+                        "situation": "Економічна політика вільної торгівлі, що передбачає скасування мит і торговельних обмежень між країнами.",
+                        "answer": "Фритредерство",
+                        "insight": "§ 5, с. 42: утвердилося у Великій Британії після скасування «хлібних законів»."
+                  },
+                  {
+                        "situation": "Перший масовий політично оформлений робітничий рух у Великій Британії 1830–40-х рр., що висунув програму «Народної хартії».",
+                        "answer": "Чартизм",
+                        "insight": "§ 5, с. 40: чартисти вимагали загального виборчого права для чоловіків і таємного голосування."
+                  },
+                  {
+                        "situation": "Національно-визвольний рух італійського народу ХІХ ст. за визволення від іноземного панування та створення єдиної держави.",
+                        "answer": "Рисорджименто",
+                        "insight": "§ 8, с. 58: завершилося приєднанням Риму в 1870 р."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "w1_d1",
+                        "label": "Взяття Бастилії та ухвалення Декларації прав людини і громадянина"
+                  },
+                  {
+                        "id": "w1_d2",
+                        "label": "Переворот 18 брюмера — прихід до влади Наполеона Бонапарта"
+                  },
+                  {
+                        "id": "w1_d3",
+                        "label": "Битва біля Ватерлоо та створення Священного союзу"
+                  },
+                  {
+                        "id": "w1_d4",
+                        "label": "Липнева революція у Франції — повалення Карла Х"
+                  },
+                  {
+                        "id": "w1_d5",
+                        "label": "«Весна народів» — революції у Франції, Німеччині, Італії та Австрійській імперії"
+                  },
+                  {
+                        "id": "w1_d6",
+                        "label": "«Похід тисячі» Джузеппе Гарібальді на Сицилію"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "w1_d4",
+                  "w1_d1",
+                  "w1_d6",
+                  "w1_d2",
+                  "w1_d5",
+                  "w1_d3"
+            ],
+            "block3Items": [
+                  {
+                        "id": "w1_f1",
+                        "text": "Термін «довге ХІХ століття» (1789–1914) запровадив британський історик Ерік Гобсбаум.",
+                        "isFake": false,
+                        "fixes": [
+                              "Термін запровадив Наполеон Бонапарт у 1804 році",
+                              "«Довге ХІХ століття» тривало з 1492 по 1789 рік",
+                              "Цей термін стосується виключно історії Стародавнього Риму"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (Вступ, с. 6)."
+                  },
+                  {
+                        "id": "w1_f2",
+                        "text": "Під час Французької революції «жирондисти» вимагали масового терору, а «монтаньяри» захищали абсолютну владу короля Луї XVI.",
+                        "isFake": true,
+                        "fixes": [
+                              "Жирондисти були поміркованими республіканцями, а радикальні монтаньяри (Робесп’єр, Марат) очолили якобінський терор",
+                              "Обидві групи були англійськими парламентськими партіями",
+                              "Жирондисти й монтаньяри діяли під час об’єднання Італії у 1860-х рр."
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Радикальне крило якобінців (монтаньяри) знищило жирондистів у 1793 р. (§ 1, с. 15–16)."
+                  },
+                  {
+                        "id": "w1_f3",
+                        "text": "У 1805 році британський флот адмірала Нельсона переміг біля мису Трафальгар, а армія Наполеона перемогла під Аустерліцом.",
+                        "isFake": false,
+                        "fixes": [
+                              "Наполеон переміг британський флот біля Трафальгара й захопив Лондон",
+                              "Аустерліц був морською битвою в Індійському океані",
+                              "Обидві битви відбулися у 1848 році"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 2–3, с. 24)."
+                  },
+                  {
+                        "id": "w1_f4",
+                        "text": "Перша парламентська реформа у Великій Британії (1832 р.) запровадила систему «гнилих містечок» і надала право голосу жінкам.",
+                        "isFake": true,
+                        "fixes": [
+                              "Реформа 1832 р. ліквідувала «гнилі містечка», перерозподілила місця на користь промислових міст, але жінки права голосу не отримали",
+                              "У Великій Британії в ХІХ ст. взагалі не існувало парламенту",
+                              "Реформу 1832 р. провів король Карл X"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Ліквідація «гнилих містечок» була головною метою Закону про велику реформу 1832 р. (§ 5, с. 39–40)."
+                  },
+                  {
+                        "id": "w1_f5",
+                        "text": "У 1852 році у Франції було відновлено династію Бурбонів на чолі з Луї XVIII.",
+                        "isFake": true,
+                        "fixes": [
+                              "У 1852 р. Луї-Наполеон Бонапарт проголосив Другу імперію (Наполеон III), а Луї XVIII правив у 1814–1824 рр.",
+                              "У 1852 р. Франція приєдналася до Великої Британії",
+                              "У 1852 р. королем Франції став Джузеппе Гарібальді"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Після перевороту 1851 р. племінник Наполеона I став імператором Наполеоном III (§ 6, с. 50)."
+                  },
+                  {
+                        "id": "w1_f6",
+                        "text": "Венеція увійшла до складу об’єднаної Італії в 1866 році завдяки союзу Італії з Австрією проти Франції.",
+                        "isFake": true,
+                        "fixes": [
+                              "Італія уклала союз із Пруссією в австро-прусській війні 1866 р., і переможена Австрія поступилася Венецією",
+                              "Венеція увійшла до складу Італії ще за Віденським конгресом 1815 р.",
+                              "Венеція стала незалежною республікою у 1871 р."
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Союз із Пруссією 1866 р. дав змогу Італії звільнити Венецію від Австрії (§ 8, с. 61)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "id": "w1_c1",
+                        "prompt": "Який зв’язок існував між «континентальною блокадою» Великої Британії, запровадженою Наполеоном, та походом «Великої армії» 1812 року?",
+                        "options": [
+                              "Російська імперія порушувала невигідну їй блокаду Британії та ухилялася від союзних зобов’язань, що спонукало Наполеона до фатального походу на Росію",
+                              "Континентальна блокада була спрямована виключно проти Іспанії",
+                              "Велика Британія сама попросила Наполеона запровадити блокаду",
+                              "Похід 1812 року відбувся до проголошення Першої імперії"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 2–3, с. 24: спроба «завоювати море могутністю землі» обернулася виснаженням і крахом наполеонівської імперії."
+                  },
+                  {
+                        "id": "w1_c2",
+                        "prompt": "Порівняй ідеології лібералізму та соціалізму XIX ст. Чим зумовлена поява кожної з них?",
+                        "options": [
+                              "Лібералізм захищав індивідуальні свободи, конституцію й вільний ринок (інтереси буржуазії), а соціалізм виник як відповідь на бідність та експлуатацію найманого робітництва",
+                              "Обидві ідеології закликали повернути абсолютну монархію та кріпацтво",
+                              "Соціалізм обстоював збереження привілеїв дворянства й церкви",
+                              "Лібералізм вимагав скасувати приватну власність і парламент"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 4, с. 36–37: чотири ключові ідеології (консерватизм, лібералізм, націоналізм, соціалізм) визначили політичний ландшафт модерної доби."
+                  }
+            ]
+      },
+      "2": {
+            "title": "Варіант 2",
+            "block1Terms": [
+                  "Модернізація",
+                  "Конкордат",
+                  "Індустріальне суспільство",
+                  "«Гнилі містечка»",
+                  "Домініон",
+                  "«Весна народів»",
+                  "Протекціонізм",
+                  "Нація"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Комплексний перехід від традиційного аграрно-ремісничого суспільства до світського, міського й індустріального.",
+                        "answer": "Модернізація",
+                        "insight": "Вступ, с. 7–8: ключовий процес «довгого ХІХ століття»."
+                  },
+                  {
+                        "situation": "Угода між державою та Папою Римським (зокрема укладена Наполеоном із Пієм VII), що визначала статус Католицької церкви.",
+                        "answer": "Конкордат",
+                        "insight": "§ 2–3, с. 22: дозволив Наполеону здобути підтримку Церкви при присязі духовенства Республіці."
+                  },
+                  {
+                        "situation": "Рівень суспільного розвитку, якому властиві спеціалізація праці, масове фабричне виробництво, машинізація та науково-технічний прогрес.",
+                        "answer": "Індустріальне суспільство",
+                        "insight": "§ 4, с. 33: сформувалося в країнах Західної Європи та США в ХІХ ст."
+                  },
+                  {
+                        "situation": "Знелюднілі населені пункти у Великій Британії, які зберігали представництво в парламенті на користь земельної аристократії.",
+                        "answer": "«Гнилі містечка»",
+                        "insight": "§ 5, с. 39: ліквідовані Першою парламентською реформою 1832 року."
+                  },
+                  {
+                        "situation": "Проміжна форма державного статусу в Британській імперії між самоврядною колонією та суверенною державою (Канада з 1867 р.).",
+                        "answer": "Домініон",
+                        "insight": "§ 5, с. 43: приклад еволюції управління «білими» колоніями Британії."
+                  },
+                  {
+                        "situation": "Хвиля демократичних і національно-визвольних революцій 1848–1849 рр., що охопила більшість країн Європи.",
+                        "answer": "«Весна народів»",
+                        "insight": "§ 7, с. 52–57: кинула виклик порядку, встановленому Віденським конгресом."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "w2_d1",
+                        "label": "Ухвалення першої Конституції Франції (конституційна монархія)"
+                  },
+                  {
+                        "id": "w2_d2",
+                        "label": "Проголошення Наполеона I імператором і прийняття Цивільного кодексу"
+                  },
+                  {
+                        "id": "w2_d3",
+                        "label": "Побудова Джорджем Стефенсоном першої громадської міжміської залізниці"
+                  },
+                  {
+                        "id": "w2_d4",
+                        "label": "Перша парламентська реформа у Великій Британії"
+                  },
+                  {
+                        "id": "w2_d5",
+                        "label": "Проведення Всесвітньої виставки промислових товарів у Лондоні"
+                  },
+                  {
+                        "id": "w2_d6",
+                        "label": "Проголошення Королівства Італія в Турині"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "w2_d5",
+                  "w2_d2",
+                  "w2_d1",
+                  "w2_d6",
+                  "w2_d3",
+                  "w2_d4"
+            ],
+            "block3Items": [
+                  {
+                        "id": "w2_f1",
+                        "text": "У липні 1794 р. під час Термідоріанського перевороту Максиміліана Робесп’єра та його прибічників стратили, що завершило якобінський терор.",
+                        "isFake": false,
+                        "fixes": [
+                              "Термідоріанський переворот відновив абсолютну владу Луї XVI",
+                              "Робесп’єр очолив Директорію після 1794 року",
+                              "Якобінський терор тривав до 1815 року"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 1, с. 18)."
+                  },
+                  {
+                        "id": "w2_f2",
+                        "text": "За Тільзітським договором 1807 р. Російська імперія оголосила війну Франції та приєднала Париж.",
+                        "isFake": true,
+                        "fixes": [
+                              "Олександр І визнав французькі завоювання і приєднався до континентальної блокади Британії, а Наполеон створив Варшавське герцогство",
+                              "Тільзітський договір підписали Велика Британія та Італія",
+                              "Тільзітський договір завершив Другу світову війну"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Тільзітський мир був вимушеним союзом Олександра І з Наполеоном (§ 2–3, с. 24)."
+                  },
+                  {
+                        "id": "w2_f3",
+                        "text": "Історично сформована спільнота людей, об’єднана спільною територією, мовою, культурою, економічним життям і усвідомленням єдності, називається нацією.",
+                        "isFake": false,
+                        "fixes": [
+                              "Таку спільноту називають «гнилим містечком»",
+                              "Нацією називають лише привілейоване дворянство",
+                              "Поняття «нація» зникло в ХІХ столітті"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 4, с. 34)."
+                  },
+                  {
+                        "id": "w2_f4",
+                        "text": "«Хлібні закони» у Великій Британії були вигідні міським робітникам, бо робили хліб безкоштовним.",
+                        "isFake": true,
+                        "fixes": [
+                              "«Хлібні закони» запровадили високі мита на імпорт хліба, що підтримувало високі ціни на користь великих землевласників (лендлордів)",
+                              "«Хлібні закони» ухвалив Наполеон III у Франції",
+                              "«Хлібні закони» забороняли вирощувати пшеницю в Англії"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Саме проти високих цін на хліб боролися прихильники фритредерства (§ 5, с. 42)."
+                  },
+                  {
+                        "id": "w2_f5",
+                        "text": "У 1831 та 1834 роках у французькому місті Ліон відбулися повстання робітників-ткачів, які король Луї-Філіпп підтримав і задовольнив усі вимоги.",
+                        "isFake": true,
+                        "fixes": [
+                              "Ліонські повстання ткачів 1831 і 1834 рр. були жорстоко придушені урядовими військами Липневої монархії",
+                              "Ліонські повстання відбулися в Ірландії під час Великого голоду",
+                              "У Ліоні повстали великі землевласники проти скасування «хлібних законів»"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Режим Луї-Філіппа захищав передусім інтереси великої буржуазії (§ 6, с. 48–49)."
+                  },
+                  {
+                        "id": "w2_f6",
+                        "text": "Під час «Весни народів» 1848–1849 рр. угорські революціонери надали повне рівноправ’я хорватам, словакам і українцям Закарпаття.",
+                        "isFake": true,
+                        "fixes": [
+                              "Угорські революціонери відмовляли в рівноправ’ї іншим народам імперії, чим скористався Відень за принципом «розділяй і володарюй»",
+                              "Угорщина не брала участі в подіях 1848–1849 рр.",
+                              "Угорщиною в 1848 р. керував Камілло Кавур"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Міжнаціональні суперечності стали однією з причин поразки революції в Австрійській імперії (§ 7, с. 56)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "id": "w2_c1",
+                        "prompt": "Чому історики називають націоналізм ХІХ ст. дволикою силою — одночасно об’єднувальною та роз’єднувальною?",
+                        "options": [
+                              "У роздроблених Німеччині та Італії він став об’єднувальною силою, а в багатонаціональних імперіях (Австрійській, Османській, Російській) — спричиняв визвольні рухи та конфлікти",
+                              "Націоналізм взагалі не впливав на карту Європи ХІХ століття",
+                              "Націоналізм виступав за об’єднання всієї Європи під владою одного імператора",
+                              "Націоналізм був суто мистецьким стилем у живописі"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 4, с. 36: прагнення націй до власної державності радикально змінило політичну карту Європи."
+                  },
+                  {
+                        "id": "w2_c2",
+                        "prompt": "Чому король Луї XVIII після падіння Наполеона у 1814 році підписав Конституційну хартію й зберіг Кодекс Наполеона, а його брат Карл X зазнав повалення у 1830 році?",
+                        "options": [
+                              "Луї XVIII розумів неможливість повного повернення до абсолютизму й шукав компроміс, тоді як Карл X спробував повернути дореволюційні порядки й скасувати Хартію",
+                              "Карл X був радикальним соціалістом і роздав землі робітникам",
+                              "Луї XVIII був племінником Наполеона Бонапарта",
+                              "У 1830 році Францію завоювала Італія"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 6, с. 46–47: спроба повернути «старий порядок» силою призвела до Липневої революції."
+                  }
+            ]
+      },
+      "3": {
+            "title": "Варіант 3",
+            "block1Terms": [
+                  "Ідеологія",
+                  "Націоналізм",
+                  "Лібералізм",
+                  "Консерватизм",
+                  "Соціалізм",
+                  "Протекціонізм",
+                  "Реалізм",
+                  "Імпресіонізм"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Сукупність ідей, поглядів і цінностей, що пояснюють світ, пропонують модель бажаного суспільного устрою та шляхи колективних дій.",
+                        "answer": "Ідеологія",
+                        "insight": "§ 4, с. 36: ХІХ ст. стало епохою становлення сучасних політичних ідеологій."
+                  },
+                  {
+                        "situation": "Політична ідеологія, що ставить у центр свободу особи, права людини, конституцію, парламентаризм і вільну конкуренцію.",
+                        "answer": "Лібералізм",
+                        "insight": "§ 4, с. 36: провідна ідеологія реформ і буржуазних революцій ХІХ ст."
+                  },
+                  {
+                        "situation": "Політична ідеологія, яка проголошує націю найвищою цінністю та джерелом державного суверенітету.",
+                        "answer": "Націоналізм",
+                        "insight": "§ 4, с. 36: став рушієм об’єднання Італії й Німеччини та національних рухів."
+                  },
+                  {
+                        "situation": "Політична ідеологія, що виникла у відповідь на нерівність індустріального суспільства та акцентувала на соціальній справедливості й колективізмі.",
+                        "answer": "Соціалізм",
+                        "insight": "§ 4, с. 36–37: найвідоміші теоретики — К. Маркс і Ф. Енгельс."
+                  },
+                  {
+                        "situation": "Економічна політика держави, спрямована на захист внутрішніх виробників від іноземної конкуренції за допомогою високих мит.",
+                        "answer": "Протекціонізм",
+                        "insight": "§ 5, с. 41–42: прикладом у Британії були «хлібні закони»."
+                  },
+                  {
+                        "situation": "Мистецький напрям другої половини ХІХ ст. (Клод Моне та ін.), що прагнув передати мінливі миттєві враження від динамічного світу.",
+                        "answer": "Імпресіонізм",
+                        "insight": "§ 4, с. 37: «Враження, схід сонця» К. Моне (1872)."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "w3_d1",
+                        "label": "Винайдення Алессандро Вольтою першого гальванічного елемента"
+                  },
+                  {
+                        "id": "w3_d2",
+                        "label": "«Битва народів» під Лейпцигом — вирішальна поразка Наполеона"
+                  },
+                  {
+                        "id": "w3_d3",
+                        "label": "Відкриття Майклом Фарадеєм принципу електромагнітної індукції"
+                  },
+                  {
+                        "id": "w3_d4",
+                        "label": "Початок Першої «опіумної війни» Великої Британії проти Китаю"
+                  },
+                  {
+                        "id": "w3_d5",
+                        "label": "Державний переворот Луї-Наполеона Бонапарта у Франції"
+                  },
+                  {
+                        "id": "w3_d6",
+                        "label": "Надання Канаді статусу домініону та Друга парламентська реформа у Британії"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "w3_d3",
+                  "w3_d6",
+                  "w3_d1",
+                  "w3_d4",
+                  "w3_d2",
+                  "w3_d5"
+            ],
+            "block3Items": [
+                  {
+                        "id": "w3_f1",
+                        "text": "У 1789 р. шляхетний аристократ і герой війни за незалежність США Марі Жозеф де Лафайєт підтримав ідею рівності та очолив Національну гвардію Франції.",
+                        "isFake": false,
+                        "fixes": [
+                              "Лафайєт очолював якобінський терор разом із Маратом",
+                              "Лафайєт був британським прем’єр-міністром",
+                              "Лафайєт підтримував відновлення абсолютної влади Карла X"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 1, с. 19)."
+                  },
+                  {
+                        "id": "w3_f2",
+                        "text": "В Іспанії після окупації 1808 року місцеве населення радісно вітало короля Жозефа Бонапарта і жодного опору французам не чинило.",
+                        "isFake": true,
+                        "fixes": [
+                              "Іспанці розгорнули потужну партизанську боротьбу, що унеможливило повне підкорення країни Наполеоном",
+                              "Іспанія сама окупувала Францію в 1808 році",
+                              "Наполеон ніколи не вводив війська до Іспанії"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Народна партизанська війна в Іспанії суттєво виснажила армію Наполеона (§ 2–3, с. 24)."
+                  },
+                  {
+                        "id": "w3_f3",
+                        "text": "У ХІХ ст. у Європі відбувся демографічний вибух завдяки розвитку медицини, покращенню гігієни, вакцинації та зниженню дитячої смертності.",
+                        "isFake": false,
+                        "fixes": [
+                              "У ХІХ ст. населення Європи скоротилося втричі",
+                              "Вакцини були винайдені лише у XXI столітті",
+                              "Індустріалізація зупинила ріст усіх європейських міст"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (Вступ, с. 7; § 4, с. 33)."
+                  },
+                  {
+                        "id": "w3_f4",
+                        "text": "У 1848 році після зречення Луї-Філіппа у Франції запровадили «національні майстерні», які назавжди ліквідували безробіття та примирили всі партії.",
+                        "isFake": true,
+                        "fixes": [
+                              "«Національні майстерні» виявилися фінансово проблемними, а їх закриття й суперечки спричинили жорстокі «червневі дні» (робітничі повстання 1848 р.)",
+                              "«Національні майстерні» відкрили в Лондоні під час Всесвітньої виставки",
+                              "У 1848 році у Франції взагалі не відбувалося революції"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Конфлікт навколо реформ призвів до кривавих «червневих днів» 1848 р. (§ 6, с. 50)."
+                  },
+                  {
+                        "id": "w3_f5",
+                        "text": "Під час «Весни народів» 1848 р. австрійський канцлер Меттерніх очолив ліберальну революцію та проголосив республіку у Відні.",
+                        "isFake": true,
+                        "fixes": [
+                              "Консервативний режим канцлера Меттерніха жорстко придушував лібералізм, тому березнева революція 1848 р. у Відні домоглася його відставки",
+                              "Меттерніх був лідером «Молодої Італії»",
+                              "Меттерніх був прем’єр-міністром Великої Британії"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! К. Меттерніх був символом реакційної «віденської системи» (§ 7, с. 53, 56)."
+                  },
+                  {
+                        "id": "w3_f6",
+                        "text": "Австро-італійсько-французька війна 1859 р. завершилася поразкою П’ємонту та втратою ним виходу до моря.",
+                        "isFake": true,
+                        "fixes": [
+                              "Союзники перемогли під Маджентою і Сольферино: Австрія втратила Ломбардію, а Парма, Тоскана й Модена приєдналися до П’ємонту",
+                              "У 1859 році Франція воювала на боці Австрії проти П’ємонту",
+                              "У 1859 році Італія приєднала Рим і Венецію"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Війна 1859 р. стала першим великим кроком до об’єднання Італії (§ 8, с. 61)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "id": "w3_c1",
+                        "prompt": "Чому історики називають «Весну народів» 1848–1849 рр. поразкою, яка водночас стала важливим уроком для європейських еліт?",
+                        "options": [
+                              "Революції були придушені, але вони остаточно ліквідували залишки кріпацтва в Австрійській імперії, заклали парламентські традиції й змусили монархів проводити реформи",
+                              "Усі революції 1848–1849 рр. завершилися перемогою комунізму в Європі",
+                              "Після 1849 р. в Європі назавжди зникли всі конституції та газети",
+                              "«Весна народів» відбувалася лише у Великій Британії"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 7, с. 56–57: навіть програвши тактично, революції змінили суспільну свідомість і прискорили модернізацію Європи."
+                  },
+                  {
+                        "id": "w3_c2",
+                        "prompt": "Чому участь П’ємонту на Паризькому мирному конгресі 1856 р. та союз із Наполеоном III стали дипломатичним шедевром Камілло Кавура?",
+                        "options": [
+                              "Кавур виніс «італійське питання» на міжнародний рівень і заручився військовою підтримкою великої держави, адже самотужки П’ємонт не міг перемогти Австрію",
+                              "Кавур передав П’ємонт під владу Австрійської імперії",
+                              "Кавур переконав Папу Римського проголосити республіку в 1856 р.",
+                              "Паризький конгрес заборонив будівництво залізниць в Італії"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 8, с. 59, 61: поєднання внутрішньої модернізації П’ємонту й майстерної дипломатії відкрило шлях до єдності Італії."
+                  }
+            ]
+      },
+      "4": {
+            "title": "Варіант 4",
+            "block1Terms": [
+                  "«Старий порядок»",
+                  "Консульство",
+                  "Континентальна блокада",
+                  "Урбанізація",
+                  "Фритредерство",
+                  "«Бенкетні кампанії»",
+                  "Бури",
+                  "«Народна хартія»"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Абсолютно-монархічний та станово-привілейований суспільний устрій у Франції та Європі до революції 1789 року.",
+                        "answer": "«Старий порядок»",
+                        "insight": "§ 1, с. 11–12: його криза стала головною передумовою Французької революції."
+                  },
+                  {
+                        "situation": "Політичний режим у Франції 1799–1804 рр., коли реальна виконавча влада належала Першому консулу Наполеону Бонапарту.",
+                        "answer": "Консульство",
+                        "insight": "§ 2–3, с. 21: перехідний етап від Республіки до Першої імперії."
+                  },
+                  {
+                        "situation": "Заборона торгівлі з Великою Британією для Франції та всіх залежних європейських держав, запроваджена Наполеоном після 1806 р.",
+                        "answer": "Континентальна блокада",
+                        "insight": "§ 2–3, с. 24: спроба економічно зламати головного морського суперника."
+                  },
+                  {
+                        "situation": "Нащадки нідерландських, бельгійських і німецьких поселенців у Південній Африці, з якими зіткнулася Британська імперія.",
+                        "answer": "Бури",
+                        "insight": "§ 5, с. 43: колоніальна експансія Британії в Африці."
+                  },
+                  {
+                        "situation": "Публічні політичні банкети у Франції кінця 1840-х рр., які опозиція використовувала для вимог реформ в обхід заборони зібрань.",
+                        "answer": "«Бенкетні кампанії»",
+                        "insight": "§ 6, с. 49: заборона чергового бенкету в лютому 1848 р. стала поштовхом до Лютневої революції."
+                  },
+                  {
+                        "situation": "Політична програма британських чартистів із вимогою загального виборчого права для чоловіків, таємного голосування і скасування майнового цензу.",
+                        "answer": "«Народна хартія»",
+                        "insight": "§ 5, с. 40: під петиціями чартистів ставили мільйони підписів."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "w4_d1",
+                        "label": "Скликання Генеральних штатів і взяття Бастилії у Франції"
+                  },
+                  {
+                        "id": "w4_d2",
+                        "label": "Італійський похід молодого генерала Наполеона Бонапарта"
+                  },
+                  {
+                        "id": "w4_d3",
+                        "label": "Похід 600-тисячної «Великої армії» Наполеона на Росію"
+                  },
+                  {
+                        "id": "w4_d4",
+                        "label": "Початок Великого (картопляного) голоду в Ірландії"
+                  },
+                  {
+                        "id": "w4_d5",
+                        "label": "Повстання в Палермо — початок «Весни народів» в Італії"
+                  },
+                  {
+                        "id": "w4_d6",
+                        "label": "Захоплення Риму італійськими військами — завершення об’єднання Італії"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "w4_d5",
+                  "w4_d1",
+                  "w4_d4",
+                  "w4_d2",
+                  "w4_d6",
+                  "w4_d3"
+            ],
+            "block3Items": [
+                  {
+                        "id": "w4_f1",
+                        "text": "21 січня 1793 року за рішенням Національного Конвенту було страчено короля Франції Луї XVI, що викликало шок у Європі й створення нової антифранцузької коаліції.",
+                        "isFake": false,
+                        "fixes": [
+                              "Луї XVI мирно правив Францією до 1815 року",
+                              "Луї XVI був королем Великої Британії",
+                              "Страта Луї XVI відбулася під час Липневої революції 1830 року"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 1, с. 16)."
+                  },
+                  {
+                        "id": "w4_f2",
+                        "text": "За рішеннями Віденського конгресу 1815 року Священна Римська імперія була відновлена в колишніх кордонах, а Італія об’єднана в єдине королівство.",
+                        "isFake": true,
+                        "fixes": [
+                              "Замість Священної Римської імперії створили Німецький союз (34 держави і 4 вільні міста), а Італія залишилася роздробленою",
+                              "Німеччину й Італію об’єднали в одну спільну республіку",
+                              "Віденський конгрес передав усю Німеччину Франції"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Віденський конгрес закріпив роздробленість Італії та конфедеративний Німецький союз (§ 2–3, с. 26)."
+                  },
+                  {
+                        "id": "w4_f3",
+                        "text": "У 1867 році у Великій Британії відбулася Друга парламентська реформа, завдяки якій право голосу отримав майже кожен другий британець.",
+                        "isFake": false,
+                        "fixes": [
+                              "Друга парламентська реформа 1867 р. повністю скасувала вибори",
+                              "Реформа 1867 р. відбулася у Франції за наказом Карла X",
+                              "У 1867 р. право голосу отримали виключно жінки"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 5, с. 40)."
+                  },
+                  {
+                        "id": "w4_f4",
+                        "text": "У 1810 році Пітер Дюран винайшов паровоз, а Джордж Стефенсон — першу консервну банку.",
+                        "isFake": true,
+                        "fixes": [
+                              "Навпаки: Пітер Дюран винайшов консервну банку (1810 р.), а Джордж Стефенсон побудував першу міжміську залізницю з локомотивами (1825 р.)",
+                              "Обидва винахідники відкрили принцип електромагнітної індукції",
+                              "Паровоз винайшов Карл Маркс у 1848 році"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Першу модель паровоза сконструював Р. Тревітік (1804), а успішну залізницю збудував Дж. Стефенсон (1825) (§ 4, с. 32)."
+                  },
+                  {
+                        "id": "w4_f5",
+                        "text": "Друга Французька імперія Наполеона III (1852–1870 рр.) здобула блискучу перемогу у франко-прусській війні та в Мексиці.",
+                        "isFake": true,
+                        "fixes": [
+                              "Інтервенція в Мексику зазнала невдачі, а катастрофічна поразка у франко-прусській війні 1870 р. призвела до падіння Другої імперії",
+                              "Наполеон III ніколи не брав участі у зовнішніх війнах",
+                              "Друга Французька імперія проіснувала до 1945 року"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Авантюрна зовнішня політика завершилася крахом режиму Наполеона III (§ 6, с. 51)."
+                  },
+                  {
+                        "id": "w4_f6",
+                        "text": "Джузеппе Мадзіні очолював консервативну партію Австрії та виступав проти об’єднання Італії.",
+                        "isFake": true,
+                        "fixes": [
+                              "Джузеппе Мадзіні заснував патріотичний рух «Молода Італія» й очолював республіканську течію боротьби за об’єднання Італії",
+                              "Джузеппе Мадзіні був королем Сардинського королівства",
+                              "Джузеппе Мадзіні був прем’єр-міністром Великої Британії"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Дж. Мадзіні — один із головних ідеологів італійського Рисорджименто (§ 7, с. 55; § 8, с. 62)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "id": "w4_c1",
+                        "prompt": "Як слова британського бізнесмена й політика Сесіла Родса («більше території означає просто більше англосаксонської раси…») пояснюють ідеологічне підґрунтя колоніалізму ХІХ ст.?",
+                        "options": [
+                              "Колоніальні імперії виправдовували захоплення й експлуатацію чужих земель расистським міфом про власну «цивілізаційну місію» та вищість",
+                              "Британські політики виступали за негайне надання незалежності всім колоніям",
+                              "Сесіл Родс закликав відмовитися від розширення Британської імперії",
+                              "Ці слова стосувалися виключно об’єднання Італії"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 5, с. 44–45: економічні інтереси колонізаторів прикривалися ідеєю «цивілізаційної місії»."
+                  },
+                  {
+                        "id": "w4_c2",
+                        "prompt": "Чому історик Ярослав Грицак формулює головну дилему «довгого ХІХ століття» словами «Модернізуйся — або погибай!»?",
+                        "options": [
+                              "Швидкі технологічні й суспільні зміни ставили традиційні аграрні держави перед вибором: або адаптуватися й оновитися, або програти конкуренцію та втратити незалежність",
+                              "Він закликав повернутися до середньовічного аграрного устрою",
+                              "У ХІХ столітті всі люди без винятку радісно вітали кожну технічну новинку",
+                              "Модернізація стосувалася лише моди й кулінарії"
+                        ],
+                        "correct": 0,
+                        "insight": "Вступ, с. 8: конфлікт між прихильниками й противниками модернізації був однією з головних сюжетних ліній доби."
+                  }
+            ]
+      },
+      "5": {
+            "title": "Варіант 5",
+            "block1Terms": [
+                  "Генеральні штати",
+                  "Священний союз",
+                  "Торі та віги",
+                  "Laissez-faire",
+                  "Ордонанси Сен-Клу",
+                  "«Молода Італія»",
+                  "Директорія",
+                  "«Сто днів»"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Станово-представницький орган у Франції, який не скликали 175 років до весни 1789 року і з якого почалася Французька революція.",
+                        "answer": "Генеральні штати",
+                        "insight": "§ 1, с. 12, 14: делегати третього стану перетворили їх на Національні збори."
+                  },
+                  {
+                        "situation": "Уряд Франції 1795–1799 рр. із п’яти членів, що прийшов на зміну якобінській диктатурі та був повалений Наполеоном 18 брюмера.",
+                        "answer": "Директорія",
+                        "insight": "§ 1, с. 18; § 2–3, с. 21: за часів Директорії війни Франції перетворилися на загарбницькі."
+                  },
+                  {
+                        "situation": "Коротке повернення Наполеона до влади у Франції навесні 1815 року після втечі з острова Ельба до поразки під Ватерлоо.",
+                        "answer": "«Сто днів»",
+                        "insight": "§ 2–3, с. 25: завершилися другим зреченням і засланням на о. Святої Єлени."
+                  },
+                  {
+                        "situation": "Дві провідні політичні партії Великої Британії початку ХІХ ст., які згодом перетворилися на консерваторів і лібералів.",
+                        "answer": "Торі та віги",
+                        "insight": "§ 5, с. 39: саме віги провели Першу парламентську реформу 1832 року."
+                  },
+                  {
+                        "situation": "Принцип економічної політики невтручання держави у вільний ринок, що поглибив наслідки Великого голоду в Ірландії.",
+                        "answer": "Laissez-faire",
+                        "insight": "§ 5, с. 42: «темний бік» необмеженого фритредерства."
+                  },
+                  {
+                        "situation": "Патріотичний рух, заснований Джузеппе Мадзіні для боротьби за об’єднання Італії та демократичні реформи.",
+                        "answer": "«Молода Італія»",
+                        "insight": "§ 7, с. 55: республіканське крило італійського визвольного руху."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "w5_d1",
+                        "label": "Проголошення Франції республікою Національним Конвентом після битви під Вальмі"
+                  },
+                  {
+                        "id": "w5_d2",
+                        "label": "Підписання Тільзітського договору між Наполеоном I та Олександром I"
+                  },
+                  {
+                        "id": "w5_d3",
+                        "label": "Ухвалення Карлом Х закону про «мільярд емігрантам» у Франції"
+                  },
+                  {
+                        "id": "w5_d4",
+                        "label": "Початок завоювання Францією Алжиру"
+                  },
+                  {
+                        "id": "w5_d5",
+                        "label": "Скликання загальнонімецького Франкфуртського парламенту"
+                  },
+                  {
+                        "id": "w5_d6",
+                        "label": "Австро-італійсько-французька війна — приєднання Ломбардії до П’ємонту"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "w5_d4",
+                  "w5_d2",
+                  "w5_d6",
+                  "w5_d1",
+                  "w5_d5",
+                  "w5_d3"
+            ],
+            "block3Items": [
+                  {
+                        "id": "w5_f1",
+                        "text": "В Італії та Німеччині під час «Весни народів» 1848–1849 рр. революціонерам не вдалося досягти національного об’єднання своїх країн.",
+                        "isFake": false,
+                        "fixes": [
+                              "У 1848 році Німеччина та Італія об’єдналися в одну державу",
+                              "Італію остаточно об’єднав Папа Пій IX у 1848 році",
+                              "У 1848 році в Німеччині не було жодних виступів"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 7, с. 55)."
+                  },
+                  {
+                        "id": "w5_f2",
+                        "text": "Наполеон Бонапарт у 1798 році здійснив успішний Єгипетський похід, підкорив усю Азію та розгромив британський флот.",
+                        "isFake": true,
+                        "fixes": [
+                              "Успіхи Наполеона в Єгипті були короткотривалими через панування британського флоту та опір місцевого населення, тож він спішно повернувся до Франції",
+                              "Наполеон вирушив до Єгипту після битви під Ватерлоо",
+                              "Єгипетський похід очолював король Луї XVI"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Британський флот відрізав французьку армію в Єгипті (§ 1, с. 18)."
+                  },
+                  {
+                        "id": "w5_f3",
+                        "text": "Провідну роль на Віденському конгресі (1814–1815 рр.) відігравала «велика п’ятірка»: Австрія, Велика Британія, Пруссія, Росія і Франція.",
+                        "isFake": false,
+                        "fixes": [
+                              "Францію взагалі не допустили до участі у Віденському конгресі",
+                              "Віденський конгрес проходив у Парижі в 1789 році",
+                              "На конгресі були представлені лише США і Китай"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 2–3, с. 26)."
+                  },
+                  {
+                        "id": "w5_f4",
+                        "text": "В умовах індустріальної революції наймані робітники на фабриках Західної Європи працювали по 6 годин на день із повним соціальним захистом від держави.",
+                        "isFake": true,
+                        "fixes": [
+                              "Робочі дні тривали по 12–16 годин за низьку платню, в небезпечних умовах і без соціального захисту, що спричинило появу профспілок і страйків",
+                              "На фабриках ХІХ ст. працювали виключно дворяни",
+                              "Профспілки та страйки виникли ще в античному Римі"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Соціальні контрасти ранньої індустріалізації породили робітничий рух (§ 4, с. 33)."
+                  },
+                  {
+                        "id": "w5_f5",
+                        "text": "Після 1859 року імператор Франції Наполеон III повністю ліквідував Законодавчий корпус і запровадив тотальну заборону всіх газет.",
+                        "isFake": true,
+                        "fixes": [
+                              "Після 1859 р. політика Наполеона III стала ліберальнішою: він розширив права Законодавчого корпусу та послабив цензуру преси",
+                              "Наполеон III зрікся престолу в 1859 році",
+                              "Законодавчий корпус у Франції створив лише Карл X"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! У 1860-х рр. Наполеон III намагався адаптувати Другу імперію до запиту на демократизацію (§ 6, с. 50)."
+                  },
+                  {
+                        "id": "w5_f6",
+                        "text": "У 1871 році столицею об’єднаного Італійського королівства став Париж.",
+                        "isFake": true,
+                        "fixes": [
+                              "У 1871 р. столицею об’єднаного Італійського королівства став Рим (після його приєднання у 1870 р.)",
+                              "Столицею Італії у 1871 р. став Відень",
+                              "Італія залишилася без столиці до ХХ століття"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Спочатку столицею був Турин (1861), а з 1871 р. — Вічне місто Рим (§ 8, с. 61–62)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "id": "w5_c1",
+                        "prompt": "Який історичний парадокс продемонстрував російський імператор Олександр I у діяльності Священного союзу в 1820-х роках?",
+                        "options": [
+                              "Він наполягав на силовому придушенні революцій і навіть відмовив у допомозі православним грекам проти Османської імперії, аби не порушувати принципу «легітимності» монархів",
+                              "Він особисто очолив революцію в Іспанії та П’ємонті",
+                              "Він підтримав незалежність усіх латиноамериканських колоній у 1824 р.",
+                              "Він розпустив Священний союз наступного дня після підписання"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 2–3, с. 27: солідарність монархів проти будь-яких революцій виявилася вищою навіть за релігійну близькість."
+                  },
+                  {
+                        "id": "w5_c2",
+                        "prompt": "Чому історик Сергій Плохій характеризує «Весну народів» словами «від Палермо до Парижа й Відня у Європі піднімався ліберальний націоналізм, кидаючи виклик кордонам Віденського конгресу»?",
+                        "options": [
+                              "Рішення Віденського конгресу 1815 р. ігнорували права народів і закріпили імперські кордони, тому у 1848–1849 рр. народи одночасно висунули вимоги конституцій і національного самовизначення",
+                              "Віденський конгрес 1815 р. створив незалежні держави для всіх народів Європи",
+                              "У 1848–1849 рр. народи Європи вимагали відновити абсолютну монархію",
+                              "Революції 1848 р. охопили лише місто Палермо"
+                        ],
+                        "correct": 0,
+                        "insight": "§ 7, с. 52–53: «Весна народів» поєднала ліберальні вимоги прав людини з національно-визвольними прагненнями."
+                  }
+            ]
+      }
+};
+
+    const STORAGE_KEY = 'world9_sem1_hub_v1';
+
+    let state = {
+      view: 'hub',
+      studentName: '',
+      studentClass: '9 клас (Всесвітня історія)',
+      gasUrl: DEFAULT_GOOGLE_SCRIPT_URL,
+      teacherMode: false,
+      showKeys: false,
+      results: {
+        track1: null,
+        track2: null,
+        track3: null,
+        summative: null
+      },
+      session: {
+        startTime: null,
+        tabSwitches: 0,
+        track1Attempt: 1,
+        track1Answers: {},
+        track1Checked: false,
+        track1Reflection: '',
+        track2Attempt: 1,
+        track2Fakes: {},
+        track2Fixes: {},
+        track2Checked: false,
+        track2Reflection: '',
+        track3Answers: {},
+        track3Checked: false,
+        track3Reflection: '',
+        summativeVariant: 1,
+        sumB1: {},
+        sumB2Order: [],
+        sumB3Fakes: {},
+        sumB3Fixes: {},
+        sumB4: {},
+        sumReflection: '',
+        sumChecked: false
+      }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.studentName) state.studentName = parsed.studentName;
+          if (parsed.studentClass) state.studentClass = parsed.studentClass;
+          if (parsed.gasUrl && !DEFAULT_GOOGLE_SCRIPT_URL) state.gasUrl = parsed.gasUrl;
+          if (parsed.results) state.results = { ...state.results, ...parsed.results };
+        }
+      } catch (e) { /* sandbox-safe */ }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const v = parseInt(params.get('v'), 10);
+        if (v === 1 || v === 2) state.session.summativeVariant = v;
+        else state.session.summativeVariant = Math.random() < 0.5 ? 1 : 2;
+      } catch (e) {
+        state.session.summativeVariant = 1;
+      }
+      state.session.sumB2Order = [...SUMMATIVE_VARIANTS[state.session.summativeVariant].block2InitialOrder];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          gasUrl: state.gasUrl,
+          results: state.results
+        }));
+      } catch (e) { /* sandbox-safe */ }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.view !== 'hub' && state.session.startTime) {
+        state.session.tabSwitches += 1;
+      }
+    });
+
+    // =========================================================================
+    // УТИЛІТИ
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-slate-900 text-white',
+        success: 'bg-emerald-700 text-white',
+        warn: 'bg-amber-600 text-white',
+        error: 'bg-rose-700 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3600);
+    }
+
+    function copyText(text, successMsg = 'Скопійовано в буфер обміну!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Не вдалося скопіювати автоматично.', 'warn');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function computeRiskFlag(durationSec, tabSwitches) {
+      const flags = [];
+      if (durationSec < 35) flags.push(`Дуже швидко (${durationSec}с)`);
+      if (tabSwitches >= 3) flags.push(`Перемикань вкладок: ${tabSwitches}`);
+      return flags.length ? flags.join('; ') : 'OK';
+    }
+
+    function ensureStudentName() {
+      const input = document.getElementById('student-name');
+      const name = (input.value || '').trim();
+      if (!name) {
+        showToast('Спочатку впишіть своє прізвище та ім’я у верхньому полі!', 'warn');
+        input.focus();
+        input.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+        setTimeout(() => input.classList.remove('ring-2', 'ring-rose-500', 'border-rose-500'), 2200);
+        return false;
+      }
+      state.studentName = name;
+      saveState();
+      return true;
+    }
+
+    async function sendToGoogleSheets(payload, trackKey) {
+      const url = (state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim();
+      if (!url) {
+        showToast('URL Google Таблиці для 9 класу (Всесвітня історія) ще не підключений учителем. Скопіюйте текстовий звіт або збережіть PDF.', 'warn');
+        return false;
+      }
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (state.results[trackKey]) {
+          state.results[trackKey].sent = true;
+          saveState();
+        }
+        showToast('Результат успішно надіслано в Google Таблицю вчителя!', 'success');
+        render();
+        return true;
+      } catch (err) {
+        showToast('Помилка з’єднання. Зробіть скріншот екрана або скопіюйте звіт і надішліть у Viber вчителю.', 'error');
+        return false;
+      }
+    }
+
+    function getLevelLabel(grade12) {
+      if (grade12 >= 10) return { label: 'Високий рівень', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+      if (grade12 >= 7) return { label: 'Достатній рівень', cls: 'bg-sky-100 text-sky-800 border-sky-200' };
+      if (grade12 >= 4) return { label: 'Середній рівень', cls: 'bg-amber-100 text-amber-800 border-amber-200' };
+      return { label: 'Початковий рівень', cls: 'bg-rose-100 text-rose-800 border-rose-200' };
+    }
+
+    function startTrackTimer() {
+      state.session.startTime = Date.now();
+      state.session.tabSwitches = 0;
+    }
+
+    function getElapsedSec() {
+      if (!state.session.startTime) return 0;
+      return Math.max(1, Math.round((Date.now() - state.session.startTime) / 1000));
+    }
+
+    // =========================================================================
+    // ГОЛОВНА СТОРІНКА (КАРТА ЕКСПЕДИЦІЇ)
+    // =========================================================================
+    function renderHub() {
+      const r = state.results;
+      const completedCount = [r.track1, r.track2, r.track3, r.summative].filter(Boolean).length;
+      const grades = [r.track1, r.track2, r.track3, r.summative].filter(Boolean).map(x => x.grade12);
+      const avgGrade = grades.length ? (grades.reduce((a, b) => a + b, 0) / grades.length).toFixed(1) : '—';
+
+      const cardStatus = (res) => {
+        if (!res) return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Не пройдено</span>`;
+        const lvl = getLevelLabel(res.grade12);
+        return `<span class="px-2.5 py-1 rounded-full text-xs font-bold border ${lvl.cls}">${res.grade12} / 12 б.</span>`;
+      };
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- Hero Banner -->
+          <div class="bg-white rounded-3xl border-2 border-amber-100 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> Всесвітня історія • 9 клас (НУШ) • Вступ, § 1–8 • Оцінювання за ГР1–ГР3
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Аналітична лабораторія: Європа та світ у 1789–1870 рр.
+                </h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Зароби до <strong>3 поточних оцінок</strong> у місіях 1–3 та склади <strong>Підсумкову роботу (5 вар.)</strong>. У місіях 1 і 2 після Спроби 1 ти отримаєш підказки за параграфами й зможеш пройти Спробу 2, щоб отримати <strong>+1 формувальний бонус</strong>.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 shrink-0">
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-center min-w-[115px]">
+                  <div class="text-2xl font-extrabold text-amber-800">${completedCount} / 4</div>
+                  <div class="text-xs text-amber-700 font-semibold">Місій пройдено</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 text-center min-w-[115px]">
+                  <div class="text-2xl font-extrabold text-teal-800">${avgGrade}</div>
+                  <div class="text-xs text-teal-700 font-semibold">Середній бал</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress & Badges -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+                <span>Прогрес проходження модулів</span>
+                <span class="text-amber-700">${Math.round((completedCount / 4) * 100)}%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-teal-600 transition-all duration-500" style="width: ${Math.round((completedCount / 4) * 100)}%"></div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track1 ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>🧭</span><span>Хронолог епохи</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track2 ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>🔎</span><span>Історичний детектив</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track3 ? 'bg-teal-50 border-teal-300 text-teal-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>⚖️</span><span>Аналітик джерел</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.summative ? 'bg-orange-50 border-orange-300 text-orange-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>🌍</span><span>Магістр історії</span>
+                </div>
+              </div>
+            </div>
+            <!-- Mandatory Viber / Screenshot Reminder -->
+            <div class="mt-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border-2 border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-2.5 text-xs sm:text-sm text-amber-950 leading-snug">
+                <span class="text-lg shrink-0">📸</span>
+                <div>
+                  <strong class="font-extrabold text-amber-900">ОБОВ’ЯЗКОВО! Не забудь зберегти результат:</strong>
+                  після проходження кожної місії <strong>зроби скріншот екрана</strong> або натисни <strong>«Копіювати звіт для Viber»</strong> і надішли його вчителю у Viber.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Track Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">
+                    <i data-lucide="hourglass" class="w-3.5 h-3.5"></i> Поточна №1 • ГР1
+                  </span>
+                  ${cardStatus(r.track1)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Модуль 1 (ГР1): Час і простір епохи революцій (Вступ, § 1–8)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  10 аналітичних запитань про Французьку революцію, Наполеона, індустріальну революцію, Британію, Францію, «Весну народів» та Італію (Вступ, § 1–8). Є 2 спроби!
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 5–7 хв</span>
+                <button data-goto="track1" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track1 ? 'Переглянути / Покращити' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 text-xs font-bold">
+                    <i data-lucide="search-check" class="w-3.5 h-3.5"></i> Поточна №2 • ГР2
+                  </span>
+                  ${cardStatus(r.track2)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Модуль 2: Фактчекінг джерел (ГР2)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  8 історичних тез за Вступом і § 1–8: знайди рівно 4 фейки й обери аргументоване спростування. Є Спроба 2!
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 7–10 хв</span>
+                <button data-goto="track2" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track2 ? 'Переглянути / Покращити' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold">
+                    <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i> Поточна №3 • ГР3
+                  </span>
+                  ${cardStatus(r.track3)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">[9 кл. Всесвітня] Модуль 3 (ГР3): Історичні дилеми й аргументація (§ 1–8)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  4 аналітичні кейси з першоджерелами: парадокс якобінського терору, Кодекс Наполеона, «темний бік» вільної торгівлі в Ірландії та об’єднання Італії.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 8–10 хв</span>
+                <button data-goto="track3" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track3 ? 'Переглянути результат' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-950 via-emerald-950 to-amber-950 text-white rounded-2xl p-5 shadow-md card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold">
+                    <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Підсумкова (5 вар.) • ГР1–ГР3
+                  </span>
+                  ${r.summative ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950">${r.summative.grade12} / 12 б.</span>` : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-amber-100">Підсумкова</span>`}
+                </div>
+                <h3 class="text-lg font-bold mb-1">Підсумкова робота за І семестр • Всесвітня історія 9 клас (Вступ, § 1–8 • 5 варіантів)</h3>
+                <p class="text-xs sm:text-sm text-amber-100/90">
+                  4 когнітивні блоки на 24 бали (шкала 1–12): Радар понять, Ефект доміно, Фактчекінг і Кабінет дослідника. 2 рівноцінні варіанти.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-white/15">
+                <span class="text-xs text-amber-200 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 15–20 хв</span>
+                <button data-goto="summative" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition">
+                  ${r.summative ? 'Переглянути картку' : 'Пройти Підсумкова (5 вар.) →'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          ${completedCount > 0 ? renderPortfolioSummary() : ''}
+        </div>
+      `;
+    }
+
+    function renderPortfolioSummary() {
+      const r = state.results;
+      const rows = [
+        { name: 'Місія 1: Відкриття, ідеї та держави (ГР1)', res: r.track1 },
+        { name: 'Модуль 2: Фактчекінг джерел (ГР2) (ГР2)', res: r.track2 },
+        { name: 'Модуль 3: Історичні дилеми й аргументація (ГР3)', res: r.track3 },
+        { name: 'Підсумкова робота (Всесвітня історія 9 клас, Вступ, § 1–8)', res: r.summative }
+      ];
+      return `
+        <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm print-card">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Зведена картка досягнень • 9 клас (Всесвітня історія • ГР1–ГР3)</h3>
+              <p class="text-xs text-slate-500">Дослідник: <strong>${state.studentName || 'не вказано'}</strong> (${state.studentClass})</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button id="btn-copy-portfolio" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати звіт для Viber
+              </button>
+              <button id="btn-print-page" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Зберегти PDF
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2 pr-3 font-semibold">Місія</th>
+                  <th class="py-2 px-3 font-semibold">Оцінка (1–12)</th>
+                  <th class="py-2 pl-3 font-semibold">Статус відправки</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${rows.map(row => `
+                  <tr>
+                    <td class="py-2.5 pr-3 font-medium text-slate-800">${row.name}</td>
+                    <td class="py-2.5 px-3 font-bold ${row.res ? 'text-amber-800' : 'text-slate-400'}">${row.res ? row.res.grade12 + ' / 12' : '—'}</td>
+                    <td class="py-2.5 pl-3">
+                      ${!row.res ? '<span class="text-slate-400">Очікує</span>' : (row.res.sent ? '<span class="text-emerald-700 font-semibold">✓ Надіслано в таблицю</span>' : '<span class="text-amber-700 font-medium">Збережено локально</span>')}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 1 (ГР1)
+    // =========================================================================
+    function renderTrack1() {
+      const attempt = state.session.track1Attempt;
+      const questions = TRACK1_SETS[attempt];
+      const checked = state.session.track1Checked;
+      const ans = state.session.track1Answers;
+      const saved = state.results.track1;
+
+      let correctCount = 0;
+      if (checked) {
+        questions.forEach((item, idx) => { if (ans[idx] === item.correct) correctCount++; });
+      }
+      const rawGrade12 = Math.max(1, Math.min(12, Math.round((correctCount / questions.length) * 11) + (correctCount === questions.length ? 1 : 0)));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Поточна оцінка №1 • ГР1</span>
+                <span class="px-2.5 py-0.5 rounded-md ${attempt === 1 ? 'bg-sky-100 text-sky-900' : 'bg-emerald-100 text-emerald-900'} text-xs font-bold">
+                  ${attempt === 1 ? 'Спроба 1 (Формувальна)' : 'Спроба 2 (Залікова + бонус)'}
+                </span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">[9 кл. Всесвітня] Модуль 1 (ГР1): Час і простір 1789–1870 рр. (§ 1–8)</h2>
+              <p class="text-xs text-slate-600 mt-1">Обери правильну відповідь у кожному із 10 запитань. Після перевірки ти побачиш точні підказки за параграфами.</p>
+            </div>
+            <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 no-print">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> До огляду
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${questions.map((item, idx) => {
+              const userChoice = ans[idx];
+              const isCorrect = checked && userChoice === item.correct;
+              const isWrong = checked && userChoice !== item.correct;
+              return `
+                <div class="bg-white rounded-xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/30' : isWrong ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200'} p-4 shadow-sm">
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <p class="text-sm font-bold text-slate-900"><span class="text-amber-700 mr-1">${idx + 1}.</span> ${item.q}</p>
+                    <span class="text-[11px] font-medium text-slate-400 shrink-0">${item.ref}</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${item.options.map((opt, oIdx) => {
+                      const selected = userChoice === oIdx;
+                      const showKeyHighlight = state.teacherMode && state.showKeys && oIdx === item.correct;
+                      let btnCls = 'border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-slate-700';
+                      if (selected && !checked) btnCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold ring-1 ring-amber-600';
+                      if (checked && oIdx === item.correct) btnCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                      if (checked && selected && oIdx !== item.correct) btnCls = 'border-rose-500 bg-rose-100 text-rose-950 font-semibold';
+                      if (showKeyHighlight && !checked) btnCls += ' ring-2 ring-teal-500 bg-teal-50';
+                      return `
+                        <button type="button" ${checked ? 'disabled' : ''} data-t1-q="${idx}" data-t1-o="${oIdx}"
+                          class="text-left px-3 py-2.5 rounded-lg border text-xs sm:text-sm transition ${btnCls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${checked ? `
+                    <div class="mt-3 p-2.5 rounded-lg text-xs ${isCorrect ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                      <strong>${isCorrect ? '✓ Правильно!' : '💡 Повтори (' + item.ref + '):'}</strong> ${item.hint}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Відповіли на <strong>${Object.keys(ans).length} із ${questions.length}</strong> запитань</span>
+              <button id="btn-check-t1" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition">
+                Перевірити Спробу ${attempt}
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track1', {
+            attempt,
+            correctCount,
+            total: questions.length,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track1Reflection,
+            canRetryAttempt2: attempt === 1,
+            resultGroup: 'ГР1 (Час і простір)',
+            trackTitle: '[9 кл. Всесвітня] Модуль 1 (ГР1): Час і простір 1789–1870 рр. (§ 1–8)'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 2 (ГР2)
+    // =========================================================================
+    function renderTrack2() {
+      const attempt = state.session.track2Attempt;
+      const items = TRACK2_SETS[attempt];
+      const checked = state.session.track2Checked;
+      const fakes = state.session.track2Fakes;
+      const fixes = state.session.track2Fixes;
+      const selectedFakeCount = Object.values(fakes).filter(Boolean).length;
+      const saved = state.results.track2;
+
+      let pts = 0;
+      if (checked) {
+        items.forEach((it) => {
+          if (it.isFake && fakes[it.id]) {
+            pts += 1;
+            if (fixes[it.id] === it.correctFix) pts += 1;
+          }
+        });
+      }
+      const rawGrade12 = pts === 0 ? 1 : Math.min(12, Math.round((pts / 8) * 12));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-900 text-xs font-bold">Поточна оцінка №2 • ГР2</span>
+                <span class="px-2.5 py-0.5 rounded-md ${attempt === 1 ? 'bg-sky-100 text-sky-900' : 'bg-emerald-100 text-emerald-900'} text-xs font-bold">
+                  ${attempt === 1 ? 'Спроба 1 (Формувальна)' : 'Спроба 2 (Залікова + бонус)'}
+                </span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Модуль 2: Фактчекінг джерел (ГР2) — знайди 4 фейки</h2>
+              <p class="text-xs text-slate-600 mt-1">Серед 8 тверджень за Вступом і § 1–8 (Всесвітня історія, 9 клас) чотири правдиві й <strong>рівно 4 містять помилку</strong>. Познач фейки та обери правильне виправлення.</p>
+            </div>
+            <div class="flex items-center gap-3 no-print">
+              <span class="px-3 py-1.5 rounded-lg ${selectedFakeCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} text-xs font-bold">
+                Позначено фейків: ${selectedFakeCount} / 4
+              </span>
+              <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> До огляду
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${items.map((it, idx) => {
+              const markedFake = !!fakes[it.id];
+              const chosenFix = fixes[it.id];
+              const showKey = state.teacherMode && state.showKeys;
+              let borderCls = 'border-slate-200';
+              if (checked) {
+                if (it.isFake && markedFake && chosenFix === it.correctFix) borderCls = 'border-emerald-400 bg-emerald-50/40';
+                else if (!it.isFake && !markedFake) borderCls = 'border-emerald-200 bg-emerald-50/20';
+                else borderCls = 'border-rose-300 bg-rose-50/30';
+              }
+              return `
+                <div class="bg-white rounded-xl border ${borderCls} p-4 shadow-sm">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1 flex-1">
+                      <p class="text-sm font-medium text-slate-900 leading-snug">
+                        <strong class="text-slate-500 mr-1">${idx + 1}.</strong> ${it.text}
+                      </p>
+                      ${showKey ? `<p class="text-[11px] font-bold text-amber-700">Ключ учителя: ${it.isFake ? 'ФЕЙК → ' + it.fixes[it.correctFix] : 'ПРАВДА'}</p>` : ''}
+                    </div>
+                    <button type="button" ${checked ? 'disabled' : ''} data-t2-toggle="${it.id}"
+                      class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${markedFake ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-rose-50 hover:border-rose-300'}">
+                      ${markedFake ? '🚩 Позначено як фейк' : 'Позначити фейк'}
+                    </button>
+                  </div>
+
+                  ${markedFake ? `
+                    <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+                      <p class="text-xs font-semibold text-slate-700">Обери правильне виправлення:</p>
+                      ${it.fixes.map((fx, fIdx) => {
+                        const sel = chosenFix === fIdx;
+                        let fCls = 'border-slate-200 hover:border-amber-400 text-slate-700';
+                        if (sel && !checked) fCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold';
+                        if (checked && it.isFake && fIdx === it.correctFix) fCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                        if (checked && sel && (!it.isFake || fIdx !== it.correctFix)) fCls = 'border-rose-500 bg-rose-100 text-rose-950';
+                        return `
+                          <button type="button" ${checked ? 'disabled' : ''} data-t2-fix-id="${it.id}" data-t2-fix-idx="${fIdx}"
+                            class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${fCls}">
+                            ${fx}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+
+                  ${checked ? `
+                    <div class="mt-3 p-2.5 rounded-lg text-xs bg-slate-50 border border-slate-200 text-slate-700">
+                      <strong>${it.isFake ? '🔎 Розбір (' + it.ref + '):' : '✓ Підтвердження (' + it.ref + '):'}</strong> ${it.insight}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Позначено <strong>${selectedFakeCount} із 4</strong> фейків</span>
+              <button id="btn-check-t2" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition">
+                Перевірити Спробу ${attempt}
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track2', {
+            attempt,
+            correctCount: pts,
+            total: 8,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track2Reflection,
+            canRetryAttempt2: attempt === 1,
+            resultGroup: 'ГР2 (Робота з інформацією)',
+            trackTitle: '[9 кл. Всесвітня] Модуль 2 (ГР2): Критичний аналіз і фактчекінг (§ 1–8)'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 3 (ГР3)
+    // =========================================================================
+    function renderTrack3() {
+      const checked = state.session.track3Checked;
+      const ans = state.session.track3Answers;
+      const saved = state.results.track3;
+
+      let totalQ = 0, correctCount = 0;
+      TRACK3_CASES.forEach(c => {
+        c.questions.forEach((q, qIdx) => {
+          totalQ++;
+          if (checked && ans[`${c.id}_${qIdx}`] === q.correct) correctCount++;
+        });
+      });
+      const rawGrade12 = correctCount === 0 ? 1 : Math.min(12, Math.round((correctCount / totalQ) * 12));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-teal-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-900 text-xs font-bold">Поточна оцінка №3 • ГР3</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Модуль 3 (ГР3): Історичні дилеми й аргументація (Вступ, § 1–8)</h2>
+              <p class="text-xs text-slate-600 mt-1">Проаналізуй 4 дослідницькі кейси та дай обґрунтовані відповіді на 2 запитання до кожного.</p>
+            </div>
+            <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 no-print">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> До огляду
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            ${TRACK3_CASES.map((c) => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">${c.badge}</span>
+                  <h3 class="text-base font-bold text-slate-900 mt-0.5">${c.title}</h3>
+                  <div class="mt-2 p-3.5 rounded-xl bg-amber-50/60 border-l-4 border-teal-600 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    ${c.story}
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  ${c.questions.map((q, qIdx) => {
+                    const key = `${c.id}_${qIdx}`;
+                    const userChoice = ans[key];
+                    const isCorr = checked && userChoice === q.correct;
+                    return `
+                      <div class="space-y-2">
+                        <p class="text-sm font-semibold text-slate-900">${qIdx + 1}) ${q.q}</p>
+                        <div class="grid grid-cols-1 gap-1.5">
+                          ${q.options.map((opt, oIdx) => {
+                            const sel = userChoice === oIdx;
+                            const showKey = state.teacherMode && state.showKeys && oIdx === q.correct;
+                            let cls = 'border-slate-200 hover:border-teal-400 text-slate-700';
+                            if (sel && !checked) cls = 'border-teal-600 bg-teal-50 text-teal-950 font-semibold';
+                            if (checked && oIdx === q.correct) cls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                            if (checked && sel && oIdx !== q.correct) cls = 'border-rose-500 bg-rose-100 text-rose-950';
+                            if (showKey && !checked) cls += ' ring-2 ring-amber-400 bg-amber-50';
+                            return `
+                              <button type="button" ${checked ? 'disabled' : ''} data-t3-key="${key}" data-t3-o="${oIdx}"
+                                class="text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">
+                                ${opt}
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                        ${checked ? `
+                          <div class="p-2.5 rounded-lg text-xs ${isCorr ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-950'}">
+                            <strong>${isCorr ? '✓ Чудовий аналіз!' : '💡 Інсайт:'}</strong> ${q.insight}
+                          </div>
+                        ` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Відповіли на <strong>${Object.keys(ans).length} із ${totalQ}</strong> запитань</span>
+              <button id="btn-check-t3" type="button" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition">
+                Завершити і перевірити кейси
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track3', {
+            attempt: 1,
+            correctCount,
+            total: totalQ,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track3Reflection,
+            canRetryAttempt2: false,
+            resultGroup: 'ГР3 (Аналіз суспільства та спадщини)',
+            trackTitle: '[9 кл. Всесвітня] Модуль 3 (ГР3): Історичні дилеми й аргументація (§ 1–8)'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // КАРТКА ЗВОРОТНОГО ЗВ'ЯЗКУ (МІСІЇ 1–3)
+    // =========================================================================
+    function renderTrackFeedbackPanel(trackKey, cfg) {
+      const finalGrade = cfg.saved ? cfg.saved.grade12 : cfg.rawGrade12;
+      const bonus = cfg.saved ? (cfg.saved.bonus || 0) : 0;
+      const lvl = getLevelLabel(finalGrade);
+
+      return `
+        <div class="bg-white rounded-2xl border-2 border-amber-500/30 p-5 sm:p-6 shadow-md space-y-4 print-card fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Картка зворотного зв’язку • ${cfg.resultGroup}</p>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${state.studentName || 'Учень'} (${state.studentClass})</h3>
+              <p class="text-xs text-slate-500">${cfg.trackTitle} • Спроба ${cfg.attempt}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-3xl font-extrabold text-amber-800">${finalGrade} <span class="text-base font-semibold text-slate-400">/ 12</span></div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${lvl.cls}">${lvl.label}</span>
+              ${bonus > 0 ? `<div class="text-[11px] font-bold text-emerald-700 mt-1">+${bonus} формувальний бонус враховано!</div>` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong>Тестовий результат:</strong> ${cfg.correctCount} із ${cfg.total} балів.
+              <p class="text-slate-600 mt-1">
+                ${cfg.correctCount === cfg.total ? 'Бездоганна робота! Ти справжній знавець Стародавнього світу.' : 'Переглянь підказки вище — там вказано параграфи підручника для швидкого повторення.'}
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+              <label for="refl-${trackKey}" class="block font-bold text-amber-950 mb-1">Формувальна рефлексія (напиши або надиктуй голосом 🎙️):</label>
+              <div class="flex gap-1.5">
+                <input id="refl-${trackKey}" type="text" value="${(cfg.reflectionVal || '').replace(/"/g, '&quot;')}"
+                  placeholder="Напр.: запам’ятав різницю між тотемізмом і фетишизмом"
+                  class="flex-1 px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button type="button" data-voice-target="refl-${trackKey}" title="Надиктувати голосом (українською)"
+                  class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 transition">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2 no-print">
+            <span>📸 <strong>Не забудь!</strong> Зроби <strong>скріншот оцінки</strong> або надішли скопійований текстовий звіт у <strong>Viber</strong> вчителю.</span>
+
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 no-print">
+            <div class="flex flex-wrap gap-2">
+              ${cfg.canRetryAttempt2 ? `
+                <button data-retry-a2="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i> Пройти Спробу 2 (новий варіант + бонус)
+                </button>
+              ` : ''}
+              <button data-send-track="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                <i data-lucide="send" class="w-4 h-4"></i> ${cfg.saved && cfg.saved.sent ? 'Надіслати повторно' : 'Надіслати вчителю в таблицю'}
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-copy-track="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Звіт для Viber
+              </button>
+              <button id="btn-print-card" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ФІНАЛЬНИЙ КВЕСТ (ПІДСУМКОВА РОБОТА, 24 бали -> 1–12, 2 варіанти)
+    // =========================================================================
+    function renderSummative() {
+      const vNum = state.session.summativeVariant;
+      const v = SUMMATIVE_VARIANTS[vNum];
+      const checked = state.session.sumChecked;
+      const s = state.session;
+      const showKey = state.teacherMode && state.showKeys;
+      const selectedFakeCount = Object.values(s.sumB3Fakes).filter(Boolean).length;
+
+      let b1Score = 0, b2Score = 0, b3Score = 0, b4Score = 0;
+      if (checked) {
+        v.block1Items.forEach((it, idx) => { if (s.sumB1[idx] === it.answer) b1Score++; });
+        v.block2Correct.forEach((it, idx) => { if (s.sumB2Order[idx] === it.id) b2Score++; });
+        v.block3Items.forEach((it) => {
+          if (it.isFake && s.sumB3Fakes[it.id]) {
+            b3Score++;
+            if (s.sumB3Fixes[it.id] === it.correctFix) b3Score++;
+          }
+        });
+        v.block4Cases.forEach((c) => { if (s.sumB4[c.id] === c.correct) b4Score += 2; });
+      }
+      const total24 = b1Score + b2Score + b3Score + b4Score;
+      const grade12 = total24 === 0 ? 1 : Math.ceil(total24 / 2);
+      const lvl = getLevelLabel(grade12);
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-gradient-to-r from-slate-950 via-emerald-950 to-amber-950 text-white rounded-2xl p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-200 text-xs font-bold">Підсумкова (5 вар.) • Підсумкова робота • 24 бали → 1–12</span>
+              <h2 class="text-lg sm:text-xl font-extrabold mt-1">Всесвітня історія (9 клас): Епоха революцій і націй (Вступ, § 1–8)</h2>
+              <p class="text-xs text-amber-100/90 mt-0.5">5 рівноцінних варіантів • 4 когнітивні блоки (24 б. → 1–12) + рефлексія за ГР1–ГР3.</p>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <div class="inline-flex flex-wrap rounded-xl bg-white/10 p-1 gap-0.5">
+                ${[1, 2, 3, 4, 5].map(n => `<button type="button" data-sum-variant="${n}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${vNum === n ? 'bg-amber-400 text-slate-950' : 'text-amber-100 hover:bg-white/10'}">В${n}</button>`).join('')}
+              </div>
+              <button data-goto="hub" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">До огляду</button>
+            </div>
+          </div>
+
+          <!-- БЛОК 1 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 1. Радар понять</h3>
+                <p class="text-xs text-slate-500">Добери точний термін до кожної ситуації (2 слова у списку зайві).</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b1Score + ' / 6 б.' : '6 балів'}</span>
+            </div>
+            <div class="space-y-3">
+              ${v.block1Items.map((it, idx) => {
+                const val = s.sumB1[idx] || '';
+                const ok = checked && val === it.answer;
+                return `
+                  <div class="p-3.5 rounded-xl border ${checked ? (ok ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-slate-50/50'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex-1">
+                      <p class="text-xs sm:text-sm text-slate-800 font-medium"><strong>${idx + 1}.</strong> ${it.situation}</p>
+                      ${showKey ? `<p class="text-[11px] font-bold text-amber-700 mt-1">Ключ: ${it.answer}</p>` : ''}
+                      ${checked ? `<p class="text-[11px] mt-1 ${ok ? 'text-emerald-800' : 'text-rose-800'}"><strong>${ok ? '✓ Правильно!' : 'Правильно: ' + it.answer + '.'}</strong> ${it.insight}</p>` : ''}
+                    </div>
+                    <select ${checked ? 'disabled' : ''} data-sum-b1="${idx}" class="sm:w-52 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                      <option value="">— Обери термін —</option>
+                      ${v.block1Terms.map(t => `<option value="${t}" ${val === t ? 'selected' : ''}>${t}</option>`).join('')}
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 2 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 2. Ефект доміно (Лінія часу)</h3>
+                <p class="text-xs text-slate-500">Розташуй етапи від найдавнішого (1) до найпізнішого (6) кнопками Вгору / Вниз.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b2Score + ' / 6 б.' : '6 балів'}</span>
+            </div>
+            <div class="space-y-2">
+              ${s.sumB2Order.map((id, idx) => {
+                const item = v.block2Correct.find(x => x.id === id);
+                const correctPos = v.block2Correct.findIndex(x => x.id === id);
+                const isExact = checked && correctPos === idx;
+                return `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${checked ? (isExact ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-white'}">
+                    <div class="flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-lg bg-amber-700 text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <div>
+                        <p class="text-xs sm:text-sm font-medium text-slate-800">${item ? item.label : ''}</p>
+                        ${showKey || (checked && !isExact) ? `<p class="text-[11px] font-semibold text-amber-700">Правильна позиція: №${correctPos + 1}</p>` : ''}
+                      </div>
+                    </div>
+                    ${!checked ? `
+                      <div class="flex items-center gap-1 shrink-0 no-print">
+                        <button type="button" data-sum-b2-move="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''}
+                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Вгору">
+                          <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" data-sum-b2-move="${idx}" data-dir="1" ${idx === s.sumB2Order.length - 1 ? 'disabled' : ''}
+                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Вниз">
+                          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 3 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 3. Фактчекінг (рівно 4 фейки)</h3>
+                <p class="text-xs text-slate-500">1 бал за виявлення фейку + 1 бал за правильне виправлення.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg ${selectedFakeCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} text-xs font-bold">
+                  Фейків: ${selectedFakeCount} / 4
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b3Score + ' / 8 б.' : '8 балів'}</span>
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${v.block3Items.map((it, idx) => {
+                const marked = !!s.sumB3Fakes[it.id];
+                const chosenFix = s.sumB3Fixes[it.id];
+                return `
+                  <div class="p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                      <div class="flex-1">
+                        <p class="text-xs sm:text-sm font-medium text-slate-800"><strong>${idx + 1}.</strong> ${it.text}</p>
+                        ${showKey ? `<p class="text-[11px] font-bold text-amber-700 mt-1">Ключ: ${it.isFake ? 'ФЕЙК → ' + it.fixes[it.correctFix] : 'ПРАВДА'}</p>` : ''}
+                      </div>
+                      <button type="button" ${checked ? 'disabled' : ''} data-sum-b3-toggle="${it.id}"
+                        class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${marked ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-rose-50'}">
+                        ${marked ? '🚩 Фейк' : 'Позначити фейк'}
+                      </button>
+                    </div>
+                    ${marked ? `
+                      <div class="pl-2 border-l-2 border-rose-300 space-y-1.5">
+                        ${it.fixes.map((fx, fIdx) => {
+                          const sel = chosenFix === fIdx;
+                          let fCls = 'border-slate-200 hover:border-amber-400 text-slate-700';
+                          if (sel && !checked) fCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold';
+                          if (checked && it.isFake && fIdx === it.correctFix) fCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                          if (checked && sel && (!it.isFake || fIdx !== it.correctFix)) fCls = 'border-rose-500 bg-rose-100 text-rose-950';
+                          return `
+                            <button type="button" ${checked ? 'disabled' : ''} data-sum-b3-fix-id="${it.id}" data-sum-b3-fix-idx="${fIdx}"
+                              class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${fCls}">
+                              ${fx}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                    ${checked ? `<p class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg">${it.insight}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 4 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 4. Кабінет дослідника (Високий рівень)</h3>
+                <p class="text-xs text-slate-500">2 проблемні ситуації по 2 бали кожна.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b4Score + ' / 4 б.' : '4 бали'}</span>
+            </div>
+            <div class="space-y-4">
+              ${v.block4Cases.map((c, idx) => {
+                const chosen = s.sumB4[c.id];
+                return `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <h4 class="text-sm font-bold text-slate-900">${idx + 1}. ${c.title}</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.prompt}</p>
+                    <div class="space-y-1.5">
+                      ${c.options.map((opt, oIdx) => {
+                        const sel = chosen === oIdx;
+                        let cls = 'bg-white border-slate-200 hover:border-teal-400 text-slate-700';
+                        if (sel && !checked) cls = 'border-teal-600 bg-teal-50 text-teal-950 font-semibold';
+                        if (checked && oIdx === c.correct) cls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                        if (checked && sel && oIdx !== c.correct) cls = 'border-rose-500 bg-rose-100 text-rose-950';
+                        if (showKey && !checked && oIdx === c.correct) cls += ' ring-2 ring-amber-400';
+                        return `
+                          <button type="button" ${checked ? 'disabled' : ''} data-sum-b4-id="${c.id}" data-sum-b4-idx="${oIdx}"
+                            class="w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">
+                            ${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                    ${checked ? `<p class="text-xs text-teal-900 bg-teal-50 p-2.5 rounded-lg"><strong>💡 Інсайт:</strong> ${c.insight}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 5 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Блок 5. Самооцінка (напиши або надиктуй голосом 🎙️ — не знижує оцінку)</h3>
+            <div class="flex gap-2">
+              <input id="sum-reflection-input" type="text" value="${(s.sumReflection || '').replace(/"/g, '&quot;')}"
+                placeholder="Одне відкриття або запитання після цієї мандрівки Раннім Новим часом..."
+                class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button type="button" data-voice-target="sum-reflection-input" title="Надиктувати голосом (українською)"
+                class="px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="mic" class="w-4 h-4"></i> Голосом
+              </button>
+            </div>
+          </section>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex justify-end no-print">
+              <button id="btn-check-summative" type="button" class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-md transition">
+                Завершити і перевірити Підсумкова (5 вар.)
+              </button>
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl border-2 border-amber-500/40 p-6 shadow-md space-y-4 print-card fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Підсумкова картка І семестру • 9 клас (Всесвітня історія) • ${v.title}</p>
+                  <h3 class="text-xl font-extrabold text-slate-900">${state.studentName || 'Учень'} (${state.studentClass})</h3>
+                  <p class="text-xs text-slate-500">Тестовий бал: <strong>${total24} / 24</strong> (Б1: ${b1Score}/6 • Б2: ${b2Score}/6 • Б3: ${b3Score}/8 • Б4: ${b4Score}/4)</p>
+                </div>
+                <div class="text-right">
+                  <div class="text-4xl font-extrabold text-amber-800">${grade12} <span class="text-base font-semibold text-slate-400">/ 12</span></div>
+                  <span class="inline-block mt-1 px-3 py-0.5 rounded-full text-xs font-bold border ${lvl.cls}">${lvl.label}</span>
+                </div>
+              </div>
+              <div class="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2 no-print">
+                <span>📸 <strong>Не забудь!</strong> Зроби <strong>скріншот підсумкової оцінки</strong> або надішли скопійований звіт у <strong>Viber</strong> вчителю.</span>
+
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+                <button data-send-track="summative" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+                  <i data-lucide="send" class="w-4 h-4"></i> ${state.results.summative && state.results.summative.sent ? 'Надіслати повторно в таблицю' : 'Надіслати вчителю в Google Таблицю'}
+                </button>
+                <div class="flex gap-2">
+                  <button data-copy-track="summative" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Звіт для Viber
+                  </button>
+                  <button id="btn-print-card" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ЛОГІКА ПЕРЕВІРКИ, НАВІГАЦІЇ ТА ГОЛОСУ
+    // =========================================================================
+    function switchView(newView) {
+      state.view = newView;
+      if (newView !== 'hub') startTrackTimer();
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.view === newView) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-700', 'hover:bg-amber-50');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-700', 'hover:bg-amber-50');
+        }
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildTextReport(trackKey) {
+      const r = state.results[trackKey];
+      if (!r) return '';
+      return [
+        `🌍 9 клас • Всесвітня історія (Вступ, § 1–8)`,
+        `👤 Учень: ${state.studentName || 'Не вказано'} (${state.studentClass})`,
+        `📌 Робота: ${r.trackTitle}`,
+        `🎯 Група результатів: ${r.resultGroup}`,
+        `⭐ Оцінка: ${r.grade12} / 12 (${r.rawScore})`,
+        r.bonus ? `✨ Формувальний бонус: +${r.bonus} бал` : null,
+        `⏱ Час: ${r.durationSec} сек | Ризик: ${r.riskFlag}`,
+        r.reflection ? `💬 Рефлексія: ${r.reflection}` : null
+      ].filter(Boolean).join('\n');
+    }
+
+    function finalizeTrackResult(trackKey, payloadMeta) {
+      const durationSec = getElapsedSec();
+      const tabSwitches = state.session.tabSwitches;
+      const riskFlag = computeRiskFlag(durationSec, tabSwitches);
+
+      const prev = state.results[trackKey];
+      let finalGrade = payloadMeta.rawGrade12;
+      let bonus = 0;
+
+      if (payloadMeta.attempt === 2) {
+        const prevGrade = prev ? (prev.attempt1Grade || prev.grade12) : 0;
+        if (payloadMeta.rawGrade12 > prevGrade || payloadMeta.rawGrade12 >= 10) {
+          bonus = 1;
+          finalGrade = Math.min(12, Math.max(payloadMeta.rawGrade12 + bonus, prevGrade));
+        } else {
+          finalGrade = Math.max(payloadMeta.rawGrade12, prevGrade);
+        }
+      }
+
+      if (finalGrade >= 10 && typeof window.confetti === 'function') {
+        try { window.confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } }); } catch (e) {}
+      }
+
+      state.results[trackKey] = {
+        trackTitle: payloadMeta.trackTitle,
+        resultGroup: payloadMeta.resultGroup,
+        attemptInfo: payloadMeta.attemptInfo,
+        rawScore: payloadMeta.rawScore,
+        attempt1Grade: payloadMeta.attempt === 1 ? payloadMeta.rawGrade12 : (prev ? prev.attempt1Grade : payloadMeta.rawGrade12),
+        bonus,
+        grade12: finalGrade,
+        durationSec,
+        tabSwitches,
+        riskFlag,
+        reflection: payloadMeta.reflection || '',
+        sent: false
+      };
+      saveState();
+
+      if ((state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim()) {
+        const res = state.results[trackKey];
+        sendToGoogleSheets({
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          trackTitle: res.trackTitle,
+          resultGroup: res.resultGroup,
+          attemptInfo: res.attemptInfo,
+          rawScore: res.rawScore,
+          formativeBonus: res.bonus,
+          grade12: res.grade12,
+          durationSec: res.durationSec,
+          tabSwitches: res.tabSwitches,
+          riskFlag: res.riskFlag,
+          reflection: res.reflection
+        }, trackKey);
+      }
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (state.view === 'hub') root.innerHTML = renderHub();
+      else if (state.view === 'track1') root.innerHTML = renderTrack1();
+      else if (state.view === 'track2') root.innerHTML = renderTrack2();
+      else if (state.view === 'track3') root.innerHTML = renderTrack3();
+      else if (state.view === 'summative') root.innerHTML = renderSummative();
+
+      const footerStatus = document.getElementById('footer-gas-status');
+      if (footerStatus && (state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim()) {
+        footerStatus.className = 'text-emerald-700 font-semibold';
+        footerStatus.textContent = '✓ Google Таблиця (9 клас • Всесвітня історія) підключена • Оцінювання НУШ 1–12';
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.goto));
+      });
+
+      document.querySelectorAll('[data-t1-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track1Answers[parseInt(btn.dataset.t1Q, 10)] = parseInt(btn.dataset.t1O, 10);
+          render();
+        });
+      });
+      const btnCheckT1 = document.getElementById('btn-check-t1');
+      if (btnCheckT1) {
+        btnCheckT1.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const qs = TRACK1_SETS[state.session.track1Attempt];
+          if (Object.keys(state.session.track1Answers).length < qs.length) {
+            showToast('Дайте відповідь на всі 10 запитань перед перевіркою!', 'warn');
+            return;
+          }
+          let corr = 0;
+          qs.forEach((it, i) => { if (state.session.track1Answers[i] === it.correct) corr++; });
+          const rawGrade12 = Math.max(1, Math.min(12, Math.round((corr / qs.length) * 11) + (corr === qs.length ? 1 : 0)));
+          state.session.track1Checked = true;
+          finalizeTrackResult('track1', {
+            trackTitle: '[9 кл. Всесвітня] Модуль 1 (ГР1): Час і простір 1789–1870 рр. (§ 1–8)',
+            resultGroup: 'ГР1 (Час і простір)',
+            attempt: state.session.track1Attempt,
+            attemptInfo: `Спроба ${state.session.track1Attempt}`,
+            rawScore: `${corr}/${qs.length}`,
+            rawGrade12,
+            reflection: state.session.track1Reflection
+          });
+          showToast(state.session.track1Attempt === 1 ? 'Спробу 1 перевірено! Переглянь підказки або покращ бал у Спробі 2.' : 'Спробу 2 зараховано з формувальним бонусом!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-t2-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.t2Toggle;
+          const marked = !!state.session.track2Fakes[id];
+          const count = Object.values(state.session.track2Fakes).filter(Boolean).length;
+          if (!marked && count >= 4) {
+            showToast('Можна позначити рівно 4 фейки! Спочатку зніміть позначку з іншого твердження.', 'warn');
+            return;
+          }
+          state.session.track2Fakes[id] = !marked;
+          if (!state.session.track2Fakes[id]) delete state.session.track2Fixes[id];
+          render();
+        });
+      });
+      document.querySelectorAll('[data-t2-fix-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track2Fixes[btn.dataset.t2FixId] = parseInt(btn.dataset.t2FixIdx, 10);
+          render();
+        });
+      });
+      const btnCheckT2 = document.getElementById('btn-check-t2');
+      if (btnCheckT2) {
+        btnCheckT2.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const count = Object.values(state.session.track2Fakes).filter(Boolean).length;
+          if (count !== 4) {
+            showToast('Позначте рівно 4 фейкові твердження та оберіть виправлення!', 'warn');
+            return;
+          }
+          const items = TRACK2_SETS[state.session.track2Attempt];
+          let pts = 0;
+          items.forEach(it => {
+            if (it.isFake && state.session.track2Fakes[it.id]) {
+              pts++;
+              if (state.session.track2Fixes[it.id] === it.correctFix) pts++;
+            }
+          });
+          const rawGrade12 = pts === 0 ? 1 : Math.min(12, Math.round((pts / 8) * 12));
+          state.session.track2Checked = true;
+          finalizeTrackResult('track2', {
+            trackTitle: '[9 кл. Всесвітня] Модуль 2 (ГР2): Критичний аналіз і фактчекінг (§ 1–8)',
+            resultGroup: 'ГР2 (Робота з інформацією)',
+            attempt: state.session.track2Attempt,
+            attemptInfo: `Спроба ${state.session.track2Attempt}`,
+            rawScore: `${pts}/8`,
+            rawGrade12,
+            reflection: state.session.track2Reflection
+          });
+          showToast('Фактчекінг перевірено!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-t3-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track3Answers[btn.dataset.t3Key] = parseInt(btn.dataset.t3O, 10);
+          render();
+        });
+      });
+      const btnCheckT3 = document.getElementById('btn-check-t3');
+      if (btnCheckT3) {
+        btnCheckT3.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          let totalQ = 0, corr = 0;
+          TRACK3_CASES.forEach(c => {
+            c.questions.forEach((q, qIdx) => {
+              totalQ++;
+              if (state.session.track3Answers[`${c.id}_${qIdx}`] === q.correct) corr++;
+            });
+          });
+          if (Object.keys(state.session.track3Answers).length < totalQ) {
+            showToast('Дайте відповіді на всі 8 запитань у 4 кейсах!', 'warn');
+            return;
+          }
+          const rawGrade12 = corr === 0 ? 1 : Math.min(12, Math.round((corr / totalQ) * 12));
+          state.session.track3Checked = true;
+          finalizeTrackResult('track3', {
+            trackTitle: '[9 кл. Всесвітня] Модуль 3 (ГР3): Історичні дилеми й аргументація (§ 1–8)',
+            resultGroup: 'ГР3 (Аналіз суспільства та спадщини)',
+            attempt: 1,
+            attemptInfo: 'Залікова',
+            rawScore: `${corr}/${totalQ}`,
+            rawGrade12,
+            reflection: state.session.track3Reflection
+          });
+          showToast('Кейси перевірено!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-retry-a2]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.retryA2;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (tk === 'track1') {
+            state.session.track1Reflection = reflEl ? reflEl.value.trim() : '';
+            state.session.track1Attempt = 2;
+            state.session.track1Answers = {};
+            state.session.track1Checked = false;
+          } else if (tk === 'track2') {
+            state.session.track2Reflection = reflEl ? reflEl.value.trim() : '';
+            state.session.track2Attempt = 2;
+            state.session.track2Fakes = {};
+            state.session.track2Fixes = {};
+            state.session.track2Checked = false;
+          }
+          startTrackTimer();
+          showToast('Відкрито Спробу 2 (новий варіант). Покращення результату дає +1 формувальний бонус!', 'info');
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-sum-variant]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = parseInt(btn.dataset.sumVariant, 10);
+          state.session.summativeVariant = v;
+          state.session.sumB1 = {};
+          state.session.sumB2Order = [...SUMMATIVE_VARIANTS[v].block2InitialOrder];
+          state.session.sumB3Fakes = {};
+          state.session.sumB3Fixes = {};
+          state.session.sumB4 = {};
+          state.session.sumChecked = false;
+          startTrackTimer();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b1]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          state.session.sumB1[parseInt(sel.dataset.sumB1, 10)] = sel.value;
+        });
+      });
+      document.querySelectorAll('[data-sum-b2-move]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.sumB2Move, 10);
+          const dir = parseInt(btn.dataset.dir, 10);
+          const target = idx + dir;
+          const arr = state.session.sumB2Order;
+          if (target >= 0 && target < arr.length) {
+            [arr[idx], arr[target]] = [arr[target], arr[idx]];
+            render();
+          }
+        });
+      });
+      document.querySelectorAll('[data-sum-b3-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.sumB3Toggle;
+          const marked = !!state.session.sumB3Fakes[id];
+          const count = Object.values(state.session.sumB3Fakes).filter(Boolean).length;
+          if (!marked && count >= 4) {
+            showToast('Ліміт: можна позначити рівно 4 фейки!', 'warn');
+            return;
+          }
+          state.session.sumB3Fakes[id] = !marked;
+          if (!state.session.sumB3Fakes[id]) delete state.session.sumB3Fixes[id];
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b3-fix-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.sumB3Fixes[btn.dataset.sumB3FixId] = parseInt(btn.dataset.sumB3FixIdx, 10);
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b4-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.sumB4[btn.dataset.sumB4Id] = parseInt(btn.dataset.sumB4Idx, 10);
+          render();
+        });
+      });
+      const sumRefl = document.getElementById('sum-reflection-input');
+      if (sumRefl) {
+        sumRefl.addEventListener('input', () => { state.session.sumReflection = sumRefl.value; });
+      }
+      const btnCheckSum = document.getElementById('btn-check-summative');
+      if (btnCheckSum) {
+        btnCheckSum.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const v = SUMMATIVE_VARIANTS[state.session.summativeVariant];
+          let b1 = 0, b2 = 0, b3 = 0, b4 = 0;
+          v.block1Items.forEach((it, idx) => { if (state.session.sumB1[idx] === it.answer) b1++; });
+          v.block2Correct.forEach((it, idx) => { if (state.session.sumB2Order[idx] === it.id) b2++; });
+          v.block3Items.forEach(it => {
+            if (it.isFake && state.session.sumB3Fakes[it.id]) {
+              b3++;
+              if (state.session.sumB3Fixes[it.id] === it.correctFix) b3++;
+            }
+          });
+          v.block4Cases.forEach(c => { if (state.session.sumB4[c.id] === c.correct) b4 += 2; });
+          const total24 = b1 + b2 + b3 + b4;
+          const grade12 = total24 === 0 ? 1 : Math.ceil(total24 / 2);
+          state.session.sumChecked = true;
+          finalizeTrackResult('summative', {
+            trackTitle: '[9 кл. Всесвітня] Підсумкова робота (Вступ, § 1–8)',
+            resultGroup: 'ГР1–ГР3 (Комплексна)',
+            attempt: 1,
+            attemptInfo: `Варіант ${state.session.summativeVariant}`,
+            rawScore: `${total24}/24`,
+            rawGrade12: grade12,
+            reflection: state.session.sumReflection
+          });
+          showToast(`Підсумкова (5 вар.) перевірено! Оцінка: ${grade12} / 12 балів.`, 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-send-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.sendTrack;
+          const res = state.results[tk];
+          if (!res) return;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (reflEl) { res.reflection = reflEl.value.trim(); saveState(); }
+          sendToGoogleSheets({
+            studentName: state.studentName,
+            studentClass: state.studentClass,
+            trackTitle: res.trackTitle,
+            resultGroup: res.resultGroup,
+            attemptInfo: res.attemptInfo,
+            rawScore: res.rawScore,
+            formativeBonus: res.bonus || 0,
+            grade12: res.grade12,
+            durationSec: res.durationSec,
+            tabSwitches: res.tabSwitches,
+            riskFlag: res.riskFlag,
+            reflection: res.reflection
+          }, tk);
+        });
+      });
+
+      document.querySelectorAll('[data-copy-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.copyTrack;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (reflEl && state.results[tk]) { state.results[tk].reflection = reflEl.value.trim(); saveState(); }
+          copyText(buildTextReport(tk), 'Текстовий звіт скопійовано! Надішли його у Viber учителю або зроби скріншот екрана.');
+        });
+      });
+
+      const btnCopyPortfolio = document.getElementById('btn-copy-portfolio');
+      if (btnCopyPortfolio) {
+        btnCopyPortfolio.addEventListener('click', () => {
+          const lines = [
+            `🌍 Зведений звіт • 9 клас Всесвітня історія (Вступ, § 1–8)`,
+            `👤 ${state.studentName || 'Учень'} (${state.studentClass})`,
+            ...['track1', 'track2', 'track3', 'summative'].filter(k => state.results[k]).map(k => {
+              const x = state.results[k];
+              return `• ${x.trackTitle}: ${x.grade12}/12 (${x.rawScore})`;
+            })
+          ];
+          copyText(lines.join('\n'), 'Зведений звіт скопійовано! Надішли його у Viber учителю або зроби скріншот екрана.');
+        });
+      }
+
+      const btnPrint = document.getElementById('btn-print-card') || document.getElementById('btn-print-page');
+      if (btnPrint) btnPrint.addEventListener('click', () => window.print());
+
+      document.querySelectorAll('[data-voice-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) {
+            showToast('Ваш браузер не підтримує голосовий ввід. Спробуйте Chrome або введіть текст вручну.', 'warn');
+            return;
+          }
+          const targetInput = document.getElementById(btn.dataset.voiceTarget);
+          if (!targetInput) return;
+          try {
+            const rec = new SpeechRec();
+            rec.lang = 'uk-UA';
+            rec.interimResults = false;
+            rec.maxAlternatives = 1;
+            btn.classList.add('mic-recording', 'bg-rose-600');
+            showToast('🎙️ Слухаю... Говоріть українською!', 'info');
+            rec.onresult = (event) => {
+              const spoken = event.results[0][0].transcript;
+              targetInput.value = targetInput.value ? (targetInput.value + ' ' + spoken) : spoken;
+              targetInput.dispatchEvent(new Event('input'));
+              showToast('Голос розпізнано!', 'success');
+            };
+            rec.onerror = () => showToast('Не вдалося розпізнати голос. Перевірте дозвіл мікрофона.', 'warn');
+            rec.onend = () => btn.classList.remove('mic-recording', 'bg-rose-600');
+            rec.start();
+          } catch (e) {
+            btn.classList.remove('mic-recording', 'bg-rose-600');
+            showToast('Доступ до мікрофона обмежено в цьому режимі перегляду.', 'warn');
+          }
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+
+      const nameInput = document.getElementById('student-name');
+      const classSelect = document.getElementById('student-class');
+      nameInput.value = state.studentName;
+      classSelect.value = state.studentClass;
+
+      nameInput.addEventListener('input', () => { state.studentName = nameInput.value; saveState(); });
+      classSelect.addEventListener('change', () => { state.studentClass = classSelect.value; saveState(); });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      const modalScale = document.getElementById('modal-scale');
+      document.getElementById('btn-open-scale').addEventListener('click', () => modalScale.classList.remove('hidden'));
+      document.getElementById('btn-close-scale').addEventListener('click', () => modalScale.classList.add('hidden'));
+      modalScale.addEventListener('click', (e) => { if (e.target === modalScale) modalScale.classList.add('hidden'); });
+
+      const modalTeacher = document.getElementById('modal-teacher');
+      const pinGate = document.getElementById('teacher-pin-gate');
+      const teacherPanel = document.getElementById('teacher-panel');
+      const pinInput = document.getElementById('teacher-pin-input');
+      const pinError = document.getElementById('pin-error');
+      const gasCodePre = document.getElementById('gas-code-preview');
+      const gasUrlInput = document.getElementById('gas-url-input');
+      const toggleKeys = document.getElementById('toggle-show-keys');
+
+      gasCodePre.textContent = GAS_CODE_TEMPLATE;
+      gasUrlInput.value = state.gasUrl;
+
+      document.getElementById('btn-open-teacher').addEventListener('click', () => {
+        modalTeacher.classList.remove('hidden');
+        if (state.teacherMode) {
+          pinGate.classList.add('hidden');
+          teacherPanel.classList.remove('hidden');
+        } else {
+          pinGate.classList.remove('hidden');
+          teacherPanel.classList.add('hidden');
+          pinInput.value = '';
+          pinError.classList.add('hidden');
+          setTimeout(() => pinInput.focus(), 50);
+        }
+      });
+      document.getElementById('btn-close-teacher').addEventListener('click', () => modalTeacher.classList.add('hidden'));
+      modalTeacher.addEventListener('click', (e) => { if (e.target === modalTeacher) modalTeacher.classList.add('hidden'); });
+
+      document.getElementById('btn-verify-pin').addEventListener('click', () => {
+        if (pinInput.value.trim() === TEACHER_PIN) {
+          state.teacherMode = true;
+          pinGate.classList.add('hidden');
+          teacherPanel.classList.remove('hidden');
+          document.getElementById('teacher-badge').classList.remove('hidden');
+          showToast('Режим учителя активовано!', 'success');
+          render();
+        } else {
+          pinError.classList.remove('hidden');
+        }
+      });
+
+      toggleKeys.addEventListener('change', () => { state.showKeys = toggleKeys.checked; render(); });
+
+      document.getElementById('btn-save-gas-url').addEventListener('click', () => {
+        state.gasUrl = gasUrlInput.value.trim() || DEFAULT_GOOGLE_SCRIPT_URL;
+        saveState();
+        showToast('URL Google Apps Script збережено у цьому браузері!', 'success');
+        render();
+      });
+
+      document.getElementById('btn-copy-gas-code').addEventListener('click', () => {
+        copyText(GAS_CODE_TEMPLATE, 'Код Google Apps Script (9 клас • Всесвітня історія) скопійовано!');
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        state.results = { track1: null, track2: null, track3: null, summative: null };
+        saveState();
+        showToast('Локальний прогрес очищено.', 'info');
+        render();
+      });
+
+      document.getElementById('btn-logout-teacher').addEventListener('click', () => {
+        state.teacherMode = false;
+        state.showKeys = false;
+        toggleKeys.checked = false;
+        document.getElementById('teacher-badge').classList.add('hidden');
+        modalTeacher.classList.add('hidden');
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>
