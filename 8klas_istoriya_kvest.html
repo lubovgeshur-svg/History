@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23065f46%22%2F%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230f766e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23b91c1c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M32%2010%20L50%2018%20V33%20C50%2044.5%2042.2%2052.2%2032%2056%20C21.8%2052.2%2014%2044.5%2014%2033%20V18%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23fde68a%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2232%2C18%2035.4%2C27.2%2045%2C27.8%2037.5%2C33.8%2039.8%2C43%2032%2C37.8%2024.2%2C43%2026.5%2C33.8%2019%2C27.8%2028.6%2C27.2%22%20fill%3D%22%23fbbf24%22%2F%3E%3C%2Fsvg%3E" />
+  <title>Козацька доба • 8 клас • Історія України (§ 1–12)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 52%, #fef2f2 100%);
+      color: #0f172a;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #065f46 0%, #b91c1c 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(6, 95, 70, 0.30);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mic-recording {
+      animation: pulseMic 1s infinite;
+    }
+    @keyframes pulseMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-emerald-900 via-teal-800 to-red-800 text-white shadow-lg no-print">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/35 flex items-center justify-center text-amber-100 shrink-0 shadow-inner">
+          <i data-lucide="swords" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight">
+            Історія України • 8 клас • Козацька доба
+          </h1>
+          <p class="text-xs text-amber-100">
+            Історія України (§ 1–12: Річ Посполита, культура XVI–XVII ст., становлення козацтва)
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-open-scale" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-medium transition">
+          <i data-lucide="award" class="w-4 h-4 text-amber-200"></i>
+          <span>Шкала 1–12</span>
+        </button>
+        <button id="btn-open-teacher" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/25 hover:bg-slate-900/40 border border-white/30 text-white text-xs font-medium transition">
+          <i data-lucide="key-round" class="w-4 h-4"></i>
+          <span>Учителю</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Student Identity Bar -->
+  <section class="bg-white border-b border-amber-100 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+        <label for="student-name" class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Дослідник / Дослідниця:</label>
+        <input id="student-name" type="text" placeholder="Прізвище та ім’я (напр. Бондар Артем)"
+          class="flex-1 min-w-[200px] max-w-xs px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        <select id="student-class" class="px-2.5 py-1.5 text-sm rounded-lg border border-slate-300 bg-slate-50 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="8 клас (Історія України)" selected>8 клас (Історія України)</option>
+          <option value="8-А (Історія України)">8-А (Історія України)</option>
+          <option value="8-Б (Історія України)">8-Б (Історія України)</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-3 text-xs text-slate-600">
+        <span id="teacher-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Режим учителя активний
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 font-medium">
+          <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Дедлайн: 15 грудня
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white/90 border-b border-amber-100 sticky top-0 z-30 backdrop-blur no-print">
+    <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <button data-view="hub" class="nav-btn tab-active px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="map" class="w-4 h-4"></i> Карта козацької доби
+      </button>
+      <button data-view="track1" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="hourglass" class="w-4 h-4 text-amber-600"></i> Місія 1: Епоха (ГР1)
+      </button>
+      <button data-view="track2" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="search-check" class="w-4 h-4 text-rose-500"></i> Місія 2: Факти (ГР2)
+      </button>
+      <button data-view="track3" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="book-open-check" class="w-4 h-4 text-teal-600"></i> Місія 3: Кейси (ГР3)
+      </button>
+      <button data-view="summative" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-amber-50 whitespace-nowrap inline-flex items-center gap-1.5 transition">
+        <i data-lucide="trophy" class="w-4 h-4 text-orange-600"></i> Фінальний квест
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-amber-100 py-4 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-5xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+      <span>Історія України • 8 клас • НУШ (§ 1–12)</span>
+      <span id="footer-gas-status">Формувальне + бальне оцінювання (1–12) • Автозбір у Google Таблицю</span>
+    </div>
+  </footer>
+
+  <!-- Scale Modal -->
+  <div id="modal-scale" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="award" class="w-5 h-5 text-amber-500"></i> Як формується твоя оцінка (1–12)
+        </h2>
+        <button id="btn-close-scale" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-4 text-sm text-slate-700">
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <p class="font-semibold text-amber-900 mb-1">Формувальне оцінювання → Бальне (Місії 1–3)</p>
+          <p class="text-xs leading-relaxed text-amber-900/90">
+            У місіях 1 і 2 ти маєш <strong>2 спроби</strong>. Після <strong>Спроби 1 (тренувальної)</strong> система пояснює помилки та вказує точний параграф підручника. Якщо після короткої рефлексії ти проходиш <strong>Спробу 2 (інший варіант)</strong> і покращуєш результат, у журнал іде найкращий бал + <strong>+1 формувальний бонус</strong> за роботу над помилками (до 12 балів).
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-900 mb-2">Шкала Фінального квесту (24 тестові бали → 1–12):</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200"><strong class="text-rose-800">Початковий (1–3):</strong> 0–6 б.</div>
+            <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200"><strong class="text-amber-800">Середній (4–6):</strong> 7–12 б.</div>
+            <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200"><strong class="text-sky-800">Достатній (7–9):</strong> 13–18 б.</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong class="text-emerald-800">Високий (10–12):</strong> 19–24 б.</div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Формула: кожні 2 тестові бали = +1 бал до оцінки (23–24 б. = 12, 21–22 б. = 11, 19–20 б. = 10 тощо).</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <strong>Групи результатів НУШ:</strong>
+          <ul class="list-disc pl-4 mt-1 space-y-1 text-slate-600">
+            <li><strong>ГР1</strong> — Орієнтується в історичному часі та просторі (Місія 1)</li>
+            <li><strong>ГР2</strong> — Працює з інформацією історичного та суспільствознавчого змісту (Місія 2)</li>
+            <li><strong>ГР3</strong> — Виявляє повагу до спадщини, гідності та аналізує суспільні відносини (Місія 3)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Modal -->
+  <div id="modal-teacher" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="key-round" class="w-5 h-5 text-amber-500"></i> Кабінет учителя (8 клас • Історія України)
+        </h2>
+        <button id="btn-close-teacher" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="teacher-pin-gate" class="space-y-3">
+        <p class="text-sm text-slate-600">Введіть 4-значний PIN-код учителя, щоб відкрити ключі відповідей та налаштування автозбору в Google Таблицю.</p>
+        <div class="flex gap-2">
+          <input id="teacher-pin-input" type="password" maxlength="4" placeholder="PIN-код"
+            class="w-36 px-3 py-2 text-center tracking-widest font-bold text-lg rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <button id="btn-verify-pin" type="button" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition">
+            Увійти
+          </button>
+        </div>
+        <p id="pin-error" class="text-xs text-rose-600 hidden">Неправильний PIN-код. Спробуйте ще раз.</p>
+      </div>
+
+      <!-- Teacher Panel -->
+      <div id="teacher-panel" class="hidden space-y-5">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <div>
+            <p class="text-sm font-bold text-amber-900">Режим підсвічування ключів</p>
+            <p class="text-xs text-amber-800">Показує правильні відповіді у всіх місіях для швидкої перевірки.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input id="toggle-show-keys" type="checkbox" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-amber-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:after:translate-x-full"></div>
+          </label>
+        </div>
+
+        <div class="space-y-2">
+          <label for="gas-url-input" class="block text-sm font-bold text-slate-900">URL вебдодатка Google Apps Script (8 клас • Історія України)</label>
+          <p class="text-xs text-slate-500">Вставте URL розгорнутого скрипту для 7 класу (<code>https://script.google.com/macros/s/.../exec</code>).</p>
+          <div class="flex gap-2">
+            <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button id="btn-save-gas-url" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+              Зберегти
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-bold text-slate-900">Код Google Apps Script (<code>doPost</code>)</p>
+            <button id="btn-copy-gas-code" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати код
+            </button>
+          </div>
+          <pre id="gas-code-preview" class="p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] overflow-x-auto leading-relaxed max-h-48"></pre>
+          <p class="text-[11px] text-slate-500">
+            Інструкція: відкрийте Google Таблицю для 7 класу → <strong>Розширення → Apps Script</strong> → вставте код → <strong>Розгорнути → Нове розгортання → Вебдодаток</strong> (доступ: <em>Усі</em>) → надішліть URL, щоб вшити його в код.
+          </p>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
+          <button id="btn-reset-demo" type="button" class="text-xs text-rose-600 hover:text-rose-800 font-medium">
+            Очистити локальний прогрес у цьому браузері
+          </button>
+          <button id="btn-logout-teacher" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">
+            Вийти з режиму учителя
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // НАЛАШТУВАННЯ ВЧИТЕЛЯ (URL Google Таблиці для 7 класу підключено)
+    // =========================================================================
+    const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVknwDfPIDuquyqkbHz103PGSBM93IEULX_d1i-W6X1Cew7nA7XbLndQuMpDQRFN9L3w/exec';
+    const TEACHER_PIN = '2026';
+
+    const GAS_CODE_TEMPLATE = `function doPost(e) {
+  try {
+    var sheetName = '8_клас_ІУ_Результати';
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(sheetName);
+    if (!sheet) {
+      sheet = ss.insertSheet(sheetName);
+      sheet.appendRow([
+        'Дата і час', 'ПІБ учня', 'Клас', 'Місія / Робота',
+        'Група результатів', 'Варіант / Спроба', 'Тестовий бал',
+        'Формувальний бонус', 'Оцінка (1–12)', 'Час (сек)',
+        'Перемикань вкладок', 'Маркер ризику', 'Рефлексія учня'
+      ]);
+      sheet.getRange(1, 1, 1, 13).setFontWeight('bold').setBackground('#fef3c7');
+      sheet.setFrozenRows(1);
+    }
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      new Date().toLocaleString('uk-UA'),
+      data.studentName || 'Без імені',
+      data.studentClass || '8 клас (Історія України)',
+      data.trackTitle || '',
+      data.resultGroup || '',
+      data.attemptInfo || '',
+      data.rawScore || '',
+      data.formativeBonus || 0,
+      data.grade12 || '',
+      data.durationSec || 0,
+      data.tabSwitches || 0,
+      data.riskFlag || 'OK',
+      data.reflection || ''
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    // =========================================================================
+    // НАВЧАЛЬНИЙ КОНТЕНТ (§ 1–12, О. Пометун, Н. Гупан, О. Дудар, 8 клас Історія України, 2025)
+    // =========================================================================
+
+    // МІСІЯ 1: Козацька доба та Річ Посполита (ГР1) — 2 спроби по 10 запитань
+    const TRACK1_SETS = {
+      "1": [
+            {
+                  "q": "Які хронологічні межі охоплює ранньомодерна доба (Ранній новий час) в історії України?",
+                  "options": [
+                        "IX — середина XIV ст.",
+                        "Кінець XV — XVIII ст.",
+                        "XIX — початок XX ст.",
+                        "IV — VII ст."
+                  ],
+                  "correct": 1,
+                  "ref": "§ 1, с. 8",
+                  "hint": "Ранньомодерна доба (Ранній новий час) тривала від кінця XV до XVIII ст. — це перший період Нової історії."
+            },
+            {
+                  "q": "Яка держава постала в липні 1569 року внаслідок підписання Люблінської унії між Королівством Польським і Великим князівством Литовським?",
+                  "options": [
+                        "Османська імперія",
+                        "Річ Посполита",
+                        "Кримське ханство",
+                        "Молдавське князівство"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 2, с. 17–18",
+                  "hint": "За Люблінською унією 1569 р. Польща та Литва об’єдналися у федеративну державу — Річ Посполиту («спільна справа»)."
+            },
+            {
+                  "q": "Який збірник законів 1588 року остаточно закріпачив селян Брацлавщини, Київщини та Волині, що прожили на землі феодала понад 10 років?",
+                  "options": [
+                        "Перший Литовський статут (1529 р.)",
+                        "Другий Литовський статут (1566 р.)",
+                        "Третій Литовський статут (1588 р.)",
+                        "«Устава на волоки» (1557 р.)"
+                  ],
+                  "correct": 2,
+                  "ref": "§ 3, с. 26, 28",
+                  "hint": "Третій Литовський статут 1588 р. закріпив втрату залежними селянами особистої свободи та встановив 20-річний термін розшуку втікачів."
+            },
+            {
+                  "q": "Які три українські міста в XVI ст. користувалися магдебурзьким правом (міським самоврядуванням) у повному обсязі?",
+                  "options": [
+                        "Овруч, Рівне, Звенигород",
+                        "Львів, Київ, Кам’янець",
+                        "Чигирин, Трахтемирів, Канів",
+                        "Чернігів, Путивль, Любеч"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 4–5, с. 33",
+                  "hint": "У XVI ст. багато міст мали магдебурзьке право, але в повному обсязі ним користувалися лише Львів, Київ і Кам’янець."
+            },
+            {
+                  "q": "Яку назву мала система права патріаршого підпорядкування, надана Львівському Успенському братству у 1586 році (пряме підпорядкування патріарху, а не місцевому єпископу)?",
+                  "options": [
+                        "Секуляризація",
+                        "Ставропігія",
+                        "Федерація",
+                        "Контрреформація"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 6, с. 43",
+                  "hint": "У 1586 р. Львівське Успенське братство отримало право патріаршої ставропігії."
+            },
+            {
+                  "q": "Яка подія відбулася в жовтні 1596 року в місті Бересті?",
+                  "options": [
+                        "Заснування Острозької академії",
+                        "Укладення Берестейської церковної унії та утворення унійної (греко-католицької) церкви",
+                        "Прийняття «Устави на волоки»",
+                        "Створення першого реєстрового козацького війська"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 7, с. 48–49",
+                  "hint": "16 жовтня 1596 р. на соборах у Бересті було проголошено Берестейську церковну унію."
+            },
+            {
+                  "q": "Які дві книги надрукував Іван Федоров (Федорович) у Львові в 1574 році?",
+                  "options": [
+                        "Острозьку Біблію та «Адельфотес»",
+                        "«Апостол» та «Буквар»",
+                        "Пересопницьке Євангеліє та «Історію русів»",
+                        "«Порядок шкільний» та Літопис Самовидця"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 8, с. 62",
+                  "hint": "У 1574 р. у Львові Іван Федоров надрукував «Апостол» і перший у Східній Європі друкований підручник — «Буквар»."
+            },
+            {
+                  "q": "Яка видатна архітектурна пам’ятка ренесансного Львова, зведена у 1588–1589 роках на площі Ринок, отримала свою сучасну назву через темний колір фасаду?",
+                  "options": [
+                        "Порохова вежа",
+                        "Чорна кам’яниця",
+                        "Хотинська фортеця",
+                        "Київський замок"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 9, с. 66–67",
+                  "hint": "Чорна кам’яниця (1588–1589 рр.) разом із будинком Корнякта є перлиною ренесансної забудови площі Ринок у Львові."
+            },
+            {
+                  "q": "Хто у 1556 році звів укріплений замок-фортецю на острові Хортиця, започаткувавши першу відому Запорозьку Січ?",
+                  "options": [
+                        "Князь Василь-Костянтин Острозький",
+                        "Канівський і черкаський староста Дмитро Вишневецький (Байда)",
+                        "Король Стефан Баторій",
+                        "Гетьман Северин Наливайко"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 11, с. 91–92",
+                  "hint": "Дмитро Вишневецький (Байда) у 1556 р. збудував фортецю на о. Хортиця, об’єднавши козаків у першу Січ."
+            },
+            {
+                  "q": "У якому році польський король Стефан Баторій збільшив козацький реєстр до 600 осіб і передав козакам Трахтемирів під шпиталь?",
+                  "options": [
+                        "1489 р.",
+                        "1569 р.",
+                        "1578 р.",
+                        "1596 р."
+                  ],
+                  "correct": 2,
+                  "ref": "§ 12, с. 101",
+                  "hint": "У 1572 р. Сигізмунд ІІ Август набрав 300 реєстровців, а в 1578 р. Стефан Баторій розширив реєстр до 600 козаків і надав їм Трахтемирів і Чигирин."
+            }
+      ],
+      "2": [
+            {
+                  "q": "До якого виду історичних джерел належать Літопис Самовидця, Літопис Григорія Грабянки та Літопис Самійла Величка?",
+                  "options": [
+                        "Речових джерел",
+                        "Писемних джерел («козацькі літописи»)",
+                        "Зображувальних джерел",
+                        "Усних переказів"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 1, с. 10",
+                  "hint": "Козацькі літописи XVII–XVIII ст. є найважливішими писемними джерелами ранньомодерної доби."
+            },
+            {
+                  "q": "Яке гасло визначало співіснування народів у Великому князівстві Литовському в першій половині XVI ст.?",
+                  "options": [
+                        "«Одна віра — одна мова»",
+                        "«Ми старини не рушимо і новини не вводимо»",
+                        "«Уся влада королю»",
+                        "«Забороняємо місцеві закони»"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 2, с. 15",
+                  "hint": "У ВКЛ зберігалися місцеві органи влади, мова, релігія та закони за принципом «Ми старини не рушимо і новини не вводимо»."
+            },
+            {
+                  "q": "Яка верства належала до напівпривілейованого стану українського суспільства XVI ст. і поділялася на патриціат, бюргерство та плебс?",
+                  "options": [
+                        "Шляхта",
+                        "Містяни",
+                        "Селяни",
+                        "Духовенство"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 3, с. 22, 25–26",
+                  "hint": "Містяни належали до напівпривілейованого стану та складалися з патриціату (верхівки), бюргерства (середнього прошарку) й плебсу."
+            },
+            {
+                  "q": "Як називалося велике багатогалузеве панське господарство XVI–XVII ст., орієнтоване на продаж зерна на європейському ринку та засноване на праці кріпаків?",
+                  "options": [
+                        "Хутір",
+                        "Фільварок",
+                        "Магістрат",
+                        "Курінь"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 4–5, с. 30–31",
+                  "hint": "Через «зерновий бум» у Європі шляхта масово створювала фільварки, що призвело до зростання панщини та закріпачення селян."
+            },
+            {
+                  "q": "Який рукописний шедевр 1556–1561 рр., створений за меценатства княгині Анастасії Заславської-Гольшанської, став першим відомим перекладом Святого Письма староукраїнською мовою?",
+                  "options": [
+                        "Острозька Біблія",
+                        "Пересопницьке Євангеліє",
+                        "«Апостол» Івана Федорова",
+                        "«Історія русів»"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 6, 8, с. 41, 61",
+                  "hint": "Пересопницьке Євангеліє (1556–1561 рр.) сьогодні є одним із символів української державності."
+            },
+            {
+                  "q": "Хто з митрополитів унійної церкви (1613–1637 рр.) прагнув порозуміння з православними та об’єднав унійне чернецтво у Василіанський орден?",
+                  "options": [
+                        "Михайло Рогоза",
+                        "Йосиф Велямин Рутський",
+                        "Петро Скарга",
+                        "Гедеон Балабан"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 7, с. 52",
+                  "hint": "Йосиф Велямин Рутський упорядкував церковне життя та заснував Василіанський орден, що займався просвітництвом."
+            },
+            {
+                  "q": "Хто в 1615 році подарувала Київському братству свою садибу на Подолі для створення монастиря, школи й притулку, з якої згодом виросла Києво-Могилянська колегія?",
+                  "options": [
+                        "Гальшка Острозька",
+                        "Галшка Гулевичівна",
+                        "Анастасія Заславська-Гольшанська",
+                        "Катерина Рамултова"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 8, с. 56–57",
+                  "hint": "Галшка Гулевичівна у 1615 р. подарувала садибу на Подолі Київському братству, а в 1632 р. школу об’єднали з Лаврською школою Петра Могили."
+            },
+            {
+                  "q": "Якого звичного сьогодні продукту ще НЕ було в харчовому раціоні українців у XVI — першій половині XVII ст.?",
+                  "options": [
+                        "Житнього й пшеничного хліба",
+                        "Картоплі (вона з’явилася лише в середині XVIII ст.)",
+                        "Капусти, буряків і грибів",
+                        "Сала, риби та меду"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 10, с. 83–84",
+                  "hint": "У XVI–XVII ст. картоплі в українських землях ще не вирощували — її почали вживати лише із середини XVIII ст."
+            },
+            {
+                  "q": "У якому році в «Польській хроніці» Марціна та Йоахима Бєльських уперше в писемних джерелах згадано українських козаків?",
+                  "options": [
+                        "1489 р.",
+                        "1529 р.",
+                        "1556 р.",
+                        "1572 р."
+                  ],
+                  "correct": 0,
+                  "ref": "§ 11, с. 88",
+                  "hint": "Перша писемна згадка про українських козаків датується 1489 роком."
+            },
+            {
+                  "q": "Де в 1596 році військо коронного гетьмана С. Жолкевського оточило козацький табір, що завершило повстання під проводом Северина Наливайка?",
+                  "options": [
+                        "Під містечком П’ятка",
+                        "В урочищі Солониця біля Лубен",
+                        "Біля острова Хортиця",
+                        "Під містом Люблін"
+                  ],
+                  "correct": 1,
+                  "ref": "§ 12, с. 105",
+                  "hint": "Під П’яткою (1593 р.) зазнав поразки К. Косинський, а в урочищі Солониця біля Лубен (1596 р.) — С. Наливайко."
+            }
+      ]
+};
+
+    // МІСІЯ 2: Детектив ранньомодерної доби — Фактчекінг (ГР2) — 2 спроби по 8 тверджень (рівно 4 фейки)
+    const TRACK2_SETS = {
+      "1": [
+            {
+                  "text": "Після Люблінської унії 1569 р. Київське, Волинське й Брацлавське воєводства зберегли у складі Речі Посполитої певні привілеї та староукраїнську мову в судочинстві.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: Люблінські привілеї гарантували суб’єктність цих воєводств і використання староукраїнської мови (§ 2, с. 18–19).",
+                  "ref": "§ 2, с. 18–19"
+            },
+            {
+                  "text": "Другий Литовський статут 1566 р. остаточно закріпачив усіх українських селян і дозволив розшукувати втікачів протягом 20 років.",
+                  "isFake": true,
+                  "correction": "Це запровадив Третій Литовський статут 1588 р., а Другий статут 1566 р. зрівняв у правах шляхту з магнатами та створив повітові сеймики (§ 3, с. 25–26, 28).",
+                  "ref": "§ 3, с. 25–28"
+            },
+            {
+                  "text": "У містах із магдебурзьким правом головним органом самоврядування був магістрат, який складався з ради (адміністрація) та лави (кримінальний суд).",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: раду очолював бурмістр, а лаву — війт (§ 4–5, с. 33).",
+                  "ref": "§ 4–5, с. 33"
+            },
+            {
+                  "text": "На Берестейському соборі 1596 р. усі вісім єпархій Київської митрополії, а також запорозьке козацтво одностайно підтримали церковну унію.",
+                  "isFake": true,
+                  "correction": "Унію прийняли 6 із 8 єпархій; Львівська та Перемишльська єпархії, православні братства та запорозьке козацтво виступили проти (§ 7, с. 50).",
+                  "ref": "§ 7, с. 50"
+            },
+            {
+                  "text": "Першим ректором Острозької академії (заснованої близько 1576 р.) був видатний педагог і письменник-полеміст Герасим Смотрицький.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: Герасим Смотрицький очолив академію та гурток учених, які готували Острозьку Біблію (§ 8, с. 54).",
+                  "ref": "§ 8, с. 54"
+            },
+            {
+                  "text": "Іван Федоров надрукував Острозьку Біблію у 1574 році у Львові, а «Апостол» — у 1581 році в Києві.",
+                  "isFake": true,
+                  "correction": "Навпаки: у 1574 р. у Львові Федоров надрукував «Апостол» і «Буквар», а в 1581 р. в Острозі — Острозьку Біблію (§ 8, с. 62).",
+                  "ref": "§ 8, с. 62"
+            },
+            {
+                  "text": "Вищим органом влади на Запорозькій Січі була козацька рада, участь у якій мали право брати всі козаки.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: козацька рада обирала кошового отамана й старшину, вирішувала питання війни і миру (§ 11, с. 95–96).",
+                  "ref": "§ 11, с. 95–96"
+            },
+            {
+                  "text": "Перше масштабне козацьке повстання 1591–1593 рр. очолив Дмитро Вишневецький, а його вирішальна битва відбулася під Солоницею.",
+                  "isFake": true,
+                  "correction": "Повстання 1591–1593 рр. очолив Криштоф Косинський, а вирішальна битва відбулася під П’яткою в лютому 1593 р. (§ 12, с. 103).",
+                  "ref": "§ 12, с. 103"
+            }
+      ],
+      "2": [
+            {
+                  "text": "На початку XVI ст. українські землі перебували під владою шести сусідніх держав, а найбільше територій входило до Великого князівства Литовського.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: до ВКЛ входили Підляшшя, Волинь, Брацлавщина й Київщина (§ 2, с. 15).",
+                  "ref": "§ 2, с. 15"
+            },
+            {
+                  "text": "У 1557 р. «Устава на волоки» скасувала панщину й роздала найкращі орні землі у приватну власність безземельним селянам.",
+                  "isFake": true,
+                  "correction": "Навпаки: найкращі землі відійшли державі та шляхті, а селяни за користування волокою (19,5 га) мали відробляти 2 дні панщини на тиждень (§ 4–5, с. 30).",
+                  "ref": "§ 4–5, с. 30"
+            },
+            {
+                  "text": "Реформація в українських землях сприяла появі перекладу Святого Письма староукраїнською мовою (Пересопницьке Євангеліє) та розвитку братського руху.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: ідеї Реформації підштовхнули оновлення православної церкви та переклад Біблії зрозумілою мовою (§ 6, с. 41–42).",
+                  "ref": "§ 6, с. 41–42"
+            },
+            {
+                  "text": "У Львівській братській школі за статутом «Порядок шкільний» навчатися дозволялося виключно дітям магнатів і багатої шляхти.",
+                  "isFake": true,
+                  "correction": "У братських школах не було станових обмежень: сини багатих і вбогі сироти навчалися разом, а місця в класі розподіляли за успіхами (§ 8, с. 55).",
+                  "ref": "§ 8, с. 55"
+            },
+            {
+                  "text": "У 1632 р. Київська братська школа об’єдналася з Лаврською школою Петра Могили, започаткувавши Києво-Могилянську колегію.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: новий заклад поєднав вітчизняні традиції з європейською моделлю освіти (§ 8, с. 57).",
+                  "ref": "§ 8, с. 57"
+            },
+            {
+                  "text": "Картопля була головним і найпоширенішим продуктом харчування українських селян ще в XVI столітті.",
+                  "isFake": true,
+                  "correction": "У XVI–XVII ст. картоплі в Україні ще не було — вона з’явилася лише в середині XVIII ст. (§ 10, с. 83).",
+                  "ref": "§ 10, с. 83"
+            },
+            {
+                  "text": "Серед козацьких клейнодів булава була відзнакою гетьмана й кошового отамана, а каламар — символом влади військового писаря.",
+                  "isFake": false,
+                  "correction": "Твердження правдиве: клейноди (булава, бунчук, пернач, хоругва, литаври, каламар, печатка) символізували владу на Січі (§ 11, с. 96).",
+                  "ref": "§ 11, с. 96"
+            },
+            {
+                  "text": "Реєстрове козацтво вперше створив у 1596 р. король Сигізмунд ІІІ, записавши до реєстру 20 тисяч запорожців.",
+                  "isFake": true,
+                  "correction": "Перший реєстр із 300 козаків створив Сигізмунд ІІ Август у 1572 р., а Стефан Баторій у 1578 р. збільшив його до 600 осіб (§ 12, с. 100–101).",
+                  "ref": "§ 12, с. 100–101"
+            }
+      ]
+};
+
+    // МІСІЯ 3: Історичні кейси XVI–XVII ст. (ГР3) — 4 мікрокейси × 2 запитання
+    const TRACK3_CASES = [
+      {
+            "id": "c1",
+            "title": "Кейс 1: Люблінська унія 1569 р. — вигода чи загроза? (§ 2)",
+            "source": "Зі свідчень джерел (§ 2, с. 16–21): польський історик О. Халецький писав, що польська шляхта побачила в Україні «нову здобич польського плуга». Водночас волинська шляхта домоглася збереження староукраїнської мови в судах і посад лише для місцевих, а Тімоті Снайдер зазначає, що унія вперше розмежувала українські й білоруські землі.",
+            "q1": "Який головний компроміс і суперечність наслідків Люблінської унії розкривають ці джерела?",
+            "q1Options": [
+                  "Українські землі об’єдналися в межах Корони Польської, отримали доступ до європейської освіти й культури, але посилилася колонізація та полонізація еліти",
+                  "Україна отримала повну державну незалежність у 1569 р.",
+                  "Унія заборонила торгівлю із Західною Європою",
+                  "Усі селяни миттєво стали вільними шляхтичами"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Поміркуй (1–2 речення): чому частина української шляхти підтримала Люблінську унію, а князь В.-К. Острозький спершу виступав проти? (Назвіть по 1 аргументу.)",
+            "q2Keywords": [
+                  "шляхт",
+                  "прав",
+                  "рівн",
+                  "магнат",
+                  "татар",
+                  "торг",
+                  "острозьк",
+                  "полонізац",
+                  "влад",
+                  "самостійн",
+                  "захист"
+            ],
+            "modelAnswer": "Середня й дрібна українська шляхта прагнула рівних прав із магнатами, захисту від татар і виходу на європейські ринки; натомість В.-К. Острозький і магнати остерігалися втрати своєї політичної самостійності та полонізації."
+      },
+      {
+            "id": "c2",
+            "title": "Кейс 2: Шкільна революція — «Порядок шкільний» (§ 8)",
+            "source": "Зі статуту Львівської братської школи «Порядок шкільний» (1586 р., § 8, с. 55): «Учити дидаскал і любити має всіх дітей однаково, як синів багатих, так і вбогих сиріт... Сідати мають кожен на своєму місці відповідно до науки: котрий більше вміє, сидітиме вище, хоч би й вельми убогий був... карати не по-тиранському, а по-учительському».",
+            "q1": "Який ключовий принцип гуманістичної педагогіки запровадили братські школи порівняно зі середньовічними?",
+            "q1Options": [
+                  "Рівний доступ до освіти незалежно від стану й статків та оцінювання учнів за реальними знаннями",
+                  "Навчання лише дітей королівських чиновників",
+                  "Заборону читати книжки рідною та грецькою мовами",
+                  "Повну відмову від учителів і дисципліни"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Поясни (1–2 речення): як відкриття Острозької академії, братських шкіл і друкарень (І. Федоров) допомогло зберегти українську ідентичність у XVI–XVII ст.?",
+            "q2Keywords": [
+                  "мов",
+                  "освіт",
+                  "книг",
+                  "друк",
+                  "православ",
+                  "культур",
+                  "іде",
+                  "свідом",
+                  "полонізац",
+                  "традиц",
+                  "націон"
+            ],
+            "modelAnswer": "Школи та друкарні підвищили рівень освіти, поширили книги зрозумілою мовою, сформували нову освічену еліту й допомогли протистояти полонізації та втраті національної культури."
+      },
+      {
+            "id": "c3",
+            "title": "Кейс 3: Дискусія істориків про Берестейську унію (§ 7)",
+            "source": "Історики по-різному оцінюють 1596 рік (§ 7, с. 50–51). Едуард Вінтер писав про трагізм унійної церкви між двома ворожими таборами. Натомість Дмитро Дорошенко вважав: «Унія зробилася головним заборолом української народності проти полонізації. Це вона властиво врятувала Галичину від національної смерті».",
+            "q1": "Чому Берестейська унія 1596 р. викликала настільки суперечливі оцінки сучасників та істориків?",
+            "q1Options": [
+                  "Вона розколола українське суспільство на православних і уніатів, але водночас унійна церква зберегла східний обряд і згодом стала опорою проти полонізації на заході України",
+                  "Бо вона заборонила всі школи й храми в Речі Посполитій",
+                  "Бо її підписали без участі жодного єпископа",
+                  "Бо вона повністю припинила релігійні суперечки на 300 років"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Зроби висновок (1–2 речення): які два головні наслідки (один негативний і один позитивний або культурний) мала Берестейська унія для українських земель?",
+            "q2Keywords": [
+                  "розкол",
+                  "протистоян",
+                  "ворож",
+                  "полеміч",
+                  "літератур",
+                  "обряд",
+                  "полонізац",
+                  "василіан",
+                  "церкв",
+                  "освіт",
+                  "православ"
+            ],
+            "modelAnswer": "Негативним наслідком став глибокий релігійний розкол і загострення протистояння (православна церква опинилася поза законом), а культурним — розквіт полемічної літератури та збереження східного обряду в греко-католицькій церкві."
+      },
+      {
+            "id": "c4",
+            "title": "Кейс 4: Запорозька Січ — козацька республіка (§ 11–12)",
+            "source": "На Запорозькій Січі (§ 11, с. 95–96) вищим органом була козацька рада, де кожен козак мав право голосу, обирав кошового отамана та старшину. Козаки виробили кодекс «прав і вольностей»: вільний вступ, відсутність кріпацтва, право на промисли й самоврядування.",
+            "q1": "Чому багато істориків називають Запорозьку Січ «козацькою республікою» з ознаками державності?",
+            "q1Options": [
+                  "Вона мала власну територію, виборні органи влади (раду й старшину), військо, суд, закони-звичаї та дипломатичні відносини",
+                  "Вона підпорядковувалася спадковому королю без жодних виборів",
+                  "Там жили лише купці з Італії",
+                  "На Січі не існувало жодного війська чи суду"
+            ],
+            "q1Correct": 0,
+            "q2Prompt": "Поміркуй (1–2 речення): чому козацькі повстання кінця XVI ст. (К. Косинського та С. Наливайка) зазнали поразки, але все одно мали велике значення?",
+            "q2Keywords": [
+                  "програм",
+                  "єдност",
+                  "чвар",
+                  "станов",
+                  "досвід",
+                  "боротьб",
+                  "силою",
+                  "вольност",
+                  "вплив",
+                  "розрізнен",
+                  "маневр"
+            ],
+            "modelAnswer": "Повстанці не мали єдиної програми дій, діяли розрізнено й боролися переважно за станові інтереси, але ці виступи загартували козацтво, дали військовий досвід і перетворили його на провідну силу суспільства."
+      }
+];
+
+    // ФІНАЛЬНИЙ КВЕСТ: Підсумкова за І семестр (2 рівноцінні варіанти × 24 бали)
+    const SUMMATIVE_VARIANTS = {
+      "1": {
+            "title": "Варіант 1",
+            "block1Terms": [
+                  "Річ Посполита",
+                  "Фільварок",
+                  "Магістрат",
+                  "Ставропігія",
+                  "Берестейська унія",
+                  "Спудеї",
+                  "Клейноди",
+                  "Реєстрові козаки"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Федеративна держава Королівства Польського та Великого князівства Литовського, утворена за Люблінською унією 1569 р.",
+                        "answer": "Річ Посполита",
+                        "insight": "§ 2, с. 18: назва держави означає «спільна справа»."
+                  },
+                  {
+                        "situation": "Велике багатогалузеве панське господарство XVI–XVII ст., орієнтоване на продаж зерна на ринку та засноване на праці кріпаків.",
+                        "answer": "Фільварок",
+                        "insight": "§ 4–5, с. 30–31: поширення фільварків призвело до зростання панщини."
+                  },
+                  {
+                        "situation": "Головний орган міського самоврядування за магдебурзьким правом, що складався з ради та лави.",
+                        "answer": "Магістрат",
+                        "insight": "§ 4–5, с. 33: раду очолював бурмістр, а лаву (кримінальний суд) — війт."
+                  },
+                  {
+                        "situation": "Право прямого підпорядкування православного братства патріарху, а не місцевому єпископу (надано Львівському братству 1586 р.).",
+                        "answer": "Ставропігія",
+                        "insight": "§ 6, с. 43: ставропігія зміцнила вплив Львівського Успенського братства."
+                  },
+                  {
+                        "situation": "Назва в Україні XVI–XVIII ст. учнів братських шкіл, колегій та Острозької й Києво-Могилянської академій.",
+                        "answer": "Спудеї",
+                        "insight": "§ 8, с. 54: від грец. «старанний»."
+                  },
+                  {
+                        "situation": "Символи військової та цивільної влади на Запорозькій Січі (булава, бунчук, хоругва, литаври, каламар, печатка).",
+                        "answer": "Клейноди",
+                        "insight": "§ 11, с. 95–96: їх передавали старшині, обраній на козацькій раді."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "v1_d1",
+                        "label": "Перша писемна згадка про українських козаків у «Польській хроніці» (1489 р.)"
+                  },
+                  {
+                        "id": "v1_d2",
+                        "label": "Прийняття Першого Литовського статуту (1529 р.)"
+                  },
+                  {
+                        "id": "v1_d3",
+                        "label": "Спорудження Дмитром Вишневецьким фортеці на о. Хортиця — першої Запорозької Січі (1556 р.)"
+                  },
+                  {
+                        "id": "v1_d4",
+                        "label": "Підписання Люблінської унії та утворення Речі Посполитої (1569 р.)"
+                  },
+                  {
+                        "id": "v1_d5",
+                        "label": "Вихід друком «Апостола» і «Букваря» Івана Федорова у Львові (1574 р.)"
+                  },
+                  {
+                        "id": "v1_d6",
+                        "label": "Укладення Берестейської церковної унії (1596 р.)"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "v1_d4",
+                  "v1_d1",
+                  "v1_d5",
+                  "v1_d2",
+                  "v1_d6",
+                  "v1_d3"
+            ],
+            "block3Items": [
+                  {
+                        "id": "v1_f1",
+                        "text": "Ранньомодерна доба (Ранній новий час) в історії України охоплює кінець XV — XVIII ст.",
+                        "isFake": false,
+                        "fixes": [
+                              "Охоплює V–XV ст.",
+                              "Охоплює XIX–XX ст.",
+                              "Охоплює І–IV ст."
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 1, с. 8)."
+                  },
+                  {
+                        "id": "v1_f2",
+                        "text": "Третій Литовський статут 1588 р. скасував кріпацтво та дозволив селянам вільно залишати землю феодала.",
+                        "isFake": true,
+                        "fixes": [
+                              "Третій Литовський статут 1588 р. остаточно закріпачив селян, які прожили на землі феодала понад 10 років",
+                              "Третій Литовський статут стосувався лише морської торгівлі",
+                              "Третій Литовський статут ухвалили в 1489 р."
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Статут 1588 р. закріпив втрату селянами особистої свободи та 20-річний розшук утікачів (§ 3, с. 26, 28)."
+                  },
+                  {
+                        "id": "v1_f3",
+                        "text": "У 1578 р. король Стефан Баторій розширив козацький реєстр до 600 осіб і передав козакам Трахтемирів під шпиталь.",
+                        "isFake": false,
+                        "fixes": [
+                              "Стефан Баторій ліквідував реєстр",
+                              "Реєстр складав 10 тисяч козаків",
+                              "Козакам передали місто Львів"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 12, с. 101)."
+                  },
+                  {
+                        "id": "v1_f4",
+                        "text": "Іван Федоров надрукував Острозьку Біблію у 1574 році у Львові, а «Апостол» — у 1581 році в Києві.",
+                        "isFake": true,
+                        "fixes": [
+                              "У 1574 р. у Львові Федоров надрукував «Апостол» і «Буквар», а в 1581 р. в Острозі — Острозьку Біблію",
+                              "Іван Федоров друкував книжки лише у Кракові",
+                              "Острозька Біблія була рукописною, а не друкованою"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! 1574 р. (Львів) — «Апостол» і «Буквар»; 1581 р. (Острог) — Острозька Біблія (§ 8, с. 62)."
+                  },
+                  {
+                        "id": "v1_f5",
+                        "text": "У XVI — першій половині XVII ст. картопля була головним і найпоширенішим продуктом харчування українських селян.",
+                        "isFake": true,
+                        "fixes": [
+                              "У XVI — першій половині XVII ст. картоплі в Україні ще не було — вона з’явилася лише в середині XVIII ст.",
+                              "Картоплю в XVI ст. вирощували лише на Запорозькій Січі",
+                              "Картоплю в XVI ст. їли виключно королі"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Основу раціону становили житній і пшеничний хліб, каші, капуста, буряки, а картопля з’явилася в середині XVIII ст. (§ 10, с. 83)."
+                  },
+                  {
+                        "id": "v1_f6",
+                        "text": "Повстання під проводом Северина Наливайка (1594–1596 рр.) завершилося обороною козацького табору в урочищі Солониця біля Лубен.",
+                        "isFake": false,
+                        "fixes": [
+                              "Завершилося перемогою під П’яткою",
+                              "Відбувалося в 1556 р.",
+                              "Його очолив Дмитро Вишневецький"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 12, с. 105)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "title": "Ситуація 1: Чому у XVI ст. стрімко зросла кількість фільварків?",
+                        "text": "У XVI — першій половині XVII ст. на європейських ринках стрімко зріс попит на хліб («зерновий бум», § 3–5, с. 26, 30–31). Як це вплинуло на становище українського селянства?",
+                        "options": [
+                              "Землевласники розширювали фільварки за рахунок селянських земель, збільшували панщину й перетворювали селян на кріпаків",
+                              "Шляхта роздала свої маєтки селянам і скасувала податки",
+                              "Українські землі повністю припинили вирощувати зерно",
+                              "Усі селяни переселилися до Італії"
+                        ],
+                        "correct": 0,
+                        "insight": "Товарне виробництво зерна у фільварках збагачувало шляхту, але спричинило обезземелення й закріпачення селян."
+                  },
+                  {
+                        "title": "Ситуація 2: Значення книгодрукування в Україні XVI ст.",
+                        "text": "У 1574 р. Іван Федоров видав у Львові «Апостол» і «Буквар», а в 1581 р. в Острозі — Острозьку Біблію (§ 8, с. 62). Яке головне значення мав розвиток книгодрукування?",
+                        "options": [
+                              "Книги стали доступнішими для шкіл і храмів, прискорили розвиток освіти, науки й української культури",
+                              "Друкарні повністю заборонили шкільне навчання",
+                              "Книги друкувалися лише для вивезення до Єгипту",
+                              "Книгодрукування знищило українську мову"
+                        ],
+                        "correct": 0,
+                        "insight": "Друкована книга стала фундаментом для піднесення освіти в Острозькій академії та братських школах."
+                  }
+            ]
+      },
+      "2": {
+            "title": "Варіант 2",
+            "block1Terms": [
+                  "Магнати",
+                  "Панщина",
+                  "Копа",
+                  "Реформація",
+                  "Полемічна література",
+                  "Дидаскал",
+                  "Курінь",
+                  "Реєстрові козаки"
+            ],
+            "block1Items": [
+                  {
+                        "situation": "Найбільш знатні й багаті землевласники Речі Посполитої (Острозькі, Вишневецькі, Сангушки та ін.), які обіймали найвищі посади.",
+                        "answer": "Магнати",
+                        "insight": "§ 3, с. 23: їх налічувалося близько 30 родів."
+                  },
+                  {
+                        "situation": "Примусове й безоплатне виконання підданими певного обсягу робіт у господарстві землевласника.",
+                        "answer": "Панщина",
+                        "insight": "§ 3, с. 26: зростала зі створенням фільварків."
+                  },
+                  {
+                        "situation": "Важливий орган сільського самоврядування — збори голів родин, які вирішували громадські справи.",
+                        "answer": "Копа",
+                        "insight": "§ 4–5, с. 32: громада також обирала власний копний суд."
+                  },
+                  {
+                        "situation": "Суспільно-політичний рух XVI–XVII ст. за оновлення церкви, що підштовхнув переклад Святого Письма староукраїнською мовою.",
+                        "answer": "Реформація",
+                        "insight": "§ 6, с. 40–41: прикладом її впливу стало Пересопницьке Євангеліє."
+                  },
+                  {
+                        "situation": "Назва вчителя у статуті Львівської братської школи «Порядок шкільний» (1586 р.).",
+                        "answer": "Дидаскал",
+                        "insight": "§ 8, с. 55: дидаскал мав навчати й любити однаково багатих і вбогих сиріт."
+                  },
+                  {
+                        "situation": "Частина українського козацтва, прийнята на військову службу владою Речі Посполитої й записана в окремий список.",
+                        "answer": "Реєстрові козаки",
+                        "insight": "§ 12, с. 100–101: перший реєстр (300 осіб) створено 1572 р., а в 1578 р. збільшено до 600."
+                  }
+            ],
+            "block2Correct": [
+                  {
+                        "id": "v2_d1",
+                        "label": "Створення Пересопницького Євангелія староукраїнською мовою (1556–1561 рр.)"
+                  },
+                  {
+                        "id": "v2_d2",
+                        "label": "Прийняття Другого Литовського статуту — зрівняння шляхти в правах із магнатами (1566 р.)"
+                  },
+                  {
+                        "id": "v2_d3",
+                        "label": "Заснування Острозької академії князем В.-К. Острозьким (бл. 1576 р.)"
+                  },
+                  {
+                        "id": "v2_d4",
+                        "label": "Видання Острозької Біблії Іваном Федоровим (1581 р.)"
+                  },
+                  {
+                        "id": "v2_d5",
+                        "label": "Відкриття Львівської братської школи та надання братству ставропігії (1586 р.)"
+                  },
+                  {
+                        "id": "v2_d6",
+                        "label": "Подарунок Галшки Гулевичівни Київському братству на Подолі (1615 р.)"
+                  }
+            ],
+            "block2InitialOrder": [
+                  "v2_d5",
+                  "v2_d2",
+                  "v2_d6",
+                  "v2_d1",
+                  "v2_d4",
+                  "v2_d3"
+            ],
+            "block3Items": [
+                  {
+                        "id": "v2_f1",
+                        "text": "У Великому князівстві Литовському діяло гасло «Ми старини не рушимо і новини не вводимо».",
+                        "isFake": false,
+                        "fixes": [
+                              "У ВКЛ забороняли місцеві закони",
+                              "Це гасло діяло в Османській імперії",
+                              "ВКЛ запроваджувало лише латину"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 2, с. 15)."
+                  },
+                  {
+                        "id": "v2_f2",
+                        "text": "Контрреформацію в Україні очолювали православні братства, які заснували 13 єзуїтських колегіумів.",
+                        "isFake": true,
+                        "fixes": [
+                              "Контрреформацію та 13 єзуїтських колегіумів впроваджувала католицька церква (орден єзуїтів), а братства боронили православ’я",
+                              "Контрреформацію очолював Мартін Лютер",
+                              "В Україні не існувало жодного колегіуму"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Єзуїтські колегіуми створював католицький орден єзуїтів у межах Контрреформації (§ 6, с. 42)."
+                  },
+                  {
+                        "id": "v2_f3",
+                        "text": "Найбільшим дерев’яним укріпленим замком в українській історії був Київський замок, споруджений 1542 р.",
+                        "isFake": false,
+                        "fixes": [
+                              "Київський замок був мармуровим",
+                              "Він був збудований у XVIII ст.",
+                              "Найбільшим був замок у Бродах"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 9, с. 68)."
+                  },
+                  {
+                        "id": "v2_f4",
+                        "text": "За умовами Берестейської унії 1596 р. унійна церква відмовилася від православних обрядів і перейшла на богослужіння латиною.",
+                        "isFake": true,
+                        "fixes": [
+                              "Унійна церква зберегла православні обряди та церковнослов’янську мову богослужінь, визнавши зверхність Папи Римського",
+                              "Унійна церква підпорядковувалася московському патріарху",
+                              "Берестейська унія заборонила всі обряди"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Збереження східних обрядів і церковнослов’янської мови було ключовою умовою унії (§ 7, с. 49)."
+                  },
+                  {
+                        "id": "v2_f5",
+                        "text": "У 1632 р. Київська братська школа об’єдналася зі школою Києво-Печерської лаври Петра Могили, започаткувавши Києво-Могилянську колегію.",
+                        "isFake": false,
+                        "fixes": [
+                              "Колегію заснували у Львові",
+                              "Її відкрили у 1574 р.",
+                              "Вона була закрита того ж року"
+                        ],
+                        "correctFix": -1,
+                        "insight": "Правда (§ 8, с. 57)."
+                  },
+                  {
+                        "id": "v2_f6",
+                        "text": "Перше масштабне козацьке повстання 1591–1593 рр. очолив Дмитро Вишневецький, розгромивши поляків під Солоницею.",
+                        "isFake": true,
+                        "fixes": [
+                              "Повстання 1591–1593 рр. очолив Криштоф Косинський, який зазнав поразки під П’яткою в лютому 1593 р.",
+                              "Повстання 1591–1593 рр. очолив Іван Федоров",
+                              "У XVI ст. козацьких повстань не було"
+                        ],
+                        "correctFix": 0,
+                        "insight": "Фейк! Д. Вишневецький загинув 1563 р.; повстання 1591–1593 рр. очолив К. Косинський (§ 11–12, с. 92, 103)."
+                  }
+            ],
+            "block4Cases": [
+                  {
+                        "title": "Ситуація 1: Чому королі створювали реєстрове козацтво?",
+                        "text": "У 1572 р. Сигізмунд ІІ Август, а в 1578 р. Стефан Баторій взяли частину козаків на державну службу до реєстру (§ 12, с. 100–101). Яку головну мету переслідувала Річ Посполита?",
+                        "options": [
+                              "Встановити контроль над козацтвом, залучити його до охорони кордонів і запобігти небажаним війнам із Туреччиною та Кримом",
+                              "Зробити всіх селян Речі Посполитої реєстровими козаками",
+                              "Передати владу в Польщі кошовому отаману",
+                              "Повністю розпустити королівську армію"
+                        ],
+                        "correct": 0,
+                        "insight": "Реєстр дозволяв Польщі використовувати козаків для оборони, але водночас розколював козацтво на реєстрових і нереєстрових."
+                  },
+                  {
+                        "title": "Ситуація 2: Ренесансний Львів і регулярне планування міст",
+                        "text": "У XVI — на початку XVII ст. на Західній Україні з’явилося регулярне планування міст навколо квадратної Ринкової площі (Жовква, Броди, Львів; § 9, с. 65–66). Чим це було зумовлено?",
+                        "options": [
+                              "Поширенням магдебурзького права, розвитком торгівлі й ремесел та впливом європейського Ренесансу",
+                              "Забороною будувати будь-які ринки й фортеці",
+                              "Наказом монгольських ханів",
+                              "Повною відсутністю міського населення"
+                        ],
+                        "correct": 0,
+                        "insight": "Магдебурзьке право і торговельне піднесення зробили Ринкову площу центром громадського та економічного життя міста."
+                  }
+            ]
+      }
+};
+
+    const STORAGE_KEY = 'ukr8_sem1_hub_v1';
+
+    let state = {
+      view: 'hub',
+      studentName: '',
+      studentClass: '8 клас (Історія України)',
+      gasUrl: DEFAULT_GOOGLE_SCRIPT_URL,
+      teacherMode: false,
+      showKeys: false,
+      results: {
+        track1: null,
+        track2: null,
+        track3: null,
+        summative: null
+      },
+      session: {
+        startTime: null,
+        tabSwitches: 0,
+        track1Attempt: 1,
+        track1Answers: {},
+        track1Checked: false,
+        track1Reflection: '',
+        track2Attempt: 1,
+        track2Fakes: {},
+        track2Fixes: {},
+        track2Checked: false,
+        track2Reflection: '',
+        track3Answers: {},
+        track3Checked: false,
+        track3Reflection: '',
+        summativeVariant: 1,
+        sumB1: {},
+        sumB2Order: [],
+        sumB3Fakes: {},
+        sumB3Fixes: {},
+        sumB4: {},
+        sumReflection: '',
+        sumChecked: false
+      }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.studentName) state.studentName = parsed.studentName;
+          if (parsed.studentClass) state.studentClass = parsed.studentClass;
+          if (parsed.gasUrl && !DEFAULT_GOOGLE_SCRIPT_URL) state.gasUrl = parsed.gasUrl;
+          if (parsed.results) state.results = { ...state.results, ...parsed.results };
+        }
+      } catch (e) { /* sandbox-safe */ }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const v = parseInt(params.get('v'), 10);
+        if (v === 1 || v === 2) state.session.summativeVariant = v;
+        else state.session.summativeVariant = Math.random() < 0.5 ? 1 : 2;
+      } catch (e) {
+        state.session.summativeVariant = 1;
+      }
+      state.session.sumB2Order = [...SUMMATIVE_VARIANTS[state.session.summativeVariant].block2InitialOrder];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          gasUrl: state.gasUrl,
+          results: state.results
+        }));
+      } catch (e) { /* sandbox-safe */ }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.view !== 'hub' && state.session.startTime) {
+        state.session.tabSwitches += 1;
+      }
+    });
+
+    // =========================================================================
+    // УТИЛІТИ
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-slate-900 text-white',
+        success: 'bg-emerald-700 text-white',
+        warn: 'bg-amber-600 text-white',
+        error: 'bg-rose-700 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3600);
+    }
+
+    function copyText(text, successMsg = 'Скопійовано в буфер обміну!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Не вдалося скопіювати автоматично.', 'warn');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function computeRiskFlag(durationSec, tabSwitches) {
+      const flags = [];
+      if (durationSec < 35) flags.push(`Дуже швидко (${durationSec}с)`);
+      if (tabSwitches >= 3) flags.push(`Перемикань вкладок: ${tabSwitches}`);
+      return flags.length ? flags.join('; ') : 'OK';
+    }
+
+    function ensureStudentName() {
+      const input = document.getElementById('student-name');
+      const name = (input.value || '').trim();
+      if (!name) {
+        showToast('Спочатку впишіть своє прізвище та ім’я у верхньому полі!', 'warn');
+        input.focus();
+        input.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+        setTimeout(() => input.classList.remove('ring-2', 'ring-rose-500', 'border-rose-500'), 2200);
+        return false;
+      }
+      state.studentName = name;
+      saveState();
+      return true;
+    }
+
+    async function sendToGoogleSheets(payload, trackKey) {
+      const url = (state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim();
+      if (!url) {
+        showToast('URL Google Таблиці для 8 класу (Історія України) ще не підключений учителем. Скопіюйте текстовий звіт або збережіть PDF.', 'warn');
+        return false;
+      }
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (state.results[trackKey]) {
+          state.results[trackKey].sent = true;
+          saveState();
+        }
+        showToast('Результат успішно надіслано в Google Таблицю вчителя!', 'success');
+        render();
+        return true;
+      } catch (err) {
+        showToast('Помилка з’єднання. Натисніть «Повторити» або скопіюйте звіт для Viber.', 'error');
+        return false;
+      }
+    }
+
+    function getLevelLabel(grade12) {
+      if (grade12 >= 10) return { label: 'Високий рівень', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+      if (grade12 >= 7) return { label: 'Достатній рівень', cls: 'bg-sky-100 text-sky-800 border-sky-200' };
+      if (grade12 >= 4) return { label: 'Середній рівень', cls: 'bg-amber-100 text-amber-800 border-amber-200' };
+      return { label: 'Початковий рівень', cls: 'bg-rose-100 text-rose-800 border-rose-200' };
+    }
+
+    function startTrackTimer() {
+      state.session.startTime = Date.now();
+      state.session.tabSwitches = 0;
+    }
+
+    function getElapsedSec() {
+      if (!state.session.startTime) return 0;
+      return Math.max(1, Math.round((Date.now() - state.session.startTime) / 1000));
+    }
+
+    // =========================================================================
+    // ГОЛОВНА СТОРІНКА (КАРТА ЕКСПЕДИЦІЇ)
+    // =========================================================================
+    function renderHub() {
+      const r = state.results;
+      const completedCount = [r.track1, r.track2, r.track3, r.summative].filter(Boolean).length;
+      const grades = [r.track1, r.track2, r.track3, r.summative].filter(Boolean).map(x => x.grade12);
+      const avgGrade = grades.length ? (grades.reduce((a, b) => a + b, 0) / grades.length).toFixed(1) : '—';
+
+      const cardStatus = (res) => {
+        if (!res) return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Не пройдено</span>`;
+        const lvl = getLevelLabel(res.grade12);
+        return `<span class="px-2.5 py-1 rounded-full text-xs font-bold border ${lvl.cls}">${res.grade12} / 12 б.</span>`;
+      };
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- Hero Banner -->
+          <div class="bg-white rounded-3xl border-2 border-amber-100 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> Історія України • 8 клас • § 1–12 • Голосовий ввід 🎙️
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Досліди ранньомодерну Україну: від Люблінської унії до Запорозької Січі!
+                </h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Зароби до <strong>3 поточних оцінок</strong> у місіях 1–3 та склади <strong>Фінальний квест</strong>. У місіях 1 і 2 після Спроби 1 ти отримаєш підказки за параграфами й зможеш пройти Спробу 2, щоб отримати <strong>+1 формувальний бонус</strong>.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 shrink-0">
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-center min-w-[115px]">
+                  <div class="text-2xl font-extrabold text-amber-800">${completedCount} / 4</div>
+                  <div class="text-xs text-amber-700 font-semibold">Місій пройдено</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 text-center min-w-[115px]">
+                  <div class="text-2xl font-extrabold text-teal-800">${avgGrade}</div>
+                  <div class="text-xs text-teal-700 font-semibold">Середній бал</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress & Badges -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+                <span>Прогрес козацького квесту</span>
+                <span class="text-amber-700">${Math.round((completedCount / 4) * 100)}%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-teal-600 transition-all duration-500" style="width: ${Math.round((completedCount / 4) * 100)}%"></div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track1 ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>⚔️</span><span>Знавець епохи</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track2 ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>🔎</span><span>Архівний детектив</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.track3 ? 'bg-teal-50 border-teal-300 text-teal-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>📜</span><span>Аналітик джерел</span>
+                </div>
+                <div class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${r.summative ? 'bg-orange-50 border-orange-300 text-orange-900' : 'bg-slate-50 border-slate-200 text-slate-400 grayscale'}">
+                  <span>🏆</span><span>Козацький літописець</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Track Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">
+                    <i data-lucide="hourglass" class="w-3.5 h-3.5"></i> Поточна №1 • ГР1
+                  </span>
+                  ${cardStatus(r.track1)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Місія 1: Річ Посполита і становлення козацтва</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  10 запитань про Люблінську та Берестейську унії, Литовські статути, освіту, книгодрукування, Січ і повстання (§ 1–12). Є 2 спроби!
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 5–7 хв</span>
+                <button data-goto="track1" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track1 ? 'Переглянути / Покращити' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 text-xs font-bold">
+                    <i data-lucide="search-check" class="w-3.5 h-3.5"></i> Поточна №2 • ГР2
+                  </span>
+                  ${cardStatus(r.track2)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Місія 2: Архівний детектив (Фактчекінг)</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  8 тверджень про унії, статути, магдебурзьке право, культуру XVI ст. і козацтво: знайди рівно 4 помилки й виправ їх. Є Спроба 2!
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 7–10 хв</span>
+                <button data-goto="track2" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track2 ? 'Переглянути / Покращити' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold">
+                    <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i> Поточна №3 • ГР3
+                  </span>
+                  ${cardStatus(r.track3)}
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">[8 кл. Іст.Укр] Місія 3: Історичні кейси XVI–XVII ст.</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  4 дослідницькі кейси: Люблінська унія 1569 р., «Порядок шкільний», дискусія про Берестейську унію та козацька республіка.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="text-xs text-slate-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 8–10 хв</span>
+                <button data-goto="track3" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition">
+                  ${r.track3 ? 'Переглянути результат' : 'Розпочати місію →'}
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-900 via-amber-950 to-teal-950 text-white rounded-2xl p-5 shadow-md card-hover flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold">
+                    <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Фінальний квест • ГР1–ГР3
+                  </span>
+                  ${r.summative ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950">${r.summative.grade12} / 12 б.</span>` : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-amber-100">Підсумкова</span>`}
+                </div>
+                <h3 class="text-lg font-bold mb-1">Підсумкова робота за І семестр • Історія України 8 клас (§ 1–12)</h3>
+                <p class="text-xs sm:text-sm text-amber-100/90">
+                  4 когнітивні блоки на 24 бали (шкала 1–12): Радар понять, Ефект доміно, Фактчекінг і Кабінет дослідника. 2 рівноцінні варіанти.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-white/15">
+                <span class="text-xs text-amber-200 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 15–20 хв</span>
+                <button data-goto="summative" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition">
+                  ${r.summative ? 'Переглянути картку' : 'Пройти Фінальний квест →'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          ${completedCount > 0 ? renderPortfolioSummary() : ''}
+        </div>
+      `;
+    }
+
+    function renderPortfolioSummary() {
+      const r = state.results;
+      const rows = [
+        { name: 'Місія 1: Річ Посполита і козацтво (ГР1)', res: r.track1 },
+        { name: 'Місія 2: Архівний детектив (ГР2)', res: r.track2 },
+        { name: 'Місія 3: Кейси XVI–XVII ст. (ГР3)', res: r.track3 },
+        { name: 'Фінальний квест (Історія України 8 клас, § 1–12)', res: r.summative }
+      ];
+      return `
+        <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm print-card">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Зведена картка • 8 клас (Історія України)</h3>
+              <p class="text-xs text-slate-500">Дослідник: <strong>${state.studentName || 'не вказано'}</strong> (${state.studentClass})</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button id="btn-copy-portfolio" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Скопіювати звіт для Viber
+              </button>
+              <button id="btn-print-page" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Зберегти PDF
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2 pr-3 font-semibold">Місія</th>
+                  <th class="py-2 px-3 font-semibold">Оцінка (1–12)</th>
+                  <th class="py-2 pl-3 font-semibold">Статус відправки</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${rows.map(row => `
+                  <tr>
+                    <td class="py-2.5 pr-3 font-medium text-slate-800">${row.name}</td>
+                    <td class="py-2.5 px-3 font-bold ${row.res ? 'text-amber-800' : 'text-slate-400'}">${row.res ? row.res.grade12 + ' / 12' : '—'}</td>
+                    <td class="py-2.5 pl-3">
+                      ${!row.res ? '<span class="text-slate-400">Очікує</span>' : (row.res.sent ? '<span class="text-emerald-700 font-semibold">✓ Надіслано в таблицю</span>' : '<span class="text-amber-700 font-medium">Збережено локально</span>')}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 1 (ГР1)
+    // =========================================================================
+    function renderTrack1() {
+      const attempt = state.session.track1Attempt;
+      const questions = TRACK1_SETS[attempt];
+      const checked = state.session.track1Checked;
+      const ans = state.session.track1Answers;
+      const saved = state.results.track1;
+
+      let correctCount = 0;
+      if (checked) {
+        questions.forEach((item, idx) => { if (ans[idx] === item.correct) correctCount++; });
+      }
+      const rawGrade12 = Math.max(1, Math.min(12, Math.round((correctCount / questions.length) * 11) + (correctCount === questions.length ? 1 : 0)));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">Поточна оцінка №1 • ГР1</span>
+                <span class="px-2.5 py-0.5 rounded-md ${attempt === 1 ? 'bg-sky-100 text-sky-900' : 'bg-emerald-100 text-emerald-900'} text-xs font-bold">
+                  ${attempt === 1 ? 'Спроба 1 (Формувальна)' : 'Спроба 2 (Залікова + бонус)'}
+                </span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">[8 кл. Іст.Укр] Місія 1: Річ Посполита і козацтво (§ 1–12)</h2>
+              <p class="text-xs text-slate-600 mt-1">Обери правильну відповідь у кожному із 10 запитань. Після перевірки ти побачиш точні підказки за параграфами.</p>
+            </div>
+            <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 no-print">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> На карту
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${questions.map((item, idx) => {
+              const userChoice = ans[idx];
+              const isCorrect = checked && userChoice === item.correct;
+              const isWrong = checked && userChoice !== item.correct;
+              return `
+                <div class="bg-white rounded-xl border ${isCorrect ? 'border-emerald-300 bg-emerald-50/30' : isWrong ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200'} p-4 shadow-sm">
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <p class="text-sm font-bold text-slate-900"><span class="text-amber-700 mr-1">${idx + 1}.</span> ${item.q}</p>
+                    <span class="text-[11px] font-medium text-slate-400 shrink-0">${item.ref}</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${item.options.map((opt, oIdx) => {
+                      const selected = userChoice === oIdx;
+                      const showKeyHighlight = state.teacherMode && state.showKeys && oIdx === item.correct;
+                      let btnCls = 'border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-slate-700';
+                      if (selected && !checked) btnCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold ring-1 ring-amber-600';
+                      if (checked && oIdx === item.correct) btnCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                      if (checked && selected && oIdx !== item.correct) btnCls = 'border-rose-500 bg-rose-100 text-rose-950 font-semibold';
+                      if (showKeyHighlight && !checked) btnCls += ' ring-2 ring-teal-500 bg-teal-50';
+                      return `
+                        <button type="button" ${checked ? 'disabled' : ''} data-t1-q="${idx}" data-t1-o="${oIdx}"
+                          class="text-left px-3 py-2.5 rounded-lg border text-xs sm:text-sm transition ${btnCls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${checked ? `
+                    <div class="mt-3 p-2.5 rounded-lg text-xs ${isCorrect ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                      <strong>${isCorrect ? '✓ Правильно!' : '💡 Повтори (' + item.ref + '):'}</strong> ${item.hint}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Відповіли на <strong>${Object.keys(ans).length} із ${questions.length}</strong> запитань</span>
+              <button id="btn-check-t1" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition">
+                Перевірити Спробу ${attempt}
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track1', {
+            attempt,
+            correctCount,
+            total: questions.length,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track1Reflection,
+            canRetryAttempt2: attempt === 1,
+            resultGroup: 'ГР1 (Час і простір)',
+            trackTitle: '[8 кл. Іст.Укр] Місія 1: Річ Посполита і козацтво (§ 1–12)'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 2 (ГР2)
+    // =========================================================================
+    function renderTrack2() {
+      const attempt = state.session.track2Attempt;
+      const items = TRACK2_SETS[attempt];
+      const checked = state.session.track2Checked;
+      const fakes = state.session.track2Fakes;
+      const fixes = state.session.track2Fixes;
+      const selectedFakeCount = Object.values(fakes).filter(Boolean).length;
+      const saved = state.results.track2;
+
+      let pts = 0;
+      if (checked) {
+        items.forEach((it) => {
+          if (it.isFake && fakes[it.id]) {
+            pts += 1;
+            if (fixes[it.id] === it.correctFix) pts += 1;
+          }
+        });
+      }
+      const rawGrade12 = pts === 0 ? 1 : Math.min(12, Math.round((pts / 8) * 12));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-900 text-xs font-bold">Поточна оцінка №2 • ГР2</span>
+                <span class="px-2.5 py-0.5 rounded-md ${attempt === 1 ? 'bg-sky-100 text-sky-900' : 'bg-emerald-100 text-emerald-900'} text-xs font-bold">
+                  ${attempt === 1 ? 'Спроба 1 (Формувальна)' : 'Спроба 2 (Залікова + бонус)'}
+                </span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Місія 2: Архівний детектив — знайди 4 фейки</h2>
+              <p class="text-xs text-slate-600 mt-1">Серед 8 тверджень за § 1–12 (Історія України, 8 клас) чотири правдиві й <strong>рівно 4 містять помилку</strong>. Познач фейки та обери правильне виправлення.</p>
+            </div>
+            <div class="flex items-center gap-3 no-print">
+              <span class="px-3 py-1.5 rounded-lg ${selectedFakeCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} text-xs font-bold">
+                Позначено фейків: ${selectedFakeCount} / 4
+              </span>
+              <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> На карту
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${items.map((it, idx) => {
+              const markedFake = !!fakes[it.id];
+              const chosenFix = fixes[it.id];
+              const showKey = state.teacherMode && state.showKeys;
+              let borderCls = 'border-slate-200';
+              if (checked) {
+                if (it.isFake && markedFake && chosenFix === it.correctFix) borderCls = 'border-emerald-400 bg-emerald-50/40';
+                else if (!it.isFake && !markedFake) borderCls = 'border-emerald-200 bg-emerald-50/20';
+                else borderCls = 'border-rose-300 bg-rose-50/30';
+              }
+              return `
+                <div class="bg-white rounded-xl border ${borderCls} p-4 shadow-sm">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1 flex-1">
+                      <p class="text-sm font-medium text-slate-900 leading-snug">
+                        <strong class="text-slate-500 mr-1">${idx + 1}.</strong> ${it.text}
+                      </p>
+                      ${showKey ? `<p class="text-[11px] font-bold text-amber-700">Ключ учителя: ${it.isFake ? 'ФЕЙК → ' + it.fixes[it.correctFix] : 'ПРАВДА'}</p>` : ''}
+                    </div>
+                    <button type="button" ${checked ? 'disabled' : ''} data-t2-toggle="${it.id}"
+                      class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${markedFake ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-rose-50 hover:border-rose-300'}">
+                      ${markedFake ? '🚩 Позначено як фейк' : 'Позначити фейк'}
+                    </button>
+                  </div>
+
+                  ${markedFake ? `
+                    <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+                      <p class="text-xs font-semibold text-slate-700">Обери правильне виправлення:</p>
+                      ${it.fixes.map((fx, fIdx) => {
+                        const sel = chosenFix === fIdx;
+                        let fCls = 'border-slate-200 hover:border-amber-400 text-slate-700';
+                        if (sel && !checked) fCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold';
+                        if (checked && it.isFake && fIdx === it.correctFix) fCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                        if (checked && sel && (!it.isFake || fIdx !== it.correctFix)) fCls = 'border-rose-500 bg-rose-100 text-rose-950';
+                        return `
+                          <button type="button" ${checked ? 'disabled' : ''} data-t2-fix-id="${it.id}" data-t2-fix-idx="${fIdx}"
+                            class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${fCls}">
+                            ${fx}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+
+                  ${checked ? `
+                    <div class="mt-3 p-2.5 rounded-lg text-xs bg-slate-50 border border-slate-200 text-slate-700">
+                      <strong>${it.isFake ? '🔎 Розбір (' + it.ref + '):' : '✓ Підтвердження (' + it.ref + '):'}</strong> ${it.insight}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Позначено <strong>${selectedFakeCount} із 4</strong> фейків</span>
+              <button id="btn-check-t2" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition">
+                Перевірити Спробу ${attempt}
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track2', {
+            attempt,
+            correctCount: pts,
+            total: 8,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track2Reflection,
+            canRetryAttempt2: attempt === 1,
+            resultGroup: 'ГР2 (Робота з інформацією)',
+            trackTitle: '[8 кл. Іст.Укр] Місія 2: Архівний детектив (§ 1–12)'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // МІСІЯ 3 (ГР3)
+    // =========================================================================
+    function renderTrack3() {
+      const checked = state.session.track3Checked;
+      const ans = state.session.track3Answers;
+      const saved = state.results.track3;
+
+      let totalQ = 0, correctCount = 0;
+      TRACK3_CASES.forEach(c => {
+        c.questions.forEach((q, qIdx) => {
+          totalQ++;
+          if (checked && ans[`${c.id}_${qIdx}`] === q.correct) correctCount++;
+        });
+      });
+      const rawGrade12 = correctCount === 0 ? 1 : Math.min(12, Math.round((correctCount / totalQ) * 12));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl border border-teal-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-900 text-xs font-bold">Поточна оцінка №3 • ГР3</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Місія 3: Історичні кейси XVI–XVII ст. (§ 2, 7, 8, 11–12)</h2>
+              <p class="text-xs text-slate-600 mt-1">Проаналізуй 4 дослідницькі кейси та дай обґрунтовані відповіді на 2 запитання до кожного.</p>
+            </div>
+            <button data-goto="hub" class="text-xs font-semibold text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 no-print">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> На карту
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            ${TRACK3_CASES.map((c) => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">${c.badge}</span>
+                  <h3 class="text-base font-bold text-slate-900 mt-0.5">${c.title}</h3>
+                  <div class="mt-2 p-3.5 rounded-xl bg-amber-50/60 border-l-4 border-teal-600 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    ${c.story}
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  ${c.questions.map((q, qIdx) => {
+                    const key = `${c.id}_${qIdx}`;
+                    const userChoice = ans[key];
+                    const isCorr = checked && userChoice === q.correct;
+                    return `
+                      <div class="space-y-2">
+                        <p class="text-sm font-semibold text-slate-900">${qIdx + 1}) ${q.q}</p>
+                        <div class="grid grid-cols-1 gap-1.5">
+                          ${q.options.map((opt, oIdx) => {
+                            const sel = userChoice === oIdx;
+                            const showKey = state.teacherMode && state.showKeys && oIdx === q.correct;
+                            let cls = 'border-slate-200 hover:border-teal-400 text-slate-700';
+                            if (sel && !checked) cls = 'border-teal-600 bg-teal-50 text-teal-950 font-semibold';
+                            if (checked && oIdx === q.correct) cls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                            if (checked && sel && oIdx !== q.correct) cls = 'border-rose-500 bg-rose-100 text-rose-950';
+                            if (showKey && !checked) cls += ' ring-2 ring-amber-400 bg-amber-50';
+                            return `
+                              <button type="button" ${checked ? 'disabled' : ''} data-t3-key="${key}" data-t3-o="${oIdx}"
+                                class="text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">
+                                ${opt}
+                              </button>
+                            `;
+                          }).join('')}
+                        </div>
+                        ${checked ? `
+                          <div class="p-2.5 rounded-lg text-xs ${isCorr ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-950'}">
+                            <strong>${isCorr ? '✓ Чудовий аналіз!' : '💡 Інсайт:'}</strong> ${q.insight}
+                          </div>
+                        ` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span class="text-xs text-slate-600">Відповіли на <strong>${Object.keys(ans).length} із ${totalQ}</strong> запитань</span>
+              <button id="btn-check-t3" type="button" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition">
+                Завершити і перевірити кейси
+              </button>
+            </div>
+          ` : renderTrackFeedbackPanel('track3', {
+            attempt: 1,
+            correctCount,
+            total: totalQ,
+            rawGrade12,
+            saved,
+            reflectionVal: state.session.track3Reflection,
+            canRetryAttempt2: false,
+            resultGroup: 'ГР3 (Аналіз суспільства та спадщини)',
+            trackTitle: '[8 кл. Іст.Укр] Місія 3: Історичні кейси XVI–XVII ст.'
+          })}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // КАРТКА ЗВОРОТНОГО ЗВ'ЯЗКУ (МІСІЇ 1–3)
+    // =========================================================================
+    function renderTrackFeedbackPanel(trackKey, cfg) {
+      const finalGrade = cfg.saved ? cfg.saved.grade12 : cfg.rawGrade12;
+      const bonus = cfg.saved ? (cfg.saved.bonus || 0) : 0;
+      const lvl = getLevelLabel(finalGrade);
+
+      return `
+        <div class="bg-white rounded-2xl border-2 border-amber-500/30 p-5 sm:p-6 shadow-md space-y-4 print-card fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Картка зворотного зв’язку • ${cfg.resultGroup}</p>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${state.studentName || 'Учень'} (${state.studentClass})</h3>
+              <p class="text-xs text-slate-500">${cfg.trackTitle} • Спроба ${cfg.attempt}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-3xl font-extrabold text-amber-800">${finalGrade} <span class="text-base font-semibold text-slate-400">/ 12</span></div>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${lvl.cls}">${lvl.label}</span>
+              ${bonus > 0 ? `<div class="text-[11px] font-bold text-emerald-700 mt-1">+${bonus} формувальний бонус враховано!</div>` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong>Тестовий результат:</strong> ${cfg.correctCount} із ${cfg.total} балів.
+              <p class="text-slate-600 mt-1">
+                ${cfg.correctCount === cfg.total ? 'Бездоганна робота! Ти справжній знавець Стародавнього світу.' : 'Переглянь підказки вище — там вказано параграфи підручника для швидкого повторення.'}
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+              <label for="refl-${trackKey}" class="block font-bold text-amber-950 mb-1">Формувальна рефлексія (напиши або надиктуй голосом 🎙️):</label>
+              <div class="flex gap-1.5">
+                <input id="refl-${trackKey}" type="text" value="${(cfg.reflectionVal || '').replace(/"/g, '&quot;')}"
+                  placeholder="Напр.: запам’ятав різницю між тотемізмом і фетишизмом"
+                  class="flex-1 px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button type="button" data-voice-target="refl-${trackKey}" title="Надиктувати голосом (українською)"
+                  class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 transition">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 no-print">
+            <div class="flex flex-wrap gap-2">
+              ${cfg.canRetryAttempt2 ? `
+                <button data-retry-a2="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i> Пройти Спробу 2 (новий варіант + бонус)
+                </button>
+              ` : ''}
+              <button data-send-track="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                <i data-lucide="send" class="w-4 h-4"></i> ${cfg.saved && cfg.saved.sent ? 'Надіслати повторно' : 'Надіслати вчителю в таблицю'}
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-copy-track="${trackKey}" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати звіт
+              </button>
+              <button id="btn-print-card" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ФІНАЛЬНИЙ КВЕСТ (ПІДСУМКОВА РОБОТА, 24 бали -> 1–12, 2 варіанти)
+    // =========================================================================
+    function renderSummative() {
+      const vNum = state.session.summativeVariant;
+      const v = SUMMATIVE_VARIANTS[vNum];
+      const checked = state.session.sumChecked;
+      const s = state.session;
+      const showKey = state.teacherMode && state.showKeys;
+      const selectedFakeCount = Object.values(s.sumB3Fakes).filter(Boolean).length;
+
+      let b1Score = 0, b2Score = 0, b3Score = 0, b4Score = 0;
+      if (checked) {
+        v.block1Items.forEach((it, idx) => { if (s.sumB1[idx] === it.answer) b1Score++; });
+        v.block2Correct.forEach((it, idx) => { if (s.sumB2Order[idx] === it.id) b2Score++; });
+        v.block3Items.forEach((it) => {
+          if (it.isFake && s.sumB3Fakes[it.id]) {
+            b3Score++;
+            if (s.sumB3Fixes[it.id] === it.correctFix) b3Score++;
+          }
+        });
+        v.block4Cases.forEach((c) => { if (s.sumB4[c.id] === c.correct) b4Score += 2; });
+      }
+      const total24 = b1Score + b2Score + b3Score + b4Score;
+      const grade12 = total24 === 0 ? 1 : Math.ceil(total24 / 2);
+      const lvl = getLevelLabel(grade12);
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="bg-gradient-to-r from-slate-900 via-amber-950 to-teal-950 text-white rounded-2xl p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-200 text-xs font-bold">Фінальний квест • Підсумкова робота • 24 бали → 1–12</span>
+              <h2 class="text-lg sm:text-xl font-extrabold mt-1">Історія України: Ранньомодерна доба та становлення козацтва (§ 1–12)</h2>
+              <p class="text-xs text-amber-100/90 mt-0.5">4 когнітивні блоки + самооцінка. Після перевірки відкриються історичні інсайти.</p>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <div class="inline-flex rounded-xl bg-white/10 p-1">
+                <button type="button" data-sum-variant="1" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${vNum === 1 ? 'bg-amber-400 text-slate-950' : 'text-amber-100 hover:bg-white/10'}">Варіант 1</button>
+                <button type="button" data-sum-variant="2" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${vNum === 2 ? 'bg-amber-400 text-slate-950' : 'text-amber-100 hover:bg-white/10'}">Варіант 2</button>
+              </div>
+              <button data-goto="hub" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">На карту</button>
+            </div>
+          </div>
+
+          <!-- БЛОК 1 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 1. Радар понять</h3>
+                <p class="text-xs text-slate-500">Добери точний термін до кожної ситуації (2 слова у списку зайві).</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b1Score + ' / 6 б.' : '6 балів'}</span>
+            </div>
+            <div class="space-y-3">
+              ${v.block1Items.map((it, idx) => {
+                const val = s.sumB1[idx] || '';
+                const ok = checked && val === it.answer;
+                return `
+                  <div class="p-3.5 rounded-xl border ${checked ? (ok ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-slate-50/50'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex-1">
+                      <p class="text-xs sm:text-sm text-slate-800 font-medium"><strong>${idx + 1}.</strong> ${it.situation}</p>
+                      ${showKey ? `<p class="text-[11px] font-bold text-amber-700 mt-1">Ключ: ${it.answer}</p>` : ''}
+                      ${checked ? `<p class="text-[11px] mt-1 ${ok ? 'text-emerald-800' : 'text-rose-800'}"><strong>${ok ? '✓ Правильно!' : 'Правильно: ' + it.answer + '.'}</strong> ${it.insight}</p>` : ''}
+                    </div>
+                    <select ${checked ? 'disabled' : ''} data-sum-b1="${idx}" class="sm:w-52 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                      <option value="">— Обери термін —</option>
+                      ${v.block1Terms.map(t => `<option value="${t}" ${val === t ? 'selected' : ''}>${t}</option>`).join('')}
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 2 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 2. Ефект доміно (Лінія часу)</h3>
+                <p class="text-xs text-slate-500">Розташуй етапи від найдавнішого (1) до найпізнішого (6) кнопками Вгору / Вниз.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b2Score + ' / 6 б.' : '6 балів'}</span>
+            </div>
+            <div class="space-y-2">
+              ${s.sumB2Order.map((id, idx) => {
+                const item = v.block2Correct.find(x => x.id === id);
+                const correctPos = v.block2Correct.findIndex(x => x.id === id);
+                const isExact = checked && correctPos === idx;
+                return `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${checked ? (isExact ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-white'}">
+                    <div class="flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-lg bg-amber-700 text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <div>
+                        <p class="text-xs sm:text-sm font-medium text-slate-800">${item ? item.label : ''}</p>
+                        ${showKey || (checked && !isExact) ? `<p class="text-[11px] font-semibold text-amber-700">Правильна позиція: №${correctPos + 1}</p>` : ''}
+                      </div>
+                    </div>
+                    ${!checked ? `
+                      <div class="flex items-center gap-1 shrink-0 no-print">
+                        <button type="button" data-sum-b2-move="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''}
+                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Вгору">
+                          <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" data-sum-b2-move="${idx}" data-dir="1" ${idx === s.sumB2Order.length - 1 ? 'disabled' : ''}
+                          class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Вниз">
+                          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 3 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 3. Фактчекінг (рівно 4 фейки)</h3>
+                <p class="text-xs text-slate-500">1 бал за виявлення фейку + 1 бал за правильне виправлення.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg ${selectedFakeCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} text-xs font-bold">
+                  Фейків: ${selectedFakeCount} / 4
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b3Score + ' / 8 б.' : '8 балів'}</span>
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${v.block3Items.map((it, idx) => {
+                const marked = !!s.sumB3Fakes[it.id];
+                const chosenFix = s.sumB3Fixes[it.id];
+                return `
+                  <div class="p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                      <div class="flex-1">
+                        <p class="text-xs sm:text-sm font-medium text-slate-800"><strong>${idx + 1}.</strong> ${it.text}</p>
+                        ${showKey ? `<p class="text-[11px] font-bold text-amber-700 mt-1">Ключ: ${it.isFake ? 'ФЕЙК → ' + it.fixes[it.correctFix] : 'ПРАВДА'}</p>` : ''}
+                      </div>
+                      <button type="button" ${checked ? 'disabled' : ''} data-sum-b3-toggle="${it.id}"
+                        class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${marked ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-rose-50'}">
+                        ${marked ? '🚩 Фейк' : 'Позначити фейк'}
+                      </button>
+                    </div>
+                    ${marked ? `
+                      <div class="pl-2 border-l-2 border-rose-300 space-y-1.5">
+                        ${it.fixes.map((fx, fIdx) => {
+                          const sel = chosenFix === fIdx;
+                          let fCls = 'border-slate-200 hover:border-amber-400 text-slate-700';
+                          if (sel && !checked) fCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold';
+                          if (checked && it.isFake && fIdx === it.correctFix) fCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                          if (checked && sel && (!it.isFake || fIdx !== it.correctFix)) fCls = 'border-rose-500 bg-rose-100 text-rose-950';
+                          return `
+                            <button type="button" ${checked ? 'disabled' : ''} data-sum-b3-fix-id="${it.id}" data-sum-b3-fix-idx="${fIdx}"
+                              class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${fCls}">
+                              ${fx}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                    ${checked ? `<p class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg">${it.insight}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 4 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Блок 4. Кабінет дослідника (Високий рівень)</h3>
+                <p class="text-xs text-slate-500">2 проблемні ситуації по 2 бали кожна.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">${checked ? b4Score + ' / 4 б.' : '4 бали'}</span>
+            </div>
+            <div class="space-y-4">
+              ${v.block4Cases.map((c, idx) => {
+                const chosen = s.sumB4[c.id];
+                return `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <h4 class="text-sm font-bold text-slate-900">${idx + 1}. ${c.title}</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.prompt}</p>
+                    <div class="space-y-1.5">
+                      ${c.options.map((opt, oIdx) => {
+                        const sel = chosen === oIdx;
+                        let cls = 'bg-white border-slate-200 hover:border-teal-400 text-slate-700';
+                        if (sel && !checked) cls = 'border-teal-600 bg-teal-50 text-teal-950 font-semibold';
+                        if (checked && oIdx === c.correct) cls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                        if (checked && sel && oIdx !== c.correct) cls = 'border-rose-500 bg-rose-100 text-rose-950';
+                        if (showKey && !checked && oIdx === c.correct) cls += ' ring-2 ring-amber-400';
+                        return `
+                          <button type="button" ${checked ? 'disabled' : ''} data-sum-b4-id="${c.id}" data-sum-b4-idx="${oIdx}"
+                            class="w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">
+                            ${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                    ${checked ? `<p class="text-xs text-teal-900 bg-teal-50 p-2.5 rounded-lg"><strong>💡 Інсайт:</strong> ${c.insight}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- БЛОК 5 -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Блок 5. Самооцінка (напиши або надиктуй голосом 🎙️ — не знижує оцінку)</h3>
+            <div class="flex gap-2">
+              <input id="sum-reflection-input" type="text" value="${(s.sumReflection || '').replace(/"/g, '&quot;')}"
+                placeholder="Одне відкриття або запитання після цієї мандрівки козацькою добою..."
+                class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button type="button" data-voice-target="sum-reflection-input" title="Надиктувати голосом (українською)"
+                class="px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="mic" class="w-4 h-4"></i> Голосом
+              </button>
+            </div>
+          </section>
+
+          ${!checked ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex justify-end no-print">
+              <button id="btn-check-summative" type="button" class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-md transition">
+                Завершити і перевірити Фінальний квест
+              </button>
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl border-2 border-amber-500/40 p-6 shadow-md space-y-4 print-card fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Підсумкова картка І семестру • 8 клас (Історія України) • ${v.title}</p>
+                  <h3 class="text-xl font-extrabold text-slate-900">${state.studentName || 'Учень'} (${state.studentClass})</h3>
+                  <p class="text-xs text-slate-500">Тестовий бал: <strong>${total24} / 24</strong> (Б1: ${b1Score}/6 • Б2: ${b2Score}/6 • Б3: ${b3Score}/8 • Б4: ${b4Score}/4)</p>
+                </div>
+                <div class="text-right">
+                  <div class="text-4xl font-extrabold text-amber-800">${grade12} <span class="text-base font-semibold text-slate-400">/ 12</span></div>
+                  <span class="inline-block mt-1 px-3 py-0.5 rounded-full text-xs font-bold border ${lvl.cls}">${lvl.label}</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+                <button data-send-track="summative" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+                  <i data-lucide="send" class="w-4 h-4"></i> ${state.results.summative && state.results.summative.sent ? 'Надіслати повторно в таблицю' : 'Надіслати вчителю в Google Таблицю'}
+                </button>
+                <div class="flex gap-2">
+                  <button data-copy-track="summative" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати звіт
+                  </button>
+                  <button id="btn-print-card" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ЛОГІКА ПЕРЕВІРКИ, НАВІГАЦІЇ ТА ГОЛОСУ
+    // =========================================================================
+    function switchView(newView) {
+      state.view = newView;
+      if (newView !== 'hub') startTrackTimer();
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.view === newView) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-700', 'hover:bg-amber-50');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-700', 'hover:bg-amber-50');
+        }
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildTextReport(trackKey) {
+      const r = state.results[trackKey];
+      if (!r) return '';
+      return [
+        `⚔️ 8 клас • Історія України (§ 1–12)`,
+        `👤 Учень: ${state.studentName || 'Не вказано'} (${state.studentClass})`,
+        `📌 Робота: ${r.trackTitle}`,
+        `🎯 Група результатів: ${r.resultGroup}`,
+        `⭐ Оцінка: ${r.grade12} / 12 (${r.rawScore})`,
+        r.bonus ? `✨ Формувальний бонус: +${r.bonus} бал` : null,
+        `⏱ Час: ${r.durationSec} сек | Ризик: ${r.riskFlag}`,
+        r.reflection ? `💬 Рефлексія: ${r.reflection}` : null
+      ].filter(Boolean).join('\n');
+    }
+
+    function finalizeTrackResult(trackKey, payloadMeta) {
+      const durationSec = getElapsedSec();
+      const tabSwitches = state.session.tabSwitches;
+      const riskFlag = computeRiskFlag(durationSec, tabSwitches);
+
+      const prev = state.results[trackKey];
+      let finalGrade = payloadMeta.rawGrade12;
+      let bonus = 0;
+
+      if (payloadMeta.attempt === 2) {
+        const prevGrade = prev ? (prev.attempt1Grade || prev.grade12) : 0;
+        if (payloadMeta.rawGrade12 > prevGrade || payloadMeta.rawGrade12 >= 10) {
+          bonus = 1;
+          finalGrade = Math.min(12, Math.max(payloadMeta.rawGrade12 + bonus, prevGrade));
+        } else {
+          finalGrade = Math.max(payloadMeta.rawGrade12, prevGrade);
+        }
+      }
+
+      if (finalGrade >= 10 && typeof window.confetti === 'function') {
+        try { window.confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } }); } catch (e) {}
+      }
+
+      state.results[trackKey] = {
+        trackTitle: payloadMeta.trackTitle,
+        resultGroup: payloadMeta.resultGroup,
+        attemptInfo: payloadMeta.attemptInfo,
+        rawScore: payloadMeta.rawScore,
+        attempt1Grade: payloadMeta.attempt === 1 ? payloadMeta.rawGrade12 : (prev ? prev.attempt1Grade : payloadMeta.rawGrade12),
+        bonus,
+        grade12: finalGrade,
+        durationSec,
+        tabSwitches,
+        riskFlag,
+        reflection: payloadMeta.reflection || '',
+        sent: false
+      };
+      saveState();
+
+      if ((state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim()) {
+        const res = state.results[trackKey];
+        sendToGoogleSheets({
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          trackTitle: res.trackTitle,
+          resultGroup: res.resultGroup,
+          attemptInfo: res.attemptInfo,
+          rawScore: res.rawScore,
+          formativeBonus: res.bonus,
+          grade12: res.grade12,
+          durationSec: res.durationSec,
+          tabSwitches: res.tabSwitches,
+          riskFlag: res.riskFlag,
+          reflection: res.reflection
+        }, trackKey);
+      }
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (state.view === 'hub') root.innerHTML = renderHub();
+      else if (state.view === 'track1') root.innerHTML = renderTrack1();
+      else if (state.view === 'track2') root.innerHTML = renderTrack2();
+      else if (state.view === 'track3') root.innerHTML = renderTrack3();
+      else if (state.view === 'summative') root.innerHTML = renderSummative();
+
+      const footerStatus = document.getElementById('footer-gas-status');
+      if (footerStatus && (state.gasUrl || DEFAULT_GOOGLE_SCRIPT_URL || '').trim()) {
+        footerStatus.className = 'text-emerald-700 font-semibold';
+        footerStatus.textContent = '✓ Google Таблиця (8 клас • Історія України) підключена • Оцінювання 1–12';
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.goto));
+      });
+
+      document.querySelectorAll('[data-t1-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track1Answers[parseInt(btn.dataset.t1Q, 10)] = parseInt(btn.dataset.t1O, 10);
+          render();
+        });
+      });
+      const btnCheckT1 = document.getElementById('btn-check-t1');
+      if (btnCheckT1) {
+        btnCheckT1.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const qs = TRACK1_SETS[state.session.track1Attempt];
+          if (Object.keys(state.session.track1Answers).length < qs.length) {
+            showToast('Дайте відповідь на всі 10 запитань перед перевіркою!', 'warn');
+            return;
+          }
+          let corr = 0;
+          qs.forEach((it, i) => { if (state.session.track1Answers[i] === it.correct) corr++; });
+          const rawGrade12 = Math.max(1, Math.min(12, Math.round((corr / qs.length) * 11) + (corr === qs.length ? 1 : 0)));
+          state.session.track1Checked = true;
+          finalizeTrackResult('track1', {
+            trackTitle: '[8 кл. Іст.Укр] Місія 1: Річ Посполита і козацтво (§ 1–12)',
+            resultGroup: 'ГР1 (Час і простір)',
+            attempt: state.session.track1Attempt,
+            attemptInfo: `Спроба ${state.session.track1Attempt}`,
+            rawScore: `${corr}/${qs.length}`,
+            rawGrade12,
+            reflection: state.session.track1Reflection
+          });
+          showToast(state.session.track1Attempt === 1 ? 'Спробу 1 перевірено! Переглянь підказки або покращ бал у Спробі 2.' : 'Спробу 2 зараховано з формувальним бонусом!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-t2-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.t2Toggle;
+          const marked = !!state.session.track2Fakes[id];
+          const count = Object.values(state.session.track2Fakes).filter(Boolean).length;
+          if (!marked && count >= 4) {
+            showToast('Можна позначити рівно 4 фейки! Спочатку зніміть позначку з іншого твердження.', 'warn');
+            return;
+          }
+          state.session.track2Fakes[id] = !marked;
+          if (!state.session.track2Fakes[id]) delete state.session.track2Fixes[id];
+          render();
+        });
+      });
+      document.querySelectorAll('[data-t2-fix-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track2Fixes[btn.dataset.t2FixId] = parseInt(btn.dataset.t2FixIdx, 10);
+          render();
+        });
+      });
+      const btnCheckT2 = document.getElementById('btn-check-t2');
+      if (btnCheckT2) {
+        btnCheckT2.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const count = Object.values(state.session.track2Fakes).filter(Boolean).length;
+          if (count !== 4) {
+            showToast('Позначте рівно 4 фейкові твердження та оберіть виправлення!', 'warn');
+            return;
+          }
+          const items = TRACK2_SETS[state.session.track2Attempt];
+          let pts = 0;
+          items.forEach(it => {
+            if (it.isFake && state.session.track2Fakes[it.id]) {
+              pts++;
+              if (state.session.track2Fixes[it.id] === it.correctFix) pts++;
+            }
+          });
+          const rawGrade12 = pts === 0 ? 1 : Math.min(12, Math.round((pts / 8) * 12));
+          state.session.track2Checked = true;
+          finalizeTrackResult('track2', {
+            trackTitle: '[8 кл. Іст.Укр] Місія 2: Архівний детектив (§ 1–12)',
+            resultGroup: 'ГР2 (Робота з інформацією)',
+            attempt: state.session.track2Attempt,
+            attemptInfo: `Спроба ${state.session.track2Attempt}`,
+            rawScore: `${pts}/8`,
+            rawGrade12,
+            reflection: state.session.track2Reflection
+          });
+          showToast('Фактчекінг перевірено!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-t3-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.track3Answers[btn.dataset.t3Key] = parseInt(btn.dataset.t3O, 10);
+          render();
+        });
+      });
+      const btnCheckT3 = document.getElementById('btn-check-t3');
+      if (btnCheckT3) {
+        btnCheckT3.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          let totalQ = 0, corr = 0;
+          TRACK3_CASES.forEach(c => {
+            c.questions.forEach((q, qIdx) => {
+              totalQ++;
+              if (state.session.track3Answers[`${c.id}_${qIdx}`] === q.correct) corr++;
+            });
+          });
+          if (Object.keys(state.session.track3Answers).length < totalQ) {
+            showToast('Дайте відповіді на всі 8 запитань у 4 кейсах!', 'warn');
+            return;
+          }
+          const rawGrade12 = corr === 0 ? 1 : Math.min(12, Math.round((corr / totalQ) * 12));
+          state.session.track3Checked = true;
+          finalizeTrackResult('track3', {
+            trackTitle: '[8 кл. Іст.Укр] Місія 3: Історичні кейси XVI–XVII ст.',
+            resultGroup: 'ГР3 (Аналіз суспільства та спадщини)',
+            attempt: 1,
+            attemptInfo: 'Залікова',
+            rawScore: `${corr}/${totalQ}`,
+            rawGrade12,
+            reflection: state.session.track3Reflection
+          });
+          showToast('Кейси перевірено!', 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-retry-a2]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.retryA2;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (tk === 'track1') {
+            state.session.track1Reflection = reflEl ? reflEl.value.trim() : '';
+            state.session.track1Attempt = 2;
+            state.session.track1Answers = {};
+            state.session.track1Checked = false;
+          } else if (tk === 'track2') {
+            state.session.track2Reflection = reflEl ? reflEl.value.trim() : '';
+            state.session.track2Attempt = 2;
+            state.session.track2Fakes = {};
+            state.session.track2Fixes = {};
+            state.session.track2Checked = false;
+          }
+          startTrackTimer();
+          showToast('Відкрито Спробу 2 (новий варіант). Покращення результату дає +1 формувальний бонус!', 'info');
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-sum-variant]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = parseInt(btn.dataset.sumVariant, 10);
+          state.session.summativeVariant = v;
+          state.session.sumB1 = {};
+          state.session.sumB2Order = [...SUMMATIVE_VARIANTS[v].block2InitialOrder];
+          state.session.sumB3Fakes = {};
+          state.session.sumB3Fixes = {};
+          state.session.sumB4 = {};
+          state.session.sumChecked = false;
+          startTrackTimer();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b1]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          state.session.sumB1[parseInt(sel.dataset.sumB1, 10)] = sel.value;
+        });
+      });
+      document.querySelectorAll('[data-sum-b2-move]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.sumB2Move, 10);
+          const dir = parseInt(btn.dataset.dir, 10);
+          const target = idx + dir;
+          const arr = state.session.sumB2Order;
+          if (target >= 0 && target < arr.length) {
+            [arr[idx], arr[target]] = [arr[target], arr[idx]];
+            render();
+          }
+        });
+      });
+      document.querySelectorAll('[data-sum-b3-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.sumB3Toggle;
+          const marked = !!state.session.sumB3Fakes[id];
+          const count = Object.values(state.session.sumB3Fakes).filter(Boolean).length;
+          if (!marked && count >= 4) {
+            showToast('Ліміт: можна позначити рівно 4 фейки!', 'warn');
+            return;
+          }
+          state.session.sumB3Fakes[id] = !marked;
+          if (!state.session.sumB3Fakes[id]) delete state.session.sumB3Fixes[id];
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b3-fix-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.sumB3Fixes[btn.dataset.sumB3FixId] = parseInt(btn.dataset.sumB3FixIdx, 10);
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b4-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.session.sumB4[btn.dataset.sumB4Id] = parseInt(btn.dataset.sumB4Idx, 10);
+          render();
+        });
+      });
+      const sumRefl = document.getElementById('sum-reflection-input');
+      if (sumRefl) {
+        sumRefl.addEventListener('input', () => { state.session.sumReflection = sumRefl.value; });
+      }
+      const btnCheckSum = document.getElementById('btn-check-summative');
+      if (btnCheckSum) {
+        btnCheckSum.addEventListener('click', () => {
+          if (!ensureStudentName()) return;
+          const v = SUMMATIVE_VARIANTS[state.session.summativeVariant];
+          let b1 = 0, b2 = 0, b3 = 0, b4 = 0;
+          v.block1Items.forEach((it, idx) => { if (state.session.sumB1[idx] === it.answer) b1++; });
+          v.block2Correct.forEach((it, idx) => { if (state.session.sumB2Order[idx] === it.id) b2++; });
+          v.block3Items.forEach(it => {
+            if (it.isFake && state.session.sumB3Fakes[it.id]) {
+              b3++;
+              if (state.session.sumB3Fixes[it.id] === it.correctFix) b3++;
+            }
+          });
+          v.block4Cases.forEach(c => { if (state.session.sumB4[c.id] === c.correct) b4 += 2; });
+          const total24 = b1 + b2 + b3 + b4;
+          const grade12 = total24 === 0 ? 1 : Math.ceil(total24 / 2);
+          state.session.sumChecked = true;
+          finalizeTrackResult('summative', {
+            trackTitle: '[8 кл. Іст.Укр] Фінальний квест: Підсумкова (§ 1–12)',
+            resultGroup: 'ГР1–ГР3 (Комплексна)',
+            attempt: 1,
+            attemptInfo: `Варіант ${state.session.summativeVariant}`,
+            rawScore: `${total24}/24`,
+            rawGrade12: grade12,
+            reflection: state.session.sumReflection
+          });
+          showToast(`Фінальний квест перевірено! Оцінка: ${grade12} / 12 балів.`, 'success');
+          render();
+        });
+      }
+
+      document.querySelectorAll('[data-send-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.sendTrack;
+          const res = state.results[tk];
+          if (!res) return;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (reflEl) { res.reflection = reflEl.value.trim(); saveState(); }
+          sendToGoogleSheets({
+            studentName: state.studentName,
+            studentClass: state.studentClass,
+            trackTitle: res.trackTitle,
+            resultGroup: res.resultGroup,
+            attemptInfo: res.attemptInfo,
+            rawScore: res.rawScore,
+            formativeBonus: res.bonus || 0,
+            grade12: res.grade12,
+            durationSec: res.durationSec,
+            tabSwitches: res.tabSwitches,
+            riskFlag: res.riskFlag,
+            reflection: res.reflection
+          }, tk);
+        });
+      });
+
+      document.querySelectorAll('[data-copy-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.copyTrack;
+          const reflEl = document.getElementById(`refl-${tk}`);
+          if (reflEl && state.results[tk]) { state.results[tk].reflection = reflEl.value.trim(); saveState(); }
+          copyText(buildTextReport(tk), 'Текстовий звіт скопійовано! Вставте у Viber або Classroom.');
+        });
+      });
+
+      const btnCopyPortfolio = document.getElementById('btn-copy-portfolio');
+      if (btnCopyPortfolio) {
+        btnCopyPortfolio.addEventListener('click', () => {
+          const lines = [
+            `⚔️ Зведений звіт • 8 клас Історія України (§ 1–12)`,
+            `👤 ${state.studentName || 'Учень'} (${state.studentClass})`,
+            ...['track1', 'track2', 'track3', 'summative'].filter(k => state.results[k]).map(k => {
+              const x = state.results[k];
+              return `• ${x.trackTitle}: ${x.grade12}/12 (${x.rawScore})`;
+            })
+          ];
+          copyText(lines.join('\n'), 'Зведений звіт скопійовано!');
+        });
+      }
+
+      const btnPrint = document.getElementById('btn-print-card') || document.getElementById('btn-print-page');
+      if (btnPrint) btnPrint.addEventListener('click', () => window.print());
+
+      document.querySelectorAll('[data-voice-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) {
+            showToast('Ваш браузер не підтримує голосовий ввід. Спробуйте Chrome або введіть текст вручну.', 'warn');
+            return;
+          }
+          const targetInput = document.getElementById(btn.dataset.voiceTarget);
+          if (!targetInput) return;
+          try {
+            const rec = new SpeechRec();
+            rec.lang = 'uk-UA';
+            rec.interimResults = false;
+            rec.maxAlternatives = 1;
+            btn.classList.add('mic-recording', 'bg-rose-600');
+            showToast('🎙️ Слухаю... Говоріть українською!', 'info');
+            rec.onresult = (event) => {
+              const spoken = event.results[0][0].transcript;
+              targetInput.value = targetInput.value ? (targetInput.value + ' ' + spoken) : spoken;
+              targetInput.dispatchEvent(new Event('input'));
+              showToast('Голос розпізнано!', 'success');
+            };
+            rec.onerror = () => showToast('Не вдалося розпізнати голос. Перевірте дозвіл мікрофона.', 'warn');
+            rec.onend = () => btn.classList.remove('mic-recording', 'bg-rose-600');
+            rec.start();
+          } catch (e) {
+            btn.classList.remove('mic-recording', 'bg-rose-600');
+            showToast('Доступ до мікрофона обмежено в цьому режимі перегляду.', 'warn');
+          }
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+
+      const nameInput = document.getElementById('student-name');
+      const classSelect = document.getElementById('student-class');
+      nameInput.value = state.studentName;
+      classSelect.value = state.studentClass;
+
+      nameInput.addEventListener('input', () => { state.studentName = nameInput.value; saveState(); });
+      classSelect.addEventListener('change', () => { state.studentClass = classSelect.value; saveState(); });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      const modalScale = document.getElementById('modal-scale');
+      document.getElementById('btn-open-scale').addEventListener('click', () => modalScale.classList.remove('hidden'));
+      document.getElementById('btn-close-scale').addEventListener('click', () => modalScale.classList.add('hidden'));
+      modalScale.addEventListener('click', (e) => { if (e.target === modalScale) modalScale.classList.add('hidden'); });
+
+      const modalTeacher = document.getElementById('modal-teacher');
+      const pinGate = document.getElementById('teacher-pin-gate');
+      const teacherPanel = document.getElementById('teacher-panel');
+      const pinInput = document.getElementById('teacher-pin-input');
+      const pinError = document.getElementById('pin-error');
+      const gasCodePre = document.getElementById('gas-code-preview');
+      const gasUrlInput = document.getElementById('gas-url-input');
+      const toggleKeys = document.getElementById('toggle-show-keys');
+
+      gasCodePre.textContent = GAS_CODE_TEMPLATE;
+      gasUrlInput.value = state.gasUrl;
+
+      document.getElementById('btn-open-teacher').addEventListener('click', () => {
+        modalTeacher.classList.remove('hidden');
+        if (state.teacherMode) {
+          pinGate.classList.add('hidden');
+          teacherPanel.classList.remove('hidden');
+        } else {
+          pinGate.classList.remove('hidden');
+          teacherPanel.classList.add('hidden');
+          pinInput.value = '';
+          pinError.classList.add('hidden');
+          setTimeout(() => pinInput.focus(), 50);
+        }
+      });
+      document.getElementById('btn-close-teacher').addEventListener('click', () => modalTeacher.classList.add('hidden'));
+      modalTeacher.addEventListener('click', (e) => { if (e.target === modalTeacher) modalTeacher.classList.add('hidden'); });
+
+      document.getElementById('btn-verify-pin').addEventListener('click', () => {
+        if (pinInput.value.trim() === TEACHER_PIN) {
+          state.teacherMode = true;
+          pinGate.classList.add('hidden');
+          teacherPanel.classList.remove('hidden');
+          document.getElementById('teacher-badge').classList.remove('hidden');
+          showToast('Режим учителя активовано!', 'success');
+          render();
+        } else {
+          pinError.classList.remove('hidden');
+        }
+      });
+
+      toggleKeys.addEventListener('change', () => { state.showKeys = toggleKeys.checked; render(); });
+
+      document.getElementById('btn-save-gas-url').addEventListener('click', () => {
+        state.gasUrl = gasUrlInput.value.trim() || DEFAULT_GOOGLE_SCRIPT_URL;
+        saveState();
+        showToast('URL Google Apps Script збережено у цьому браузері!', 'success');
+        render();
+      });
+
+      document.getElementById('btn-copy-gas-code').addEventListener('click', () => {
+        copyText(GAS_CODE_TEMPLATE, 'Код Google Apps Script (8 клас • Історія України) скопійовано!');
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        state.results = { track1: null, track2: null, track3: null, summative: null };
+        saveState();
+        showToast('Локальний прогрес очищено.', 'info');
+        render();
+      });
+
+      document.getElementById('btn-logout-teacher').addEventListener('click', () => {
+        state.teacherMode = false;
+        state.showKeys = false;
+        toggleKeys.checked = false;
+        document.getElementById('teacher-badge').classList.add('hidden');
+        modalTeacher.classList.add('hidden');
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>
