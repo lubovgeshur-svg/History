@@ -327,6 +327,12 @@
             sheetName: SHEET_NAME,
             studentName: state.studentName.trim() || "Без імені",
             studentClass: state.studentClass || "10 клас",
+            resultGroup: payload.resultGroup || "",
+            attemptInfo: payload.attemptInfo || payload.attemptOrVariant || "",
+            formativeBonus: payload.formativeBonus || 0,
+            durationSec: 0,
+            tabSwitches: 0,
+            riskFlag: "OK",
             ...payload
           })
         }).then(() => {
@@ -1332,6 +1338,21 @@
           saveState();
           render();
           if (grade >= 10) fireConfetti();
+          if (state.studentName.trim()) {
+            sendResultToSheet({
+              trackTitle: `${SUBJECT_PREFIX} • Модуль 1 (ГР1)`,
+              resultGroup: "ГР1 (Час і простір)",
+              attemptInfo: `Спроба ${att}`,
+              attemptOrVariant: `Спроба ${att}`,
+              rawScore: raw,
+              maxScore: 10,
+              formativeBonus: att === "2" ? 1 : 0,
+              grade12: grade,
+              reflection: ""
+            });
+          } else {
+            showToast("Введіть прізвище та ім'я на головній сторінці й натисніть «Надіслати в таблицю».", "warn");
+          }
         });
       }
       const btnT1Send = document.getElementById("btnT1Send");
@@ -1341,7 +1362,10 @@
           const att = state.track1.attempt;
           sendResultToSheet({
             trackTitle: `${SUBJECT_PREFIX} • Модуль 1 (ГР1)`,
+            resultGroup: "ГР1 (Час і простір)",
+            attemptInfo: `Спроба ${att}`,
             attemptOrVariant: `Спроба ${att}`,
+            formativeBonus: att === "2" ? 1 : 0,
             rawScore: state.track1.scores[att],
             maxScore: 10,
             grade12: state.track1.grades[att],
@@ -1439,6 +1463,21 @@
           saveState();
           render();
           if (grade >= 10) fireConfetti();
+          if (state.studentName.trim()) {
+            sendResultToSheet({
+              trackTitle: `${SUBJECT_PREFIX} • Модуль 2 (ГР2 Фактчекінг)`,
+              resultGroup: "ГР2 (Фактчекінг)",
+              attemptInfo: `Спроба ${att}`,
+              attemptOrVariant: `Спроба ${att}`,
+              rawScore: raw,
+              maxScore: 8,
+              formativeBonus: 0,
+              grade12: grade,
+              reflection: ""
+            });
+          } else {
+            showToast("Введіть прізвище та ім'я на головній сторінці й натисніть «Надіслати в таблицю».", "warn");
+          }
         });
       }
       const btnT2Send = document.getElementById("btnT2Send");
@@ -1448,6 +1487,8 @@
           const att = state.track2.attempt;
           sendResultToSheet({
             trackTitle: `${SUBJECT_PREFIX} • Модуль 2 (ГР2 Фактчекінг)`,
+            resultGroup: "ГР2 (Фактчекінг)",
+            attemptInfo: `Спроба ${att}`,
             attemptOrVariant: `Спроба ${att}`,
             rawScore: state.track2.scores[att],
             maxScore: 8,
@@ -1514,6 +1555,21 @@
           saveState();
           render();
           if (grade >= 10) fireConfetti();
+          if (state.studentName.trim()) {
+            sendResultToSheet({
+              trackTitle: `${SUBJECT_PREFIX} • Модуль 3 (ГР3 Кейси)`,
+              resultGroup: "ГР3 (Кейси й аргументація)",
+              attemptInfo: "Основна",
+              attemptOrVariant: "Основна",
+              rawScore: raw,
+              maxScore: 8,
+              formativeBonus: 0,
+              grade12: grade,
+              reflection: ""
+            });
+          } else {
+            showToast("Введіть прізвище та ім'я на головній сторінці й натисніть «Надіслати в таблицю».", "warn");
+          }
         });
       }
       const btnT3Send = document.getElementById("btnT3Send");
@@ -1522,6 +1578,8 @@
           if (!ensureStudentName()) return;
           sendResultToSheet({
             trackTitle: `${SUBJECT_PREFIX} • Модуль 3 (ГР3 Кейси)`,
+            resultGroup: "ГР3 (Кейси й аргументація)",
+            attemptInfo: "Основна",
             attemptOrVariant: "Основна",
             rawScore: state.track3.rawScore,
             maxScore: 8,
@@ -1698,6 +1756,21 @@
           saveState();
           render();
           if (vs.grade12 >= 10) fireConfetti();
+          if (state.studentName.trim()) {
+            sendResultToSheet({
+              trackTitle: `${SUBJECT_PREFIX} • Підсумкова робота (§ 2–9)`,
+              resultGroup: "ГР1–ГР3 (Підсумкова)",
+              attemptInfo: `Варіант ${vk}`,
+              attemptOrVariant: `Варіант ${vk}`,
+              rawScore: vs.rawScore,
+              maxScore: 24,
+              formativeBonus: 0,
+              grade12: vs.grade12,
+              reflection: vs.reflection || ""
+            });
+          } else {
+            showToast("Введіть прізвище та ім'я на головній сторінці й натисніть «Надіслати в таблицю».", "warn");
+          }
         });
       }
       const btnSumSend = document.getElementById("btnSumSend");
@@ -1708,6 +1781,8 @@
           const vs = state.summative.variants[vk];
           sendResultToSheet({
             trackTitle: `${SUBJECT_PREFIX} • Підсумкова робота (§ 2–9)`,
+            resultGroup: "ГР1–ГР3 (Підсумкова)",
+            attemptInfo: `Варіант ${vk}`,
             attemptOrVariant: `Варіант ${vk}`,
             rawScore: vs.rawScore,
             maxScore: 24,
