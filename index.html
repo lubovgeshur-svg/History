@@ -1,101 +1,287 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-skin="winter">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23312e81%27/%3E%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%237c3aed%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23d97706%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27url(%23g)%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2721%27%20fill%3D%27none%27%20stroke%3D%27%23fde68a%27%20stroke-width%3D%272.6%27/%3E%3Cpolygon%20points%3D%2732%2C13%2037%2C27%2051%2C32%2037%2C37%2032%2C51%2027%2C37%2013%2C32%2027%2C27%27%20fill%3D%27%23fbbf24%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%274.2%27%20fill%3D%27%231e1b4b%27/%3E%3C/svg%3E" />
-  <title>Історичні квести • І семестр (5–8 класи)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230f172a%27/%3E%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%230284c7%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23f59e0b%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27url(%23g)%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2720%27%20fill%3D%27none%27%20stroke%3D%27%23fde68a%27%20stroke-width%3D%272.5%27/%3E%3Cpolygon%20points%3D%2732%2C13%2037%2C27%2051%2C32%2037%2C37%2032%2C51%2027%2C37%2013%2C32%2027%2C27%27%20fill%3D%27%23fbbf24%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%274%27%20fill%3D%27%230f172a%27/%3E%3C/svg%3E" />
+  <title>Історичні квести • І семестр (5–11 класи)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg-page: radial-gradient(circle at 15% 10%, #172554 0%, #0f172a 48%, #091426 100%);
+      --header-bg: rgba(15, 23, 42, 0.78);
+      --header-border: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(226, 232, 240, 0.85);
+      --pill-bg: rgba(255, 255, 255, 0.10);
+      --pill-border: rgba(255, 255, 255, 0.20);
+      --pill-text: #e2e8f0;
+      --pill-active-bg: #f59e0b;
+      --pill-active-text: #0f172a;
+      --banner-bg: rgba(254, 243, 199, 0.12);
+      --banner-border: rgba(251, 191, 36, 0.35);
+      --banner-text: #fef3c7;
+      --tip-bg: rgba(30, 41, 59, 0.65);
+      --tip-border: rgba(148, 163, 184, 0.22);
+      --footer-bg: rgba(15, 23, 42, 0.72);
+      --footer-border: rgba(148, 163, 184, 0.15);
+      --garland-display: flex;
+    }
+
+    html[data-skin="pine"] {
+      --bg-page: radial-gradient(circle at 20% 10%, #064e3b 0%, #022c22 52%, #071b16 100%);
+      --header-bg: rgba(2, 44, 34, 0.82);
+      --header-border: rgba(251, 191, 36, 0.22);
+      --text-main: #fefce8;
+      --text-muted: #d1fae5;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-border: rgba(251, 191, 36, 0.32);
+      --pill-bg: rgba(255, 255, 255, 0.10);
+      --pill-border: rgba(251, 191, 36, 0.25);
+      --pill-text: #ecfdf5;
+      --pill-active-bg: #fbbf24;
+      --pill-active-text: #022c22;
+      --banner-bg: rgba(185, 28, 28, 0.24);
+      --banner-border: rgba(252, 165, 165, 0.38);
+      --banner-text: #fef2f2;
+      --tip-bg: rgba(6, 78, 59, 0.55);
+      --tip-border: rgba(251, 191, 36, 0.22);
+      --footer-bg: rgba(2, 44, 34, 0.78);
+      --footer-border: rgba(251, 191, 36, 0.18);
+      --garland-display: flex;
+    }
+
+    html[data-skin="classic"] {
+      --bg-page: radial-gradient(circle at top left, #eef2ff 0%, #fffbeb 48%, #ecfeff 100%);
+      --header-bg: rgba(255, 255, 255, 0.88);
+      --header-border: rgba(203, 213, 225, 0.8);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --pill-bg: #ffffff;
+      --pill-border: #cbd5e1;
+      --pill-text: #334155;
+      --pill-active-bg: #0f172a;
+      --pill-active-text: #ffffff;
+      --banner-bg: #fffbeb;
+      --banner-border: #fcd34d;
+      --banner-text: #78350f;
+      --tip-bg: rgba(255, 255, 255, 0.88);
+      --tip-border: #e2e8f0;
+      --footer-bg: rgba(255, 255, 255, 0.75);
+      --footer-border: #e2e8f0;
+      --garland-display: none;
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top left, #eef2ff 0%, #fffbeb 48%, #ecfeff 100%);
-      color: #0f172a;
+      background: var(--bg-page);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background 0.35s ease, color 0.25s ease;
     }
+
+    .portal-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--header-border);
+      backdrop-filter: blur(14px);
+    }
+
+    .garland-strip {
+      display: var(--garland-display);
+      justify-content: space-around;
+      align-items: center;
+      height: 14px;
+      overflow: hidden;
+      pointer-events: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bulb {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+    .bulb:nth-child(4n+1) { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 0.6s; }
+    .bulb:nth-child(4n+3) { background: #fb7185; box-shadow: 0 0 10px #fb7185; animation-delay: 1.2s; }
+    .bulb:nth-child(4n+4) { background: #34d399; box-shadow: 0 0 10px #34d399; animation-delay: 1.8s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .skin-btn, .filter-btn {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+      transition: all 0.18s ease;
+    }
+    .skin-btn:hover, .filter-btn:hover {
+      transform: translateY(-1px);
+    }
+    .skin-btn.active, .filter-btn.active {
+      background: var(--pill-active-bg);
+      border-color: transparent;
+      color: var(--pill-active-text);
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.28);
+    }
+
     .quest-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
     .quest-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.14);
+      transform: translateY(-5px);
+      box-shadow: 0 24px 40px -14px rgba(2, 6, 23, 0.38);
     }
     .quest-card:active {
       transform: translateY(-1px);
     }
+
+    .viber-banner {
+      background: var(--banner-bg);
+      border: 1px solid var(--banner-border);
+      color: var(--banner-text);
+      backdrop-filter: blur(8px);
+    }
+
+    .tip-box {
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      color: var(--text-muted);
+      backdrop-filter: blur(8px);
+    }
+
+    .portal-footer {
+      background: var(--footer-bg);
+      border-top: 1px solid var(--footer-border);
+      color: var(--text-muted);
+    }
+
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Gentle Snowfall Canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
   <!-- Header -->
-  <header class="bg-slate-900 text-white shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3">
+  <header class="portal-header sticky top-0 z-30">
+    <!-- Festive Garland (visible in Winter & Pine skins) -->
+    <div class="garland-strip" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-amber-500 to-teal-500 flex items-center justify-center shadow-inner shrink-0">
-          <i data-lucide="compass" class="w-6 h-6 text-white"></i>
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-500 to-amber-400 flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="compass" class="w-5 h-5 text-white"></i>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
             Історичні квести • І семестр
           </h1>
-          <p class="text-xs text-slate-300">
-            Обери свій клас і предмет, пройди місії та збережи або надішли результат учителю
+          <p class="text-[11px] sm:text-xs opacity-75">
+            Портал інтерактивних місій • 5–11 класи
           </p>
         </div>
       </div>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-amber-200">
-        <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
-        Дедлайн: 15 грудня
-      </span>
+
+      <!-- Skin Switcher & Snow Toggle -->
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Вибір новорічного скіна">
+        <button type="button" data-skin-choice="winter" class="skin-btn active px-2.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1">
+          <span>❄️</span><span class="hidden sm:inline">Зима</span>
+        </button>
+        <button type="button" data-skin-choice="pine" class="skin-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1">
+          <span>🎄</span><span class="hidden sm:inline">Ялинка</span>
+        </button>
+        <button type="button" data-skin-choice="classic" class="skin-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1">
+          <span>☀️</span><span class="hidden sm:inline">Світлий</span>
+        </button>
+        <button id="btnSnowToggle" type="button" class="skin-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1" title="Увімкнути або вимкнути сніг">
+          <i data-lucide="snowflake" class="w-3.5 h-3.5"></i>
+          <span id="snowLabel" class="hidden md:inline">Сніг: увімк.</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Main -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 sm:py-9 flex flex-col justify-center">
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-7 sm:py-9 flex flex-col">
+
+    <!-- Clean Hero -->
     <div class="text-center max-w-2xl mx-auto mb-6">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm mb-3">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
-        Історія та суспільство • 5–8 класи НУШ
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-3"
+           style="background: var(--pill-bg); border: 1px solid var(--pill-border); color: var(--pill-text);">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+        Зимова сесія • Історія та суспільство (5–11 класи)
       </div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+      <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
         Обери свій клас і предмет
       </h2>
-      <p class="text-sm sm:text-base text-slate-600">
-        Натисни на потрібну картку, введи прізвище та ім’я, пройди місії й обов’язково підтверди результат учителю.
+      <p class="text-sm sm:text-base opacity-80">
+        Натисни на свій клас нижче, пройди місії та підтверди результат учителю.
       </p>
     </div>
 
-    <!-- Mandatory Viber / Screenshot Banner -->
-    <div class="mb-7 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border-2 border-amber-300 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-start gap-3 text-xs sm:text-sm text-amber-950 leading-relaxed">
-        <span class="text-xl shrink-0">📸</span>
-        <p>
-          <strong class="font-extrabold text-amber-900">ОБОВ’ЯЗКОВО для всіх учнів!</strong>
-          Після завершення місії <strong>зроби скріншот екрана з оцінкою</strong> або скопіюй текстовий звіт і <strong>надішли його вчителю у Viber</strong> (навіть якщо результат уже надіслано в таблицю).
-        </p>
-      </div>
-
+    <!-- Quick Grade Filter (Simpler UX on Mobile & Desktop) -->
+    <div class="flex flex-wrap items-center justify-center gap-2 mb-6" role="tablist" aria-label="Фільтр за класом">
+      <button type="button" data-grade="all" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">Усі класи</button>
+      <button type="button" data-grade="5" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">5 клас</button>
+      <button type="button" data-grade="6" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">6 клас</button>
+      <button type="button" data-grade="7" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">7 клас</button>
+      <button type="button" data-grade="8" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">8 клас</button>
+      <button type="button" data-grade="9" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">9 клас</button>
+      <button type="button" data-grade="10" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">10 клас</button>
+      <button type="button" data-grade="11" class="filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">11 клас</button>
     </div>
 
-    <!-- Class & Subject Cards Grid (3x2 balanced) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <!-- Compact Viber / Screenshot Reminder -->
+    <div class="viber-banner mb-7 rounded-2xl px-4 py-3 flex items-center gap-3 text-xs sm:text-sm leading-relaxed">
+      <span class="text-lg shrink-0">📸</span>
+      <p>
+        <strong>Обов’язково після завершення:</strong> зроби скріншот оцінки або скопіюй текстовий звіт і надішли його вчителю у Viber (навіть якщо результат уже надіслано в таблицю).
+      </p>
+    </div>
+
+    <!-- Class & Subject Cards Grid (3x3 balanced) -->
+    <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
       <!-- 5 Grade Card: DIS -->
-      <a href="./5klas.html"
-         class="quest-card group flex flex-col bg-white rounded-3xl border-2 border-indigo-100 hover:border-indigo-400 p-5 shadow-md relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500"></div>
-
+      <a href="./5klas.html" data-card-grade="5"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500"></div>
         <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shrink-0">
-            <i data-lucide="clock-4" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="clock-4" class="w-5 h-5"></i>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-100">
             5 клас • § 1–7
           </span>
         </div>
-
-        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-1">
           Досліджуємо історію і суспільство
         </div>
         <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-indigo-700 transition">
@@ -104,7 +290,6 @@
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
           Лінія часу, історичні джерела та історія України. 3 поточні місії (ГР1–ГР3) + фінальний квест.
         </p>
-
         <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 group-hover:from-indigo-700 group-hover:to-violet-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
           <span>5 клас • ДІС</span>
           <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
@@ -112,20 +297,18 @@
       </a>
 
       <!-- 6 Grade Card: DIS -->
-      <a href="./6klas_dis_kvest.html"
-         class="quest-card group flex flex-col bg-white rounded-3xl border-2 border-amber-100 hover:border-amber-400 p-5 shadow-md relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-500 via-orange-500 to-teal-500"></div>
-
+      <a href="./6klas_dis_kvest.html" data-card-grade="6"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-teal-500"></div>
         <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
-            <i data-lucide="pyramid" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="pyramid" class="w-5 h-5"></i>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
             6 клас • § 1–9
           </span>
         </div>
-
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1">
           Досліджуємо історію і суспільство
         </div>
         <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-amber-700 transition">
@@ -134,7 +317,6 @@
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
           Первісне суспільство, Трипілля та Стародавній Єгипет. 3 поточні місії (ГР1–ГР3) + фінальний квест.
         </p>
-
         <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-teal-600 group-hover:from-amber-600 group-hover:to-teal-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
           <span>6 клас • ДІС</span>
           <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
@@ -142,20 +324,18 @@
       </a>
 
       <!-- 7 Grade Card: History of Ukraine -->
-      <a href="./7klas_istoriya_kvest.html"
-         class="quest-card group flex flex-col bg-white rounded-3xl border-2 border-rose-100 hover:border-rose-400 p-5 shadow-md relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-rose-800 via-red-700 to-amber-600"></div>
-
+      <a href="./7klas_istoriya_kvest.html" data-card-grade="7"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rose-800 via-red-700 to-amber-600"></div>
         <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-800 to-amber-700 text-white flex items-center justify-center shadow-md shrink-0">
-            <i data-lucide="shield" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-800 to-amber-700 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="shield" class="w-5 h-5"></i>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold border border-rose-200">
             7 клас • Вступ, § 1–6
           </span>
         </div>
-
-        <div class="text-xs font-bold uppercase tracking-wider text-rose-700 mb-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-rose-700 mb-1">
           Історія України
         </div>
         <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-rose-800 transition">
@@ -164,7 +344,6 @@
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
           Східні слов’яни, перші київські князі та Володимир Великий. 3 поточні місії (ГР1–ГР3) + фінальний квест.
         </p>
-
         <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-800 via-red-700 to-amber-700 group-hover:from-rose-900 group-hover:to-amber-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
           <span>7 клас • Історія України</span>
           <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
@@ -172,20 +351,18 @@
       </a>
 
       <!-- 7 Grade Card: World History -->
-      <a href="./7klas_vsesvitnya_kvest.html"
-         class="quest-card group flex flex-col bg-white rounded-3xl border-2 border-purple-100 hover:border-purple-400 p-5 shadow-md relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-purple-700 via-violet-600 to-teal-500"></div>
-
+      <a href="./7klas_vsesvitnya_kvest.html" data-card-grade="7"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-purple-700 via-violet-600 to-teal-500"></div>
         <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-700 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
-            <i data-lucide="globe-2" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-700 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="globe-2" class="w-5 h-5"></i>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold border border-purple-200">
             7 клас • § 1–7
           </span>
         </div>
-
-        <div class="text-xs font-bold uppercase tracking-wider text-purple-700 mb-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-purple-700 mb-1">
           Всесвітня історія
         </div>
         <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-purple-800 transition">
@@ -194,7 +371,6 @@
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
           Велике переселення народів, франки, Візантія, Арабський світ і природа. 3 місії (ГР1–ГР3) + фінальний квест.
         </p>
-
         <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-700 via-violet-700 to-teal-600 group-hover:from-purple-800 group-hover:to-teal-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
           <span>7 клас • Всесвітня історія</span>
           <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
@@ -202,20 +378,18 @@
       </a>
 
       <!-- 8 Grade Card: History of Ukraine -->
-      <a href="./8klas_istoriya_kvest.html"
-         class="quest-card group flex flex-col bg-white rounded-3xl border-2 border-emerald-100 hover:border-emerald-400 p-5 shadow-md relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-700 via-teal-600 to-red-700"></div>
-
+      <a href="./8klas_istoriya_kvest.html" data-card-grade="8"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-700 via-teal-600 to-red-700"></div>
         <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-700 to-red-700 text-white flex items-center justify-center shadow-md shrink-0">
-            <i data-lucide="swords" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-700 to-red-700 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="swords" class="w-5 h-5"></i>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
             8 клас • § 1–12
           </span>
         </div>
-
-        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">
           Історія України
         </div>
         <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-emerald-800 transition">
@@ -224,7 +398,6 @@
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
           Люблінська й Берестейська унії, Литовські статути, культура XVI–XVII ст., Січ і повстання. 3 місії + фінал.
         </p>
-
         <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-700 via-teal-700 to-red-700 group-hover:from-emerald-800 group-hover:to-red-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
           <span>8 клас • Історія України</span>
           <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
@@ -232,20 +405,18 @@
       </a>
 
       <!-- 8 Grade Card: World History -->
-      <a href="./8klas_vsesvitnya_kvest.html"
-         class="quest-card group flex flex-col bg-white rounded-3xl border-2 border-cyan-100 hover:border-cyan-500 p-5 shadow-md relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-cyan-800 via-teal-600 to-amber-600"></div>
-
+      <a href="./8klas_vsesvitnya_kvest.html" data-card-grade="8"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cyan-800 via-teal-600 to-amber-600"></div>
         <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-800 to-amber-700 text-white flex items-center justify-center shadow-md shrink-0">
-            <i data-lucide="compass" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-800 to-amber-700 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="compass" class="w-5 h-5"></i>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-900 text-xs font-bold border border-cyan-200">
             8 клас • Вступ, § 1–10
           </span>
         </div>
-
-        <div class="text-xs font-bold uppercase tracking-wider text-cyan-800 mb-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-800 mb-1">
           Всесвітня історія
         </div>
         <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-cyan-800 transition">
@@ -254,7 +425,6 @@
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
           Доколумбова Америка, ВГВ, Відродження, Реформація, бароко, абсолютизм Франції та Нідерланди. 3 місії + фінал.
         </p>
-
         <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-800 via-teal-700 to-amber-700 group-hover:from-cyan-900 group-hover:to-amber-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
           <span>8 клас • Всесвітня історія</span>
           <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
@@ -262,20 +432,18 @@
       </a>
 
       <!-- 9 Grade Card: History of Ukraine -->
-      <a href="./9klas_istoriya_ukrainy_kvest.html"
-         class="quest-card group flex flex-col bg-white rounded-3xl border-2 border-indigo-100 hover:border-indigo-500 p-5 shadow-md relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-indigo-900 via-rose-800 to-amber-600"></div>
-
+      <a href="./9klas_istoriya_ukrainy_kvest.html" data-card-grade="9"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-900 via-rose-800 to-amber-600"></div>
         <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-900 to-rose-800 text-white flex items-center justify-center shadow-md shrink-0">
-            <i data-lucide="landmark" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-900 to-rose-800 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5"></i>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-900 text-xs font-bold border border-indigo-200">
             9 клас • § 1–12
           </span>
         </div>
-
-        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-800 mb-1">
           Історія України • НУШ
         </div>
         <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-indigo-900 transition">
@@ -284,7 +452,6 @@
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
           Українські землі у складі двох імперій, модернізація, Кирило-Мефодіївське братство, «Руська трійця», «Весна народів» 1848–1849 рр.
         </p>
-
         <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-900 via-rose-800 to-amber-700 group-hover:from-indigo-950 group-hover:to-amber-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
           <span>9 клас • Історія України</span>
           <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
@@ -292,20 +459,18 @@
       </a>
 
       <!-- 9 Grade Card: World History -->
-      <a href="./9klas_vsesvitnya_kvest.html"
-         class="quest-card group flex flex-col bg-white rounded-3xl border-2 border-emerald-100 hover:border-emerald-500 p-5 shadow-md relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-900 via-teal-700 to-amber-600"></div>
-
+      <a href="./9klas_vsesvitnya_kvest.html" data-card-grade="9"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-900 via-teal-700 to-amber-600"></div>
         <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-900 to-amber-700 text-white flex items-center justify-center shadow-md shrink-0">
-            <i data-lucide="globe-2" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-900 to-amber-700 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="globe-2" class="w-5 h-5"></i>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 text-xs font-bold border border-emerald-200">
             9 клас • Вступ, § 1–8
           </span>
         </div>
-
-        <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 mb-1">
           Всесвітня історія • НУШ
         </div>
         <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-emerald-900 transition">
@@ -314,37 +479,271 @@
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
           Французька революція, Наполеон, індустріальна революція, Британія, Франція, «Весна народів» та об’єднання Італії. 5 варіантів.
         </p>
-
         <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-900 via-teal-700 to-amber-700 group-hover:from-emerald-950 group-hover:to-amber-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
           <span>9 клас • Всесвітня історія</span>
           <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
         </div>
       </a>
 
+      <!-- 10 Grade Card: History of Ukraine -->
+      <a href="./iu_10_sem1_kvest.html" data-card-grade="10"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-700 via-sky-500 to-amber-400"></div>
+        <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-800 to-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-900 text-xs font-bold border border-blue-200">
+            10 клас • § 2–9
+          </span>
+        </div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">
+          Історія України • Стандарт
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-blue-800 transition">
+          Перша світова і початок революції
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+          Україна в Першій світовій війні, Центральна Рада, 4 Універсали, проголошення УНР, війна з більшовиками та Крим 1917 р. 5 варіантів.
+        </p>
+        <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-800 via-blue-700 to-amber-500 group-hover:from-blue-900 group-hover:to-amber-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <span>10 клас • Історія України</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+        </div>
+      </a>
 
+      <!-- 10 Grade Card: World History -->
+      <a href="./vi_10_sem1_kvest.html" data-card-grade="10"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-slate-900 via-teal-700 to-amber-500"></div>
+        <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 to-teal-700 text-amber-300 flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="globe-2" class="w-5 h-5"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-900 text-xs font-bold border border-teal-200">
+            10 клас • § 2–8
+          </span>
+        </div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-teal-800 mb-1">
+          Всесвітня історія • Стандарт
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-teal-800 transition">
+          Перша світова і повоєнний світ
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+          Перша світова війна, Паризька й Вашингтонська конференції, міжнародні відносини 1920-х та США. 5 варіантів.
+        </p>
+        <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-slate-900 via-teal-700 to-amber-600 group-hover:from-slate-950 group-hover:to-amber-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <span>10 клас • Всесвітня історія</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+        </div>
+      </a>
+
+
+      <!-- 11 Grade Card: History of Ukraine -->
+      <a href="./iu_11_sem1_kvest.html" data-card-grade="11"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-fuchsia-900 via-rose-700 to-amber-500"></div>
+        <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-fuchsia-900 to-rose-700 text-amber-300 flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-900 text-xs font-bold border border-rose-200">
+            11 клас • § 2–13
+          </span>
+        </div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-rose-800 mb-1">
+          Історія України • Стандарт
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-rose-800 transition">
+          Повоєнна відбудова і «відлига»
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+          УРСР в ООН, кордони, голод 1946–1947 рр., депортації, радянізація, десталінізація, Крим і кримські татари. 5 варіантів.
+        </p>
+        <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-fuchsia-900 via-rose-800 to-amber-600 group-hover:from-fuchsia-950 group-hover:to-amber-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <span>11 клас • Історія України</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+        </div>
+      </a>
+
+      <!-- 11 Grade Card: World History -->
+      <a href="./vi_11_sem1_kvest.html" data-card-grade="11"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-slate-900 via-indigo-800 to-amber-500"></div>
+        <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-800 text-amber-300 flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="globe-2" class="w-5 h-5"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-900 text-xs font-bold border border-indigo-200">
+            11 клас • § 1–7
+          </span>
+        </div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-800 mb-1">
+          Всесвітня історія • Стандарт
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-indigo-800 transition">
+          Повоєнний світ і Захід
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+          Ялтинсько-Потсдамська система, «холодна війна», НТР, постіндустріальне суспільство, США, Німеччина, Італія, Франція. 5 варіантів.
+        </p>
+        <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-800 to-amber-600 group-hover:from-slate-950 group-hover:to-amber-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <span>11 клас • Всесвітня історія</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+        </div>
+      </a>
 
     </div>
 
     <!-- Tip Box -->
-    <div class="mt-7 bg-white/85 border border-slate-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-slate-600 shadow-sm">
-      <i data-lucide="info" class="w-5 h-5 text-indigo-500 shrink-0 mt-0.5"></i>
+    <div class="tip-box mt-7 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm shadow-sm">
+      <i data-lucide="info" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
       <p>
-        <strong class="text-slate-800">Підказка для учнів:</strong> у Місіях 1 і 2 є <strong>2 спроби</strong> — після першої спроби ти отримаєш підказки за параграфами й зможеш покращити оцінку, отримавши <strong>+1 формувальний бонус</strong>.
+        <strong style="color: var(--text-main);">Підказка для учнів:</strong> у Місіях 1 і 2 є <strong>2 спроби</strong> — після першої спроби ти отримаєш підказки за параграфами й зможеш покращити оцінку, отримавши <strong>+1 формувальний бонус</strong>.
       </p>
     </div>
   </main>
 
   <!-- Footer -->
-  <footer class="py-4 text-center text-xs text-slate-500 border-t border-slate-200/70 bg-white/60">
+  <footer class="portal-footer relative z-10 py-4 text-center text-xs">
     <div class="max-w-6xl mx-auto px-4">
-      Інтерактивний портал квестів • 5–9 класи • Звіт у Google Таблицю або скріншот / текстовий звіт у Viber вчителю
+      Інтерактивний портал квестів • 5–11 класи • Звіт у Google Таблицю або скріншот / текстовий звіт у Viber вчителю
     </div>
   </footer>
 
   <script>
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
+    (function () {
+      const SKIN_KEY = 'kvest_portal_skin_v1';
+      const SNOW_KEY = 'kvest_portal_snow_v1';
+      const VALID_SKINS = ['winter', 'pine', 'classic'];
+
+      let currentSkin = 'winter';
+      let snowEnabled = true;
+      let animId = null;
+
+      try {
+        const savedSkin = localStorage.getItem(SKIN_KEY);
+        if (VALID_SKINS.includes(savedSkin)) currentSkin = savedSkin;
+        const savedSnow = localStorage.getItem(SNOW_KEY);
+        if (savedSnow === 'off') snowEnabled = false;
+      } catch (e) {}
+
+      const htmlEl = document.documentElement;
+      const skinBtns = Array.from(document.querySelectorAll('[data-skin-choice]'));
+      const filterBtns = Array.from(document.querySelectorAll('[data-grade]'));
+      const cards = Array.from(document.querySelectorAll('[data-card-grade]'));
+      const snowBtn = document.getElementById('btnSnowToggle');
+      const snowLabel = document.getElementById('snowLabel');
+      const canvas = document.getElementById('snowCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+
+      let flakes = [];
+      function resizeCanvas() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(70, Math.max(28, Math.floor(window.innerWidth / 22)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.4 + 1.0,
+          vy: Math.random() * 0.85 + 0.35,
+          vx: (Math.random() - 0.5) * 0.45,
+          a: Math.random() * 0.55 + 0.25
+        }));
+      }
+
+      function drawSnow() {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (!snowEnabled || currentSkin === 'classic') {
+          animId = null;
+          return;
+        }
+        ctx.fillStyle = currentSkin === 'pine' ? 'rgba(254, 249, 195, 0.82)' : 'rgba(255, 255, 255, 0.82)';
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          ctx.globalAlpha = f.a;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+          if (f.y > canvas.height + 6) {
+            f.y = -6;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 6) f.x = -6;
+          if (f.x < -6) f.x = canvas.width + 6;
+        }
+        ctx.globalAlpha = 1;
+        animId = window.requestAnimationFrame(drawSnow);
+      }
+
+      function syncSnow() {
+        if (animId) {
+          window.cancelAnimationFrame(animId);
+          animId = null;
+        }
+        const active = snowEnabled && currentSkin !== 'classic';
+        if (snowBtn) snowBtn.classList.toggle('active', active);
+        if (snowLabel) snowLabel.textContent = active ? 'Сніг: увімк.' : 'Сніг: вимк.';
+        if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (active) drawSnow();
+      }
+
+      function applySkin(skin) {
+        currentSkin = VALID_SKINS.includes(skin) ? skin : 'winter';
+        htmlEl.setAttribute('data-skin', currentSkin);
+        skinBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-skin-choice') === currentSkin);
+        });
+        try { localStorage.setItem(SKIN_KEY, currentSkin); } catch (e) {}
+        syncSnow();
+      }
+
+      function applyGradeFilter(grade) {
+        filterBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-grade') === grade);
+        });
+        cards.forEach((card) => {
+          const match = grade === 'all' || card.getAttribute('data-card-grade') === grade;
+          card.classList.toggle('hidden', !match);
+        });
+      }
+
+      skinBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applySkin(btn.getAttribute('data-skin-choice')));
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyGradeFilter(btn.getAttribute('data-grade')));
+      });
+
+      if (snowBtn) {
+        snowBtn.addEventListener('click', () => {
+          if (currentSkin === 'classic') {
+            snowEnabled = true;
+            try { localStorage.setItem(SNOW_KEY, 'on'); } catch (e) {}
+            applySkin('winter');
+            return;
+          }
+          snowEnabled = !snowEnabled;
+          try { localStorage.setItem(SNOW_KEY, snowEnabled ? 'on' : 'off'); } catch (e) {}
+          syncSnow();
+        });
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      applySkin(currentSkin);
+      applyGradeFilter('all');
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    })();
   </script>
 </body>
 </html>
