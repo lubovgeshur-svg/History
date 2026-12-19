@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="uk" data-skin="newyear">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Громадянська освіта • 10 клас | Аналітична лабораторія (Розділи 1–3)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14v36M18 24h28M18 24l-5 12a5 5 0 0 0 10 0l-5-12zm28 0l-5 12a5 5 0 0 0 10 0l-5-12zM24 50h16' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root, html[data-skin="classic"] {
+      --bg-page: linear-gradient(160deg, #f0fdfa 0%, #f8fafc 48%, #f0f9ff 100%);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --header-border: rgba(15, 118, 110, 0.16);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(15, 118, 110, 0.16);
+      --card-sub-bg: #f8fafc;
+      --hero-bg: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #0369a1 100%);
+      --btn-bg: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      --btn-shadow: rgba(15, 118, 110, 0.42);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-text: #0f766e;
+      --accent-pill-bg: #ccfbf1;
+      --accent-pill-text: #115e59;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+    }
+
+    html[data-skin="newyear"] {
+      --bg-page: linear-gradient(160deg, #eff6ff 0%, #f8fafc 45%, #fef2f2 100%);
+      --header-bg: rgba(255, 255, 255, 0.93);
+      --header-border: rgba(30, 64, 175, 0.16);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(30, 64, 175, 0.16);
+      --card-sub-bg: #f8fafc;
+      --hero-bg: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 48%, #b91c1c 100%);
+      --btn-bg: linear-gradient(135deg, #1d4ed8 0%, #b91c1c 100%);
+      --btn-shadow: rgba(29, 78, 216, 0.38);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-text: #1d4ed8;
+      --accent-pill-bg: #dbeafe;
+      --accent-pill-text: #1e3a8a;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+    }
+
+    html[data-skin="ethno"] {
+      --bg-page: linear-gradient(160deg, #fffbeb 0%, #fefce8 45%, #eff6ff 100%);
+      --header-bg: rgba(255, 253, 245, 0.94);
+      --header-border: rgba(180, 83, 9, 0.2);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-border: rgba(180, 83, 9, 0.2);
+      --card-sub-bg: #fffbeb;
+      --hero-bg: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 52%, #d97706 100%);
+      --btn-bg: linear-gradient(135deg, #1e40af 0%, #b45309 100%);
+      --btn-shadow: rgba(180, 83, 9, 0.35);
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --accent-text: #b45309;
+      --accent-pill-bg: #fef3c7;
+      --accent-pill-text: #92400e;
+      --input-bg: #ffffff;
+      --input-border: #d6d3d1;
+    }
+
+    html[data-skin="cyber"] {
+      --bg-page: linear-gradient(160deg, #090d1a 0%, #0f172a 50%, #17102a 100%);
+      --header-bg: rgba(15, 23, 42, 0.92);
+      --header-border: rgba(34, 211, 238, 0.25);
+      --card-bg: rgba(15, 23, 42, 0.88);
+      --card-border: rgba(56, 189, 248, 0.26);
+      --card-sub-bg: rgba(30, 41, 59, 0.85);
+      --hero-bg: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #0891b2 100%);
+      --btn-bg: linear-gradient(135deg, #06b6d4 0%, #7c3aed 100%);
+      --btn-shadow: rgba(6, 182, 212, 0.45);
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --accent-text: #22d3ee;
+      --accent-pill-bg: rgba(6, 182, 212, 0.2);
+      --accent-pill-text: #67e8f9;
+      --input-bg: #1e293b;
+      --input-border: #475569;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background 0.3s ease, color 0.25s ease;
+    }
+    .protected-zone {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .protected-zone input,
+    .protected-zone textarea,
+    .protected-zone select {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+    .theme-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--header-border);
+    }
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+      color: var(--text-main);
+    }
+    .hero-gradient {
+      background: var(--hero-bg);
+    }
+    .btn-primary {
+      background: var(--btn-bg);
+      color: #ffffff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px var(--btn-shadow);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      transform: none;
+      cursor: not-allowed;
+    }
+    .theme-input {
+      background: var(--input-bg);
+      border-color: var(--input-border);
+      color: var(--text-main);
+    }
+    .theme-subcard {
+      background: var(--card-sub-bg);
+      border-color: var(--card-border);
+    }
+    .theme-muted { color: var(--text-muted); }
+    .theme-accent { color: var(--accent-text); }
+
+    html[data-skin="cyber"] .text-slate-900,
+    html[data-skin="cyber"] .text-slate-800 { color: #f8fafc !important; }
+    html[data-skin="cyber"] .text-slate-700,
+    html[data-skin="cyber"] .text-slate-600 { color: #cbd5e1 !important; }
+    html[data-skin="cyber"] .text-slate-500 { color: #94a3b8 !important; }
+    html[data-skin="cyber"] .bg-white { background-color: #1e293b !important; color: #f1f5f9 !important; }
+    html[data-skin="cyber"] .bg-slate-50,
+    html[data-skin="cyber"] .bg-slate-100 { background-color: rgba(30, 41, 59, 0.9) !important; }
+    html[data-skin="cyber"] .border-slate-200,
+    html[data-skin="cyber"] .border-slate-300 { border-color: rgba(71, 85, 105, 0.75) !important; }
+    html[data-skin="cyber"] .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.55) !important; color: #d1fae5 !important; }
+    html[data-skin="cyber"] .text-emerald-950,
+    html[data-skin="cyber"] .text-emerald-800 { color: #a7f3d0 !important; }
+    html[data-skin="cyber"] .bg-rose-50 { background-color: rgba(136, 19, 55, 0.5) !important; color: #ffe4e6 !important; }
+    html[data-skin="cyber"] .text-rose-900,
+    html[data-skin="cyber"] .text-rose-800 { color: #fecdd3 !important; }
+    html[data-skin="cyber"] .bg-teal-50,
+    html[data-skin="cyber"] .bg-sky-50,
+    html[data-skin="cyber"] .bg-indigo-50,
+    html[data-skin="cyber"] .bg-amber-50 { background-color: rgba(30, 41, 59, 0.92) !important; }
+    html[data-skin="cyber"] .text-teal-950,
+    html[data-skin="cyber"] .text-teal-900,
+    html[data-skin="cyber"] .text-sky-950,
+    html[data-skin="cyber"] .text-indigo-950,
+    html[data-skin="cyber"] .text-amber-950,
+    html[data-skin="cyber"] .text-amber-900 { color: #e2e8f0 !important; }
+
+    #snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+      display: none;
+    }
+    html[data-skin="newyear"] #snow-layer { display: block; }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(147, 197, 253, 0.65);
+      animation: snowfall linear infinite;
+      user-select: none;
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0.75; }
+      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); opacity: 0.55; }
+      100% { transform: translateY(105vh) translateX(-12px) rotate(360deg); opacity: 0; }
+    }
+
+    .mascot-float { animation: mascotFloat 3.4s ease-in-out infinite; }
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .mascot-pop { animation: mascotPop 0.35s ease; }
+    @keyframes mascotPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.1) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      .no-print, #snow-layer, #split-screen-overlay { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .glass-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Subtle Snow Layer -->
+  <div id="snow-layer" aria-hidden="true"></div>
+
+  <!-- Split-Screen Anti-Cheat Blur Overlay -->
+  <div id="split-screen-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-xl p-6 text-center text-white no-print">
+    <div class="max-w-md rounded-3xl border border-amber-400/50 bg-slate-900/95 p-6 shadow-2xl">
+      <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-300">
+        <i data-lucide="shield-alert" class="w-8 h-8"></i>
+      </div>
+      <h2 class="text-xl font-extrabold mb-2">Виявлено розділення екрана</h2>
+      <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+        Під час виконання завдань режим розділеного екрана вимкнено. Поверніть вікно браузера на повний екран, щоб продовжити роботу. Цю подію зафіксовано у звіті вчителя.
+      </p>
+      <button id="btn-recheck-fullscreen" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+        Я повернув(ла) повний екран
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 theme-header backdrop-blur no-print">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <button id="btn-home" type="button" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-xl hero-gradient flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+          <i data-lucide="scale" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-sm font-extrabold tracking-tight leading-tight">Громадянська освіта • 10 клас</div>
+          <div class="text-xs theme-accent font-semibold">Лабораторія Лекса • Антисписування 2.0</div>
+        </div>
+      </button>
+
+      <!-- Skin Switcher -->
+      <div class="flex items-center gap-1 p-1 rounded-xl border border-slate-200/80 bg-slate-100/80" role="group" aria-label="Вибір скіна">
+        <button type="button" data-skin-btn="newyear" title="Новорічний скін" class="skin-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">❄️ Зима</button>
+        <button type="button" data-skin-btn="classic" title="Класична лабораторія" class="skin-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">🎓 Класика</button>
+        <button type="button" data-skin-btn="cyber" title="Кібер-демократія (Темна)" class="skin-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">⚡ Кібер</button>
+        <button type="button" data-skin-btn="ethno" title="Український етно-скін" class="skin-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">🌾 Етно</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="header-student-pill" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border" style="background: var(--accent-pill-bg); color: var(--accent-pill-text); border-color: var(--card-border);">
+          <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+          <span id="header-student-name">Учень</span>
+        </span>
+        <button id="btn-print" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">PDF</span>
+        </button>
+        <button id="btn-teacher" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Учитель</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main id="app-root" class="max-w-5xl mx-auto px-4 py-6 pb-16 relative z-10"></main>
+
+  <!-- Teacher PIN Modal -->
+  <div id="teacher-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 no-print">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold">Режим учителя</h3>
+        </div>
+        <button id="btn-close-pin" type="button" class="p-1.5 rounded-lg hover:bg-slate-200/50 theme-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-sm theme-muted mb-4">Введіть PIN-код учителя, щоб відкрити ключі відповідей до всіх модулів, 5 варіантів підсумкової роботи та налаштування Google Таблиці.</p>
+      <input id="teacher-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="Введіть PIN-код" class="w-full px-4 py-2.5 rounded-xl border theme-input focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none text-center text-lg tracking-widest font-bold mb-2" />
+      <div id="teacher-pin-error" class="hidden text-xs font-semibold text-rose-600 mb-3 text-center">Невірний PIN-код. Спробуйте ще раз.</div>
+      <div class="flex gap-2 justify-end mt-4">
+        <button id="btn-cancel-pin" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Скасувати</button>
+        <button id="btn-submit-pin" type="button" class="px-5 py-2 rounded-xl btn-primary text-sm font-semibold">Увійти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <script>
+    const STORAGE_KEY = 'kvest_go_10_sem1_ac2_v1';
+    const TEACHER_PIN = '2026';
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbyVknwDfPIDuquyqkbHz103PGSBM93IEULX_d1i-W6X1Cew7nA7XbLndQuMpDQRFN9L3w/exec";
+    const SHEET_NAME = '10 клас — Громадянська освіта';
+    const APPS_SCRIPT_CODE = "function doPost(e) {\n  try {\n    var data = JSON.parse(e.postData.contents);\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var sheetName = data.sheetName || '10 клас — Громадянська освіта';\n    var sheet = ss.getSheetByName(sheetName);\n    if (!sheet) {\n      sheet = ss.insertSheet(sheetName);\n      sheet.appendRow([\n        'Дата і час', 'Прізвище та ім\\'я', 'Клас', 'Модуль / Робота',\n        'Варіант / Спроба', 'Сирі бали', 'Оцінка (1–12)', 'Коментар / Рефлексія'\n      ]);\n      sheet.getRange(1, 1, 1, 8).setFontWeight('bold').setBackground('#0f766e').setFontColor('#ffffff');\n    }\n    sheet.appendRow([\n      new Date(),\n      data.studentName || 'Без імені',\n      data.studentClass || '10 клас',\n      data.trackTitle || '',\n      data.attemptOrVariant || '',\n      data.rawScore || '',\n      data.grade12 || '',\n      data.details || ''\n    ]);\n    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() })).setMimeType(ContentService.MimeType.JSON);\n  }\n}";
+    const VAULT_BLOB = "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";
+    const VAULT_SALT = "LexCivic10_2026!";
+
+    const TRACK1_SETS = {"1": [{"id": "t1_s1_q1", "q": "Як називається усвідомлення людиною власної неповторності, а також відчуття приналежності до певних соціальних, культурних чи громадянських спільнот?", "options": ["Конформність", "Асиміляція", "Сегрегація", "Ідентичність"], "ref": "Тема 1.1", "hint": "Це базове поняття Розділу 1 поєднує відповіді на питання «Хто я?» і «До якої спільноти я належу?»."}, {"id": "t1_s1_q2", "q": "Який процес забезпечує засвоєння людиною соціальних норм, цінностей і ролей, необхідних для повноцінного життя в суспільстві?", "options": ["Соціалізація", "Дискримінація", "Поляризація", "Ескалація"], "ref": "Тема 1.2", "hint": "Цей процес поділяють на первинний (у сім'ї) та вторинний (у школі, колективі, медіа)."}, {"id": "t1_s1_q3", "q": "У піраміді потреб Абрахама Маслоу на найвищій сходинці розташована потреба в:", "options": ["Належності до групи", "Самореалізації (самоактуалізації)", "Фізіологічному виживанні", "Безпеці та захисті"], "ref": "Тема 1.3", "hint": "Ця вершинна потреба пов'язана з розкриттям власного потенціалу та життєвим покликанням."}, {"id": "t1_s1_q4", "q": "Що є моральним і правовим фундаментом усіх прав людини, незалежно від її статусу, походження чи заслуг?", "options": ["Політична лояльність", "Професійний авторитет", "Людська гідність", "Майновий ценз"], "ref": "Тема 2.1", "hint": "Згадайте назву Теми 2.1: саме ця внутрішня цінність кожної особистості породжує права людини."}, {"id": "t1_s1_q5", "q": "Який міжнародний документ, ухвалений Генеральною Асамблеєю ООН 10 грудня 1948 року, закріпив універсальний перелік прав людини?", "options": ["Велика хартія вольностей", "Конвенція ООН про права дитини", "Білль про права 1689 року", "Загальна декларація прав людини"], "ref": "Тема 2.2", "hint": "Саме на честь дати ухвалення цього документа 10 грудня щороку відзначають Міжнародний день прав людини."}, {"id": "t1_s1_q6", "q": "Хто насамперед несе юридичну відповідальність за дотримання, захист і забезпечення прав людини?", "options": ["Держава в особі її органів і посадових осіб", "Лише міжнародні благодійні фонди", "Виключно батьки та найближчі родичі", "Приватні комерційні корпорації"], "ref": "Тема 2.3", "hint": "Права людини діють у вертикальній площині «людина — держава»."}, {"id": "t1_s1_q7", "q": "Згідно з Конвенцією ООН про права дитини (1989 р.), дитиною вважається кожна людська істота до досягнення:", "options": ["21-річного віку", "18-річного віку", "14-річного віку", "16-річного віку"], "ref": "Тема 2.4", "hint": "За загальним правилом це вік повноліття, якщо за законом країни повноліття не настає раніше."}, {"id": "t1_s1_q8", "q": "До якого міжнародного судового органу громадянин України може звернутися після вичерпання всіх національних засобів захисту своїх прав?", "options": ["Служби у справах дітей", "Міського виконавчого комітету", "Європейського суду з прав людини (ЄСПЛ)", "Конституційного Суду України"], "ref": "Тема 2.5", "hint": "Цей суд розташований у Страсбурзі й розглядає скарги на порушення Європейської конвенції з прав людини."}, {"id": "t1_s1_q9", "q": "Як називається спрощене, схематизоване та зазвичай некритично засвоєне уявлення про певну групу людей?", "options": ["Толерантність", "Інклюзія", "Медіація", "Стереотип"], "ref": "Тема 3.2", "hint": "Це перша ланка в ланцюжку «... → упередження → дискримінація»."}, {"id": "t1_s1_q10", "q": "Як називається добровільний і конфіденційний спосіб вирішення конфлікту за участю нейтрального посередника, який допомагає сторонам самим дійти згоди?", "options": ["Медіація", "Суперництво", "Уникнення", "Арбітражний примус"], "ref": "Тема 3.4", "hint": "На відміну від судді, посередник у цьому процесі не виносить рішення замість сторін."}], "2": [{"id": "t1_s2_q1", "q": "Що з переліченого належить до агентів ПЕРВИННОЇ соціалізації дитини?", "options": ["Професійні спілки та корпорації", "Міжнародні правозахисні суди", "Сім'я та найближче родинне оточення", "Політичні партії та парламент"], "ref": "Тема 1.2", "hint": "Первинна соціалізація відбувається в ранньому дитинстві в найближчому емоційному колі."}, {"id": "t1_s2_q2", "q": "Який тип ідентичності відображає усвідомлення людиною свого правового та політичного зв'язку з державою, готовність брати участь у житті громади?", "options": ["Вікова ідентичність", "Професійна ідентичність", "Сімейна ідентичність", "Громадянська ідентичність"], "ref": "Тема 1.1", "hint": "Ця ідентичність об'єднує людей різних етносів і віросповідань навколо спільних цінностей держави."}, {"id": "t1_s2_q3", "q": "Які права належать до ПЕРШОГО покоління прав людини?", "options": ["Громадянські та політичні (право на життя, свобода слова, виборче право)", "Соціально-економічні (право на працю, відпочинок, соціальний захист)", "Колективні права солідарності (право на мир, безпечне довкілля)", "Цифрові та біоетичні права (захист геному, право на інтернет)"], "ref": "Тема 2.2", "hint": "Перше покоління сформувалося в епоху Просвітництва й буржуазних революцій XVII–XVIII ст. як захист свободи особи від свавілля влади."}, {"id": "t1_s2_q4", "q": "Яка властивість прав людини означає, що жодна людина не може бути позбавлена своїх базових прав або добровільно продати себе в рабство?", "options": ["Умовність", "Невідчужуваність", "Тимчасовість", "Вибірковість"], "ref": "Тема 2.1", "hint": "Права належать людині від народження й не можуть бути «відібрані» державою чи іншою особою."}, {"id": "t1_s2_q5", "q": "Як називається посадова особа в Україні, яка здійснює парламентський контроль за додержанням конституційних прав і свобод людини (Омбудсмен)?", "options": ["Міністр фінансів України", "Секретар міської ради", "Уповноважений Верховної Ради України з прав людини", "Голова Національного банку України"], "ref": "Тема 2.5", "hint": "До цього незалежного органу може звернутися кожен громадянин, зокрема й дитина."}, {"id": "t1_s2_q6", "q": "Який єдиний короткий номер Національної дитячої гарячої лінії в Україні діє безкоштовно та конфіденційно?", "options": ["104", "109", "911", "116 111"], "ref": "Тема 2.6", "hint": "Це єдиний європейський гармонізований номер підтримки дітей, який працює і в Україні (також 0 800 500 225)."}, {"id": "t1_s2_q7", "q": "Яка політика в полікультурному суспільстві передбачає повагу до культурного різноманіття та рівноправну взаємодію різних спільнот без втрати їхньої самобутності?", "options": ["Інтеграція та мультикультуралізм", "Примусова асиміляція", "Сегрегація", "Ксенофобія"], "ref": "Тема 3.1", "hint": "На відміну від асиміляції, ця модель не вимагає від меншин відмовитися від своєї культури."}, {"id": "t1_s2_q8", "q": "Чим дискримінація принципово відрізняється від стереотипу та упередження?", "options": ["Це законна перевірка знань під час іспиту", "Це конкретна дія або бездіяльність, що обмежує права людини за певною ознакою", "Це лише внутрішня думка, яка ніяк не проявляється назовні", "Це позитивна традиція гостинності в громаді"], "ref": "Тема 3.2", "hint": "Стереотип — це думка, упередження — емоція/ставлення, а дискримінація — уже вчинок."}, {"id": "t1_s2_q9", "q": "Яка стратегія поведінки в конфлікті (за моделлю К. Томаса — Р. Кілменна) спрямована на пошук рішення, що максимально задовольняє інтереси ОБОХ сторін (win-win)?", "options": ["Уникнення", "Пристосування", "Співпраця", "Суперництво"], "ref": "Тема 3.4", "hint": "Вона поєднує високу наполегливість у відстоюванні власних інтересів і високу готовність враховувати інтереси іншої сторони."}, {"id": "t1_s2_q10", "q": "Як називається подія або дія, що стає безпосереднім поштовхом до переходу прихованого (латентного) конфлікту у відкриту фазу?", "options": ["Медіація", "Компроміс", "Ресоціалізація", "Інцидент"], "ref": "Тема 3.3", "hint": "Це «іскра», після якої протиріччя перестає бути прихованим і переходить у відкрите зіткнення."}]};
+    const TRACK2_SETS = {"1": [{"id": "t2_s1_1", "text": "Ідентичність людини є багатовимірною і може змінюватися та доповнюватися впродовж усього життя.", "fixes": ["Ідентичність формується один раз у 10 років і ніколи не змінюється.", "Людина може мати лише одну ідентичність — громадянську.", "Ідентичність визначається виключно записом у паспорті."], "ref": "Тема 1.1"}, {"id": "t2_s1_2", "text": "Процес соціалізації завершується одразу після закінчення школи, оскільки доросла людина вже не засвоює нових соціальних ролей.", "fixes": ["Соціалізація триває впродовж усього життя людини, адже вона постійно опановує нові ролі та адаптується до змін.", "Соціалізація завершується ще в дошкільному віці в межах сім'ї.", "Соціалізація відбувається лише у тих, хто переїжджає в іншу країну."], "ref": "Тема 1.2"}, {"id": "t2_s1_3", "text": "Загальну декларацію прав людини було ухвалено Генеральною Асамблеєю ООН 10 грудня 1948 року.", "fixes": ["Документ ухвалила Ліга Націй у 1919 році.", "Документ ухвалила Рада Європи у 1996 році.", "Документ підписали в Англії у 1215 році."], "ref": "Тема 2.2"}, {"id": "t2_s1_4", "text": "Права людини потрібно «заслужити» зразковою поведінкою — якщо особа вчинила правопорушення, держава має право застосовувати до неї катування.", "fixes": ["Права людини надаються лише після досягнення 18 років і сплати податків.", "Права людини є невід'ємними від народження, а заборона катувань є абсолютним правом, яке не може обмежуватися за жодних обставин.", "Катування дозволені лише за рішенням місцевої громади."], "ref": "Тема 2.1, 2.3"}, {"id": "t2_s1_5", "text": "Конвенція ООН про права дитини 1989 року є обов'язковим міжнародним договором для держав, які її ратифікували, зокрема й для України.", "fixes": ["Конвенція має лише рекомендаційний характер і не створює обов'язків для держав.", "Україна досі не ратифікувала Конвенцію ООН про права дитини.", "Конвенція поширюється лише на дітей віком до 14 років."], "ref": "Тема 2.4"}, {"id": "t2_s1_6", "text": "Якщо однокласник вкрав у тебе телефон на перерві — це класичне «порушення прав людини», тому потрібно негайно подавати скаргу напряму до Європейського суду з прав людини.", "fixes": ["Крадіжка телефону є порушенням прав людини лише в тому разі, якщо телефон коштує понад 10 тисяч гривень.", "У разі крадіжки потрібно звертатися виключно до Конституційного Суду України.", "Крадіжка між приватними особами є злочином (правопорушенням), який розслідує поліція; до ЄСПЛ звертаються проти держави лише після вичерпання національних засобів захисту."], "ref": "Тема 2.5"}, {"id": "t2_s1_7", "text": "Толерантність у полікультурному суспільстві означає повагу до права іншої людини бути інакшою, але не означає потурання насильству чи порушенню прав.", "fixes": ["Толерантність зобов'язує схвалювати будь-які вчинки, навіть протиправні.", "Толерантність вимагає відмовитися від власної культури й переконань.", "Толерантність застосовується лише в міжнародній дипломатії."], "ref": "Тема 3.1"}, {"id": "t2_s1_8", "text": "Будь-який конфлікт має виключно руйнівні наслідки, тому найкращою стратегією завжди є повне замовчування проблеми.", "fixes": ["Конфлікт може виконувати конструктивну функцію — виявляти приховані проблеми та стимулювати розвиток, якщо вирішувати його шляхом діалогу й співпраці.", "Найкращою стратегією в будь-якому конфлікті завжди є жорстке суперництво до перемоги.", "Конфлікти виникають лише через нестачу виховання і ніколи не стосуються реальних інтересів."], "ref": "Тема 3.3, 3.4"}], "2": [{"id": "t2_s2_1", "text": "Ціннісні орієнтири допомагають людині розставляти пріоритети та ухвалювати відповідальні рішення у складних життєвих ситуаціях.", "fixes": ["Ціннісні орієнтири не впливають на поведінку людини, адже рішення завжди випадкові.", "Цінності всіх людей у суспільстві мають бути абсолютно однаковими.", "Ціннісні орієнтири формуються лише після отримання першої зарплати."], "ref": "Тема 1.3"}, {"id": "t2_s2_2", "text": "Право на освіту, право на працю та право на соціальний захист належать до ПЕРШОГО покоління прав людини.", "fixes": ["Ці соціально-економічні права належать до другого покоління прав людини, яке сформувалося у XIX–XX століттях.", "Ці права взагалі не входять до системи міжнародних прав людини.", "Ці права належать до третього покоління — колективних прав солідарності."], "ref": "Тема 2.2"}, {"id": "t2_s2_3", "text": "Негативні зобов'язання держави у сфері прав людини полягають у тому, щоб утримуватися від незаконного втручання у свободу особи (наприклад, не цензурувати ЗМІ).", "fixes": ["Негативні зобов'язання означають право держави порушувати права громадян у разі кризи.", "Держава має лише позитивні зобов'язання і не зобов'язана утримуватися від втручання.", "Негативні зобов'язання стосуються лише приватних підприємств."], "ref": "Тема 2.3"}, {"id": "t2_s2_4", "text": "У школі учень не має права висловлювати свою думку щодо питань, які стосуються його життя, доки йому не виповниться 18 років.", "fixes": ["Право висловлювати думку з'являється у школярів лише після складання НМТ.", "Стаття 12 Конвенції ООН про права дитини гарантує право дитини вільно висловлювати власні погляди з усіх питань, що її стосуються, відповідно до віку і зрілості.", "Дитина має право висловлювати думку лише у присутності адвоката."], "ref": "Тема 2.4"}, {"id": "t2_s2_5", "text": "Діти в Україні мають право на безоплатну вторинну правничу допомогу (послуги адвоката за рахунок держави).", "fixes": ["Безоплатна правнича допомога надається лише пенсіонерам.", "Діти можуть отримати юридичну допомогу лише за плату від школи.", "Адвоката дітям призначають лише після звернення до ЄСПЛ."], "ref": "Тема 2.6"}, {"id": "t2_s2_6", "text": "Асиміляція в полікультурному суспільстві є найкращою демократичною практикою, оскільки повністю зберігає мову і традиції кожної меншини.", "fixes": ["Асиміляція — це назва міжнародної конвенції про захист мов.", "Асиміляція означає фізичне відокремлення різних культурних груп у різних районах.", "Асиміляція означає розчинення меншини в культурі більшості із втратою власної самобутності; демократичною моделлю є інтеграція та міжкультурний діалог."], "ref": "Тема 3.1"}, {"id": "t2_s2_7", "text": "Непряма дискримінація виникає тоді, коли зовні нейтральне правило на практиці ставить певну групу людей у невигідне становище без об'єктивного виправдання.", "fixes": ["Непряма дискримінація — це коли людину відкрито не пускають у заклад через її національність.", "Непряма дискримінація не вважається порушенням рівності.", "Непряма дискримінація існує лише в соціальних мережах."], "ref": "Тема 3.2"}, {"id": "t2_s2_8", "text": "Використання «Ти-звинувачень» (наприклад, «Ти завжди все псуєш!») допомагає швидко заспокоїти опонента і перевести конфлікт у співпрацю.", "fixes": ["«Ти-звинувачення» викликають захисну реакцію й ескалацію конфлікту; для порозуміння використовують «Я-повідомлення» (опис власних почуттів і потреб без оцінювання особистості).", "«Ти-звинувачення» є головним інструментом професійного медіатора.", "У конфлікті краще взагалі не говорити про свої потреби, щоб не образити іншу сторону."], "ref": "Тема 3.4"}]};
+    const TRACK3_CASES = [{"id": "t3_c1", "badge": "Кейс 1 • Розділ 1 (Теми 1.1–1.3)", "title": "Переїзд, нові ролі та тиск оточення", "story": "Десятикласниця Софія переїхала з невеликого містечка до великого обласного центру. У новій школі популярна компанія запропонувала їй приєднатися до них, але за умови, що вона перестане розмовляти своєю рідною говіркою, залишить гурток волонтерства й підтримає глузування з тихого однокласника. Софія відчуває внутрішній дискомфорт: вона хоче мати друзів, але не хоче зраджувати власні принципи.", "questions": [{"q": "Який тип конфлікту та виклику ідентичності насамперед переживає Софія в цій ситуації?", "options": ["Міжнародний правовий спір щодо громадянства", "Процес примусової ресоціалізації з боку держави", "Конфлікт між першим і третім поколінням прав людини", "Внутрішньоособистісний конфлікт між потребою в належності та власними ціннісними орієнтирами"]}, {"q": "Яка дія Софії найкраще відповідає принципу зрілої самореалізації та гідності?", "options": ["Почати у відповідь поширювати плітки про лідерів компанії", "Чітко окреслити особисті кордони, відмовитися від булінгу та шукати коло спілкування зі спільними цінностями (наприклад, через волонтерство чи шкільні клуби)", "Погодитися на умови компанії, щоб не бути самотньою, навіть ціною власних принципів", "Ізолюватися від усього класу й повністю відмовитися від спілкування з однолітками"]}]}, {"id": "t3_c2", "badge": "Кейс 2 • Розділ 2 (Теми 2.3, 2.5)", "title": "Місцева заборона мирного зібрання", "story": "Ініціативна група старшокласників і батьків подала завчасне повідомлення до міської ради про проведення мирної акції на підтримку облаштування велодоріжок біля ліцею. Представник місцевої адміністрації усно заборонив акцію, заявивши, що «школярам не час займатися політикою, а для мітингу потрібен спеціальний дозвіл мера».", "questions": [{"q": "Яку ключову правову помилку допустив представник місцевої адміністрації з погляду Конституції України та стандартів прав людини?", "options": ["Посадовець мав право заборонити акцію усно, але тільки у вихідний день", "Право на мирні зібрання належить до другого покоління прав і не гарантується законом", "В Україні діє повідомний, а не дозвільний принцип мирних зібрань; обмежити право може лише суд у визначених законом випадках", "Учні 10 класу справді не мають права на свободу мирних зібрань до 21 року"]}, {"q": "Який алгоритм правомірного захисту прав є найбільш доречним у цій ситуації?", "options": ["Зафіксувати відмову письмово, оскаржити незаконні дії посадовця в адміністративному порядку / суді або звернутися до Уповноваженого ВРУ з прав людини", "Негайно подати скаргу до Європейського суду з прав людини, оминаючи всі українські суди", "Заблокувати вхід до міської ради силою", "Відмовитися від ідеї назавжди, бо з органами влади неможливо сперечатися"]}]}, {"id": "t3_c3", "badge": "Кейс 3 • Розділ 2 (Теми 2.4, 2.6)", "title": "Цифрове цькування та бездіяльність дорослих", "story": "У шкільному телеграм-каналі хтось створив анонімні меми, які принижують учня 10 класу Андрія через його зовнішність і проблеми з вимовою. Кілька однокласників поширили ці дописи. Андрій звернувся до чергового адміністратора, але почув: «Не звертай уваги, це інтернет, ми нічого не можемо зробити».", "questions": [{"q": "Яке явище описано в кейсі та які права дитини порушуються?", "options": ["Непряма дискримінація з боку держави", "Кібербулінг, що посягає на людську гідність, честь, приватність і право дитини на захист від усіх форм психологічного насильства", "Звичайна свобода слова, яка не має жодних обмежень в інтернеті", "Позитивна конкуренція в учнівському колективі"]}, {"q": "Які практичні кроки може зробити Андрій (разом із батьками) для захисту своїх прав?", "options": ["Видалити всі докази, щоб ніхто більше їх не побачив", "Створити у відповідь образливий канал про однокласників", "Чекати до 18 років, бо діти не можуть звертатися по допомогу", "Зробити скріншоти доказів, подати письмову заяву директору школи, за потреби звернутися до ювенальної превенції поліції та на Національну дитячу гарячу лінію 116 111"]}]}, {"id": "t3_c4", "badge": "Кейс 4 • Розділ 3 (Теми 3.2–3.4)", "title": "Конфлікт у команді над спільним проєктом", "story": "Четверо десятикласників готують проєкт до Дня толерантності. Максим наполягає на відеоролику, а Ірина — на інтерактивній виставці. Коли дедлайн наблизився, Максим заявив: «Дівчата завжди лише малюють плакати і не тямлять у монтажі, тому робимо по-моєму!». Ірина образилася і припинила відповідати в чаті. Проєкт під загрозою зриву.", "questions": [{"q": "Які два деструктивні чинники загострили цей конфлікт?", "options": ["Гендерний стереотип Максима (у поєднанні зі стратегією суперництва) та стратегія уникнення з боку Ірини", "Співпраця та медіація з боку обох учасників", "Надмірна толерантність та інклюзія", "Використання «Я-повідомлень» обома сторонами"]}, {"q": "Яке формулювання допоможе перевести ситуацію у конструктивну стратегію співпраці?", "options": ["«Я поскаржуся вчителю, щоб тобі поставили двійку»", "«Добре, роби все сама, мені вже байдуже»", "«Мені важливо, щоб наш проєкт вийшов сильним. Давай поєднаємо твої ідеї для виставки з короткими QR-відеороликами, і кожен візьме те, що вміє найкраще»", "«Ти завжди занадто емоційно реагуєш, просто зроби свою частину мовчки»"]}]}];
+    const SUMMATIVE_VARIANTS = {"1": {"title": "Варіант 1", "block1Terms": ["Ідентичність", "Соціалізація", "Людська гідність", "Омбудсмен", "Стереотип", "Медіація", "Асиміляція", "Конформізм"], "block1Items": [{"situation": "Усвідомлення людиною власної унікальності та належності до певних спільнот (громадянської, культурної, професійної)."}, {"situation": "Процес засвоєння індивідом соціальних норм, цінностей і ролей, що триває впродовж усього життя."}, {"situation": "Безумовна внутрішня цінність кожної людини, що є моральним фундаментом усіх прав і свобод."}, {"situation": "Незалежна посадова особа (Уповноважений ВРУ з прав людини), яка контролює дотримання прав людини державою."}, {"situation": "Спрощене, узагальнене й некритично засвоєне уявлення про риси всіх представників певної групи."}, {"situation": "Добровільне вирішення конфлікту за допомогою нейтрального посередника, який сприяє діалогу сторін."}], "block2Title": "Відновіть історичну хронологію документів про права людини (від найдавнішого до найновішого):", "block2Items": [{"id": "v1_o4", "label": "Загальна декларація прав людини ООН"}, {"id": "v1_o1", "label": "Кодекс Хаммурапі у Стародавньому Вавилоні"}, {"id": "v1_o6", "label": "Конституція незалежної України"}, {"id": "v1_o2", "label": "Велика хартія вольностей в Англії"}, {"id": "v1_o5", "label": "Конвенція ООН про права дитини"}, {"id": "v1_o3", "label": "Декларація прав людини і громадянина у Франції"}], "block2InitialOrder": ["v1_o4", "v1_o1", "v1_o6", "v1_o2", "v1_o5", "v1_o3"], "block3Items": [{"id": "v1_b3_1", "text": "Права людини є універсальними: вони належать кожній людині в усьому світі незалежно від раси, статі, мови чи походження.", "fixes": ["Права людини діють лише на території Європейського Союзу.", "Універсальність означає, що всі люди мають однакову професію.", "Права людини поширюються тільки на повнолітніх громадян."]}, {"id": "v1_b3_2", "text": "До Європейського суду з прав людини можна звернутися одразу в день інциденту, не звертаючись до українських судів.", "fixes": ["До ЄСПЛ можуть звертатися лише народні депутати.", "До ЄСПЛ можна звернутися лише після вичерпання всіх ефективних національних засобів правового захисту.", "ЄСПЛ розглядає лише суперечки між школярами."]}, {"id": "v1_b3_3", "text": "Соціалізація завершується у 16 років, коли підліток отримує паспорт.", "fixes": ["Соціалізація відбувається тільки в школі.", "Соціалізація починається лише після вступу до університету.", "Соціалізація триває впродовж усього життя людини, адже вона постійно опановує нові соціальні ролі."]}, {"id": "v1_b3_4", "text": "Дискримінація — це конкретна дія або бездіяльність, що необґрунтовано обмежує права людини за певною ознакою.", "fixes": ["Дискримінація — це лише прихована думка без жодних дій.", "Дискримінація є законним способом відбору учнів на гурток.", "Дискримінація стосується лише мовних помилок."]}, {"id": "v1_b3_5", "text": "Право на освіту, житло та соціальний захист належать до першого покоління прав людини.", "fixes": ["Це соціально-економічні права, які належать до другого покоління прав людини.", "Це колективні права третього покоління.", "Ці права не закріплені в міжнародних документах."]}, {"id": "v1_b3_6", "text": "Стратегія уникнення завжди найкраще розв'язує глибокий конфлікт, бо усуває його першопричину.", "fixes": ["Єдиною ефективною стратегією завжди є силове суперництво.", "Уникнення лише відкладає проблему; для розв'язання причин глибокого конфлікту найефективнішою є співпраця або компроміс.", "Уникнення є обов'язковою вимогою медіації."]}], "block4Cases": [{"id": "v1_c1", "title": "Кейс А: Відмова в працевлаштуванні", "prompt": "17-річній Олені відмовили у літньому підробітку в кафе, пояснивши: «Ми беремо лише хлопців, бо дівчата не вміють працювати з кавомашиною». Як правильно кваліфікувати цю ситуацію?", "options": ["Позитивні дії держави щодо захисту молоді", "Звичайна толерантність роботодавця", "Необхідна умова первинної соціалізації", "Пряма дискримінація за ознакою статі, заснована на гендерному стереотипі"]}, {"id": "v1_c2", "title": "Кейс Б: Позиція шкільного самоврядування", "prompt": "Учні 10 класу не згодні з новими правилами користування спортивним майданчиком і хочуть, щоб їхню думку врахувала адміністрація. Який принцип Конвенції ООН про права дитини та механізм дій тут доречні?", "options": ["Мовчати, бо учні не мають права голосу до 18 років", "Право дитини на участь і висловлення поглядів: підготувати аргументоване звернення через учнівське самоврядування та ініціювати діалог", "Ігнорувати правила й самовільно ламати інвентар на знак протесту", "Подати позов напряму до Комітету ООН без розмови з дирекцією"]}]}, "2": {"title": "Варіант 2", "block1Terms": ["Толерантність", "Дискримінація", "Полікультурність", "Співпраця", "Невідчужуваність", "Первинна соціалізація", "Ксенофобія", "Уникнення"], "block1Items": [{"situation": "Повага та прийняття культурного різноманіття, права іншої людини мати власні переконання в межах прав людини."}, {"situation": "Конкретна дія чи правило, що ставить людину або групу в нерівне становище за певною ознакою без законної мети."}, {"situation": "Співіснування та взаємодія різних культурних, етнічних і релігійних спільнот у межах одного суспільства."}, {"situation": "Стратегія поведінки в конфлікті, що передбачає спільний пошук рішення із максимальним урахуванням інтересів обох сторін."}, {"situation": "Властивість прав людини, за якою їх не можна свавільно відібрати або відмовитися від них назавжди."}, {"situation": "Початковий етап входження дитини в суспільство, що відбувається переважно в сім'ї та найближчому оточенні."}], "block2Title": "Впорядкуйте логічну послідовність етапів розвитку конфлікту (від зародження до завершення):", "block2Items": [{"id": "v2_o3", "label": "Ескалація — зростання емоційної напруги та взаємних претензій"}, {"id": "v2_o6", "label": "Постконфліктне врегулювання та відновлення довіри"}, {"id": "v2_o1", "label": "Виникнення прихованого (латентного) протиріччя інтересів"}, {"id": "v2_o5", "label": "Переговори або медіація для пошуку спільного рішення"}, {"id": "v2_o2", "label": "Інцидент — конкретна подія, що запускає відкриту фазу"}, {"id": "v2_o4", "label": "Кульмінація — пік протистояння й усвідомлення потреби у змінах"}], "block2InitialOrder": ["v2_o3", "v2_o6", "v2_o1", "v2_o5", "v2_o2", "v2_o4"], "block3Items": [{"id": "v2_b3_1", "text": "Громадянська ідентичність об'єднує людей різних етносів навколо спільних цінностей, законів і відповідальності за державу.", "fixes": ["Громадянська ідентичність можлива лише для людей одного етнічного походження.", "Громадянська ідентичність виключає збереження власних культурних традицій.", "Громадянська ідентичність формується лише у військовослужбовців."]}, {"id": "v2_b3_2", "text": "Асиміляція означає збереження і державну підтримку всіх мов і традицій національних меншин.", "fixes": ["Асиміляція є синонімом інклюзивної освіти.", "Асиміляція — це метод мирного вирішення конфліктів у школі.", "Асиміляція означає поглинання меншини культурою більшості зі втратою власної самобутності; збереження різноманіття забезпечує інтеграція."]}, {"id": "v2_b3_3", "text": "За Конвенцією ООН про права дитини, дитиною вважається особа лише до 14 років.", "fixes": ["За Конвенцією ООН про права дитини, дитиною є кожна людська істота до досягнення 18-річного віку.", "Дитиною вважається особа до 12 років.", "Вік дитини Конвенція взагалі не визначає."]}, {"id": "v2_b3_4", "text": "Медіатор у конфлікті залишається нейтральним і не нав'язує сторонам власного рішення.", "fixes": ["Медіатор має право виписати штраф винуватцю конфлікту.", "Медіатор завжди стає на бік старшої за віком сторони.", "Медіатор зобов'язаний оприлюднити деталі суперечки в соцмережах."]}, {"id": "v2_b3_5", "text": "Якщо держава не втручається у приватне життя громадян — це називається позитивним зобов'язанням держави.", "fixes": ["Це взагалі не стосується обов'язків держави.", "Обов'язок держави утримуватися від незаконного втручання називається негативним зобов'язанням.", "Це називається колективним правом третього покоління."]}, {"id": "v2_b3_6", "text": "Поширення упереджень і стереотипів ніколи не призводить до дискримінації, бо це лише слова.", "fixes": ["Упередження зникають самі собою, якщо їх частіше повторювати.", "Стереотипи заборонені лише в рекламі, але корисні у школі.", "Стереотипи породжують упередження, які безпосередньо підживлюють дискримінацію, мову ворожнечі й насильство."]}], "block4Cases": [{"id": "v2_c1", "title": "Кейс А: Доступність шкільного простору", "prompt": "У ліцеї облаштували новий комп'ютерний клас на третьому поверсі без ліфта чи альтернативного доступу на першому поверсі. Учень на кріслі колісному не може відвідувати гурток робототехніки. Про що свідчить ця ситуація?", "options": ["Про конфлікт інтересів між поколіннями", "Про прояв мультикультуралізму", "Про непряму дискримінацію та порушення принципу інклюзії й рівного доступу до освіти", "Про цілком нормальну ситуацію, оскільки ніхто не забороняв учневі вчитися усно"]}, {"id": "v2_c2", "title": "Кейс Б: Напружена розмова з другом", "prompt": "Твій друг утретє запізнився на спільну підготовку до дебатів. Яка фраза є коректним «Я-повідомленням» для конструктивного вирішення конфлікту?", "options": ["«Я хвилююся, що ми не встигнемо підготувати аргументи, коли починаємо пізніше. Давай домовимося про зручний для обох час»", "«Ти абсолютно безвідповідальний егоїст, з тобою неможливо працювати!»", "«Мені все одно, хоч взагалі не приходь»", "«Усі знають, що ти ніколи не дотримуєшся слова»"]}]}, "3": {"title": "Варіант 3", "block1Terms": ["Упередження", "Інклюзія", "Компроміс", "Самореалізація", "Конвенція", "Ювенальна превенція", "Сегрегація", "Інцидент"], "block1Items": [{"situation": "Упереджене, зазвичай негативне емоційне ставлення до людини ще до особистого знайомства з нею, сформоване на основі стереотипів."}, {"situation": "Процес реального включення всіх людей, незалежно від фізичних, культурних чи соціальних особливостей, у повноцінне суспільне життя."}, {"situation": "Стратегія розв'язання конфлікту шляхом взаємних поступок обох сторін для досягнення прийнятної угоди."}, {"situation": "Повне розкриття людиною власних здібностей, талантів і життєвого потенціалу відповідно до своїх цінностей."}, {"situation": "Міжнародний договір, який після ратифікації стає юридично обов'язковим для виконання державою."}, {"situation": "Підрозділ Національної поліції України, що займається профілактикою правопорушень серед дітей і захистом їхніх прав."}], "block2Title": "Розташуйте ланки наростання нетерпимості у правильній послідовності (від першоджерела до крайньої форми):", "block2Items": [{"id": "v3_o5", "label": "Системна дискримінація та обмеження законних прав"}, {"id": "v3_o2", "label": "Виникнення емоційних упереджень і недовіри"}, {"id": "v3_o6", "label": "Відкрита агресія та злочини на ґрунті ненависті"}, {"id": "v3_o1", "label": "Нестача знань про іншу групу та формування стереотипів"}, {"id": "v3_o4", "label": "Побутове виключення та соціальне ігнорування"}, {"id": "v3_o3", "label": "Образливі жарти, ярлики та мова ворожнечі"}], "block2InitialOrder": ["v3_o5", "v3_o2", "v3_o6", "v3_o1", "v3_o4", "v3_o3"], "block3Items": [{"id": "v3_b3_1", "text": "Внутрішньоособистісний конфлікт відбувається всередині самої людини, коли стикаються її різні цінності, бажання чи обов'язки.", "fixes": ["Внутрішньоособистісний конфлікт завжди потребує втручання поліції.", "Такий конфлікт виникає лише між двома різними державами.", "Внутрішньоособистісний конфлікт ніколи не трапляється у підлітків."]}, {"id": "v3_b3_2", "text": "Загальна декларація прав людини ООН є юридично обов'язковим кримінальним кодексом, за яким ЄСПЛ саджає порушників у в'язницю.", "fixes": ["Загальна декларація має рекомендаційний (морально-політичний) статус, а ЄСПЛ ухвалює рішення проти держав на основі Європейської конвенції з прав людини.", "Загальна декларація діє лише на території США.", "ЄСПЛ розглядає лише цивільні спори між сусідами."]}, {"id": "v3_b3_3", "text": "Національна дитяча гаряча лінія 116 111 є платною і повідомляє школу про кожен дзвінок учня.", "fixes": ["Лінія 116 111 приймає дзвінки лише від батьків.", "Лінія 116 111 є повністю безкоштовною, анонімною та конфіденційною.", "Лінія 116 111 працює лише один раз на місяць."]}, {"id": "v3_b3_4", "text": "Принцип найкращих інтересів дитини вимагає, щоб у всіх рішеннях щодо дитини її добробут і безпека були першочерговими.", "fixes": ["Найкращі інтереси дитини визначаються виключно її оцінками з математики.", "Цей принцип стосується лише дітей до 6 років.", "Принцип дозволяє не питати думку дитини у жодному питанні."]}, {"id": "v3_b3_5", "text": "Сегрегація — це добровільний культурний обмін між школами різних регіонів України.", "fixes": ["Сегрегація — це первинна соціалізація в родині.", "Сегрегація — це етап конструктивних переговорів.", "Сегрегація — це примусове відокремлення певної групи людей за расовою, етнічною чи іншою ознакою, що є формою дискримінації."]}, {"id": "v3_b3_6", "text": "Під час воєнного стану держава має право скасувати абсолютно всі права людини, включно з правом на життя та забороною катувань.", "fixes": ["Навіть під час воєнного стану стаття 64 Конституції України забороняє обмежувати базові права (право на життя, гідність, рівність, захист у суді, заборону катувань).", "Під час воєнного стану жодні права взагалі не можуть обмежуватися.", "Права людини в умовах війни регулюються лише шкільним статутом."]}], "block4Cases": [{"id": "v3_c1", "title": "Кейс А: Вибір між цінностями", "prompt": "Десятикласник Артем помітив, що його близький друг під час шкільного конкурсу скопіював чужу роботу з інтернету і претендує на призове місце. Артем вагається між лояльністю до друга та справедливістю. Що найкраще характеризує цю ситуацію?", "options": ["Потреба звернутися до ЄСПЛ", "Ціннісна дилема, де зрілим кроком є чесна розмова з другом із поясненням ризиків і закликом виправити ситуацію", "Порушення міжнародного гуманітарного права", "Прояв сегрегації в класі"]}, {"id": "v3_c2", "title": "Кейс Б: Позиція шкільного медіатора", "prompt": "Двоє учнів посварилися через чергування у класі й звернулися до шкільної служби порозуміння. Як має діяти учень-медіатор?", "options": ["Одразу визначити, хто правий, і покарати винного", "Переказати деталі сварки у класний чат для голосування", "Сказати, щоб вони просто перестали спілкуватися", "Вислухати обидві сторони без оцінок, встановити правила поваги і допомогти їм самим узгодити справедливий графік"]}]}, "4": {"title": "Варіант 4", "block1Terms": ["Ціннісні орієнтири", "Неподільність прав", "Агенти соціалізації", "Пристосування", "Мова ворожнечі", "Позитивні зобов'язання", "Суперництво", "Ресоціалізація"], "block1Items": [{"situation": "Усвідомлена система переконань про те, що є найважливішим у житті, яка визначає мету і вчинки людини."}, {"situation": "Принцип, за яким усі права людини взаємопов'язані, і порушення одного права часто ускладнює реалізацію інших."}, {"situation": "Конкретні люди, групи та інституції (сім'я, школа, друзі, медіа), через яких людина засвоює соціальний досвід."}, {"situation": "Стратегія в конфлікті, за якої людина поступається власними інтересами заради збереження стосунків або спокою."}, {"situation": "Публічні висловлювання, що розпалюють ненависть, ворожнечу чи приниження щодо людей за певною ознакою."}, {"situation": "Обов'язок держави активно діяти: ухвалювати закони, створювати суди, школи й ефективно розслідувати порушення."}], "block2Title": "Впорядкуйте рівні піраміди потреб А. Маслоу (від базових нижніх до найвищих):", "block2Items": [{"id": "v4_o4", "label": "Потреба в повазі, визнанні та самоповазі"}, {"id": "v4_o1", "label": "Фізіологічні потреби (їжа, вода, сон, дихання)"}, {"id": "v4_o6", "label": "Потреба в самореалізації та розкритті власного потенціалу"}, {"id": "v4_o2", "label": "Потреба в безпеці, захищеності та стабільності"}, {"id": "v4_o5", "label": "Пізнавальні та естетичні потреби (знання, творчість, гармонія)"}, {"id": "v4_o3", "label": "Соціальні потреби у любові, дружбі та належності до спільноти"}], "block2InitialOrder": ["v4_o4", "v4_o1", "v4_o6", "v4_o2", "v4_o5", "v4_o3"], "block3Items": [{"id": "v4_b3_1", "text": "Медіа та соціальні мережі сьогодні є впливовими агентами вторинної соціалізації підлітків.", "fixes": ["Соціальні мережі не впливають на формування поглядів і поведінки молоді.", "Медіа належать до агентів біологічної спадковості.", "Вторинна соціалізація відбувається виключно у дитячому садку."]}, {"id": "v4_b3_2", "text": "Якщо людина стала жертвою крадіжки з боку іншого громадянина, а поліція чесно й ефективно розслідує справу — держава порушила права людини.", "fixes": ["Держава взагалі не повинна розслідувати крадіжки.", "У цьому разі держава виконує свій позитивний обов'язок захищати права; порушення з боку держави виникло б у разі її незаконної бездіяльності або свавілля.", "Будь-яка сварка між громадянами є порушенням прав людини з боку ООН."]}, {"id": "v4_b3_3", "text": "Колективні права на мир, безпечне довкілля та сталий розвиток належать до першого покоління прав людини.", "fixes": ["Ці права стосуються лише підприємців.", "Ці права виникли ще в Кодексі Хаммурапі.", "Ці права солідарності належать до третього покоління прав людини, яке сформувалося у другій половині XX століття."]}, {"id": "v4_b3_4", "text": "Конструктивне вирішення конфлікту допомагає краще зрозуміти інтереси сторін і виробити справедливі правила взаємодії.", "fixes": ["Конструктивний конфлікт означає перемогу однієї сторони шляхом приниження іншої.", "Конфлікти ніколи не приносять жодної користі.", "Конструктивно вирішувати конфлікти можуть лише професійні судді."]}, {"id": "v4_b3_5", "text": "Право на свободу слова дозволяє безкарно поширювати заклики до насильства та дискримінації проти меншин.", "fixes": ["Свобода слова не є абсолютною: вона обмежується законом у разі мови ворожнечі, закликів до насильства чи посягання на права інших.", "Свобода слова в Україні повністю заборонена для підлітків.", "Свобода слова діє лише для журналістів телебачення."]}, {"id": "v4_b3_6", "text": "Діти не можуть звертатися до Уповноваженого ВРУ з прав людини — це дозволено лише після 21 року.", "fixes": ["Звертатися до Омбудсмена дозволено лише колективом від 100 осіб.", "Кожна дитина має право особисто або через представників звертатися до Уповноваженого ВРУ з прав людини по захист своїх прав.", "Омбудсмен розглядає лише скарги на комунальні тарифи."]}], "block4Cases": [{"id": "v4_c1", "title": "Кейс А: Стереотип у медіа", "prompt": "Популярний блогер у відео заявив: «Усі випускники сільських шкіл не здатні опанувати IT-професії». Чому це твердження є небезпечним із погляду громадянської освіти?", "options": ["Це хибний стереотип, який формує упередження, занижує самооцінку молоді та може вести до нерівного ставлення й дискримінації", "Це об'єктивний науковий факт, підтверджений Конвенцією ООН", "Це приклад конструктивної медіації", "Це форма позитивних дій держави"]}, {"id": "v4_c2", "title": "Кейс Б: Вибір стратегії в екстреній ситуації", "prompt": "Під час евакуації на пожежній тривозі в ліцеї староста класу чітко й наполегливо вимагає від усіх негайно залишити речі та вийти за маршрутом безпеки, не влаштовуючи тривалих дебатів. Яка стратегія тут виправдана?", "options": ["Довга медіація протягом години", "Пристосування до бажання кожного окремо", "Суперництво (директивна наполегливість), оскільки в ситуації загрози життю потрібне негайне швидке рішення", "Уникнення — не реагувати на сигнал тривоги"]}]}, "5": {"title": "Варіант 5", "block1Terms": ["Інтеграція", "Ресоціалізація", "Ескалація", "Природні права", "Кібербулінг", "Фасилітація", "Стереотип", "Асиміляція"], "block1Items": [{"situation": "Модель взаємодії в полікультурному суспільстві, за якої різні групи рівноправно беруть участь у житті країни, зберігаючи власну культуру."}, {"situation": "Процес засвоєння нових соціальних норм і цінностей замість старих у разі різкої зміни життєвого середовища."}, {"situation": "Стадія конфлікту, на якій напруга різко зростає, емоції витісняють логіку, а сторони переходять до взаємних звинувачень."}, {"situation": "Права, що належать кожній людині від народження самою її природою, а не «подаровані» правителем чи державою."}, {"situation": "Систематичне цькування, приниження або переслідування людини з використанням інтернету, соцмереж і месенджерів."}, {"situation": "Організація та підтримка групового обговорення нейтральним ведучим для ефективного ухвалення спільного рішення."}], "block2Title": "Впорядкуйте алгоритм захисту прав людини від локального до міжнародного рівня:", "block2Items": [{"id": "v5_o4", "label": "Подання позову до національного суду першої інстанції"}, {"id": "v5_o2", "label": "Офіційне письмове звернення до установи чи посадової особи для усунення порушення"}, {"id": "v5_o6", "label": "Звернення до Європейського суду з прав людини після вичерпання внутрішніх засобів"}, {"id": "v5_o1", "label": "Фіксація факту порушення та збір доказів (документи, скріншоти, свідки)"}, {"id": "v5_o5", "label": "Апеляційне та касаційне оскарження на національному рівні"}, {"id": "v5_o3", "label": "Звернення до профільної служби (Служба у справах дітей, поліція, Омбудсмен)"}], "block2InitialOrder": ["v5_o4", "v5_o2", "v5_o6", "v5_o1", "v5_o5", "v5_o3"], "block3Items": [{"id": "v5_b3_1", "text": "Людська гідність є основою рівності всіх людей у правах, незалежно від їхніх матеріальних статків.", "fixes": ["Обсяг прав людини залежить від розміру її доходів.", "Людську гідність має лише той, хто обіймає державну посаду.", "Гідність гарантується лише громадянам великих міст."]}, {"id": "v5_b3_2", "text": "Усі права людини можна вільно скасовувати рішенням шкільної ради або місцевого голови.", "fixes": ["Права людини діють лише тоді, коли це зручно адміністрації.", "Права людини може скасувати будь-який роботодавець.", "Обмеження окремих прав можливе лише на підставі закону, із легітимною метою та за принципом пропорційності, а базові права взагалі не обмежуються."]}, {"id": "v5_b3_3", "text": "Позитивні дії (наприклад, створення пандусів чи додаткових освітніх програм для вразливих груп) є незаконною дискримінацією більшості.", "fixes": ["Позитивні дії — це тимчасові або цільові заходи для вирівнювання реальних можливостей, які не вважаються дискримінацією.", "Позитивні дії заборонені Конституцією України.", "Позитивні дії означають примусову асиміляцію."]}, {"id": "v5_b3_4", "text": "Активне слухання та уточнювальні запитання допомагають знизити напругу й точніше зрозуміти інтереси опонента в конфлікті.", "fixes": ["Під час конфлікту потрібно перебивати опонента, щоб довести свою силу.", "Активне слухання означає беззастережну згоду з усіма вимогами іншої сторони.", "Уточнювальні запитання лише посилюють ворожнечу."]}, {"id": "v5_b3_5", "text": "Велика хартія вольностей 1215 року та Декларація прав людини і громадянина 1789 року були ухвалені вже після створення ООН.", "fixes": ["Обидва документи ухвалила Рада Європи у XXI столітті.", "Обидва документи є важливими історичними попередниками сучасних прав людини і були ухвалені задовго до створення ООН (1945 р.).", "Ці документи взагалі не стосуються історії прав людини."]}, {"id": "v5_b3_6", "text": "У конфлікті між двома учнями найкраще одразу визначити «ворога» та залучити весь клас до бойкоту проти нього.", "fixes": ["Бойкот гарантує швидке відновлення дружніх стосунків.", "Колективний бойкот є найкращим прикладом стратегії компромісу.", "Залучення групи до цькування чи бойкоту призводить до ескалації та булінгу; конфлікт варто вирішувати через прямий діалог або медіацію."]}], "block4Cases": [{"id": "v5_c1", "title": "Кейс А: Зміна школи та міжкультурний діалог", "prompt": "До 10 класу приєднався новий учень із родини, яка має іншу релігійну традицію та особливості харчування. Дехто з учнів почав жартувати з його звичаїв. Яка реакція класу відповідає принципам полікультурного суспільства?", "options": ["Вимагати від нього негайно відмовитися від родинних традицій, «щоб бути як усі»", "Посадити його за окрему парту й не залучати до командних проєктів", "Зробити вигляд, що жарти — це не проблема", "Припинити глузування, проявити повагу до ідентичності нового учня та запропонувати познайомити клас зі своєю культурою на спільному заході"]}, {"id": "v5_c2", "title": "Кейс Б: Порушення приватності", "prompt": "Хтось без дозволу опублікував у відкритій групі приватне листування десятикласниці, висміюючи її особисті переживання. Яке право порушено і як діяти?", "options": ["Достатньо просто поставити дизлайк під дописом", "Порушено право на повагу до приватного життя та таємницю листування; потрібно зберегти докази, вимагати видалення допису та звернутися до адміністрації/батьків і за потреби до поліції", "Жодне право не порушено, бо все, що потрапило в мережу, стає спільним", "Потрібно видалити власний акаунт і нікому нічого не розповідати"]}]}};
+
+    let _cachedVault = null;
+    function getKeyVault() {
+      if (_cachedVault) return _cachedVault;
+      const bin = atob(VAULT_BLOB);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        out[i] = bin.charCodeAt(i) ^ VAULT_SALT.charCodeAt(i % VAULT_SALT.length);
+      }
+      const jsonStr = new TextDecoder('utf-8').decode(out);
+      _cachedVault = JSON.parse(jsonStr);
+      return _cachedVault;
+    }
+
+    const SKIN_META = {
+      newyear: {
+        name: 'Зимова казка',
+        badge: '❄️ Зимовий скін',
+        mascotTitle: 'Лис-Аналітик Лекс (Зимовий)',
+        mascotTag: 'Санта-медіатор 🎄',
+        quotes: [
+          'Навіть узимку права людини не замерзають — вони діють 365 днів на рік!',
+          'Стереотипи схожі на снігову кулю: краще зупинити їх на старті критичним мисленням.',
+          'Чесний результат цінніший за списаний: система фіксує фокус і час проходження!',
+          'Під ялинкою чи в класі — найкраща стратегія завжди співпраця (win-win).'
+        ]
+      },
+      classic: {
+        name: 'Класична лабораторія',
+        badge: '🎓 Класичний скін',
+        mascotTitle: 'Лис-Аналітик Лекс',
+        mascotTag: 'Експерт із прав людини ⚖️',
+        quotes: [
+          'Твої права закінчуються там, де починається гідність іншої людини.',
+          'Не плутай злочин між громадянами з порушенням прав людини з боку держави!',
+          'Конфлікт — це не катастрофа, а сигнал, що час домовлятися про нові правила.',
+          'Ідентичність — це твій внутрішній компас, який ти формуєш упродовж усього життя.'
+        ]
+      },
+      cyber: {
+        name: 'Кібер-демократія',
+        badge: '⚡ Кібер-скін',
+        mascotTitle: 'Кібер-Лекс 2099',
+        mascotTag: 'Сканер фейків онлайн ⚡',
+        quotes: [
+          'Сканую стрічку... Виявлено стереотип! Активуй критичне мислення.',
+          'Цифровий простір — не зона без правил: кібербулінг порушує право на гідність.',
+          'Антисписування 2.0 активне: тримай вікно на повному екрані й покладайся на власний інтелект!',
+          'Протокол «Співпраця v2.0» активовано: шукаємо рішення win-win!'
+        ]
+      },
+      ethno: {
+        name: 'Український етно-стиль',
+        badge: '🌾 Етно-скін',
+        mascotTitle: 'Лекс у вишиванці',
+        mascotTag: 'Громадянська єдність 🇺🇦',
+        quotes: [
+          'Полікультурна Україна сильна тим, що поважає різноманіття і тримається спільних цінностей.',
+          'Громадянська ідентичність — це не лише паспорт, а й щоденна відповідальність за громаду.',
+          'Толерантність — це повага до інакшості, але ніколи не байдужість до несправедливості.',
+          'Згода і діалог будують громаду міцніше за будь-які суперечки.'
+        ]
+      }
+    };
+
+    const TOPICS_META = [
+      {
+        section: 'Розділ 1. Особистість та її ідентичність',
+        topics: [
+          'Тема 1.1. Що таке ідентичність',
+          'Тема 1.2. Як соціалізація допомагає нам знайти своє місце в суспільстві',
+          'Тема 1.3. Ціннісні орієнтири — основа життєвого вибору та успішної самореалізації'
+        ]
+      },
+      {
+        section: 'Розділ 2. Права і свободи людини',
+        topics: [
+          'Тема 2.1. Людська гідність та права людини',
+          'Тема 2.2. Історія та покоління прав людини',
+          'Тема 2.3. Хто відповідає за дотримання прав людини',
+          'Тема 2.4. Які права мають діти',
+          'Тема 2.5. Порушення прав та механізми їх захисту',
+          'Тема 2.6. Як діти можуть захищати свої права'
+        ]
+      },
+      {
+        section: 'Розділ 3. Людина в соціокультурному просторі',
+        topics: [
+          'Тема 3.1. Суспільство та його полікультурний характер',
+          'Тема 3.2. Як розпізнати стереотипи й протистояти дискримінації',
+          'Тема 3.3. Конфлікти у нашому житті й чому їх потрібно вирішувати',
+          'Тема 3.4. Як подолати шлях від конфлікту до порозуміння'
+        ]
+      }
+    ];
+
+    function emptyIntegrity() {
+      return {
+        startedAt: null,
+        elapsedSec: 0,
+        tabSwitches: 0,
+        awaySeconds: 0,
+        splitCount: 0,
+        lastLeaveAt: null
+      };
+    }
+
+    function defaultState() {
+      return {
+        view: 'hub',
+        skin: 'newyear',
+        mascotQuoteIdx: 0,
+        studentName: '',
+        studentClass: '10 клас',
+        sheetUrl: DEFAULT_SHEET_URL,
+        teacherUnlocked: false,
+        integrity: {
+          track1: emptyIntegrity(),
+          track2: emptyIntegrity(),
+          track3: emptyIntegrity(),
+          summative: emptyIntegrity()
+        },
+        track1: {
+          attempt: '1',
+          answers: {},
+          hintsOpen: {},
+          submitted: false,
+          bestGrade: null,
+          lastRaw: 0,
+          sentToSheet: false
+        },
+        track2: {
+          attempt: '1',
+          selectedFakes: {},
+          chosenFixes: {},
+          submitted: false,
+          bestGrade: null,
+          lastRaw: 0,
+          sentToSheet: false
+        },
+        track3: {
+          answers: {},
+          submitted: false,
+          bestGrade: null,
+          lastRaw: 0,
+          sentToSheet: false
+        },
+        summative: {
+          variant: '1',
+          block1: {},
+          block2Order: [...SUMMATIVE_VARIANTS['1'].block2InitialOrder],
+          block3Fakes: {},
+          block3Fixes: {},
+          block4: {},
+          reflectionRating: '',
+          reflectionText: '',
+          submitted: false,
+          bestGrade: null,
+          lastRaw: 0,
+          sentToSheet: false
+        }
+      };
+    }
+
+    function loadState() {
+      const base = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(base, parsed);
+        if (!SKIN_META[merged.skin]) merged.skin = 'newyear';
+        merged.track1 = Object.assign(defaultState().track1, parsed.track1 || {});
+        merged.track2 = Object.assign(defaultState().track2, parsed.track2 || {});
+        merged.track3 = Object.assign(defaultState().track3, parsed.track3 || {});
+        merged.summative = Object.assign(defaultState().summative, parsed.summative || {});
+        merged.integrity = Object.assign(defaultState().integrity, parsed.integrity || {});
+        ['track1', 'track2', 'track3', 'summative'].forEach(k => {
+          merged.integrity[k] = Object.assign(emptyIntegrity(), merged.integrity[k] || {});
+        });
+        const vKey = SUMMATIVE_VARIANTS[merged.summative.variant] ? merged.summative.variant : '1';
+        merged.summative.variant = vKey;
+        if (!Array.isArray(merged.summative.block2Order) || merged.summative.block2Order.length !== 6) {
+          merged.summative.block2Order = [...SUMMATIVE_VARIANTS[vKey].block2InitialOrder];
+        }
+        if (!merged.sheetUrl) merged.sheetUrl = DEFAULT_SHEET_URL;
+        return merged;
+      } catch (e) {
+        return base;
+      }
+    }
+
+    let state = loadState();
+    let _lastBlurStamp = 0;
+    let _splitActive = false;
+    let _timerInterval = null;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function isActiveTestView() {
+      const v = state.view;
+      if (v === 'track1') return !state.track1.submitted;
+      if (v === 'track2') return !state.track2.submitted;
+      if (v === 'track3') return !state.track3.submitted;
+      if (v === 'summative') return !state.summative.submitted;
+      return false;
+    }
+
+    function ensureIntegrityStarted(modKey) {
+      if (!state.integrity[modKey]) state.integrity[modKey] = emptyIntegrity();
+      if (!state.integrity[modKey].startedAt) {
+        state.integrity[modKey].startedAt = Date.now();
+        saveState();
+      }
+    }
+
+    function resetIntegrity(modKey) {
+      state.integrity[modKey] = emptyIntegrity();
+      state.integrity[modKey].startedAt = Date.now();
+    }
+
+    function freezeIntegrity(modKey) {
+      const ig = state.integrity[modKey] || emptyIntegrity();
+      if (ig.startedAt) {
+        ig.elapsedSec = Math.max(1, Math.round((Date.now() - ig.startedAt) / 1000));
+      }
+      ig.lastLeaveAt = null;
+      state.integrity[modKey] = ig;
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return m > 0 ? `${m} хв ${String(rem).padStart(2, '0')} с` : `${rem} с`;
+    }
+
+    function getIntegrityVerdict(modKey) {
+      const ig = state.integrity[modKey] || emptyIntegrity();
+      const totalEvents = (ig.tabSwitches || 0) + (ig.splitCount || 0);
+      const sec = ig.elapsedSec || (ig.startedAt ? Math.round((Date.now() - ig.startedAt) / 1000) : 0);
+      const tooFast = (modKey === 'summative' && sec > 0 && sec < 45);
+      let label = '✅ Чисто';
+      let badgeCls = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+      if (totalEvents >= 3 || (ig.awaySeconds || 0) >= 20 || tooFast) {
+        label = '🚩 Ризик списування';
+        badgeCls = 'bg-rose-100 text-rose-800 border-rose-300';
+      } else if (totalEvents >= 1 || (ig.awaySeconds || 0) >= 5) {
+        label = '⚠️ Увага';
+        badgeCls = 'bg-amber-100 text-amber-900 border-amber-300';
+      }
+      const summary = `${label} | ⏱ ${formatDuration(sec)} | Виходів: ${ig.tabSwitches || 0} (${ig.awaySeconds || 0} с) | Спліт: ${ig.splitCount || 0}`;
+      return { label, badgeCls, summary, sec, ig };
+    }
+
+    function renderIntegrityBar(modKey) {
+      const ig = state.integrity[modKey] || emptyIntegrity();
+      const sec = ig.startedAt ? Math.max(0, Math.round((Date.now() - ig.startedAt) / 1000)) : 0;
+      const events = (ig.tabSwitches || 0) + (ig.splitCount || 0);
+      const pillColor = events === 0 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : events <= 2 ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-rose-50 text-rose-800 border-rose-300';
+      return `
+        <div class="mb-4 px-3.5 py-2 rounded-xl border text-xs font-semibold flex flex-wrap items-center justify-between gap-2 no-print ${pillColor}">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+            <span>Антисписування 2.0 активне: виділення тексту й розділення екрана заблоковано</span>
+          </div>
+          <div class="flex items-center gap-3 font-bold">
+            <span>⏱ <span id="live-timer">${formatDuration(sec)}</span></span>
+            <span>Виходів: ${ig.tabSwitches || 0}</span>
+            <span>Спліт: ${ig.splitCount || 0}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkSplitScreen() {
+      const overlay = document.getElementById('split-screen-overlay');
+      if (!overlay) return;
+      if (!isActiveTestView()) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        _splitActive = false;
+        return;
+      }
+      // Do not false-trigger when user is typing in an input/textarea on mobile
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+
+      const sw = (window.screen && window.screen.width) || 1200;
+      const sh = (window.screen && window.screen.height) || 800;
+      const iw = window.innerWidth || sw;
+      const ih = window.innerHeight || sh;
+
+      // Mobile vertical split-screen OR Desktop/tablet narrow split-screen
+      const isVerticalSplit = sh >= 500 && ih < sh * 0.54;
+      const isHorizontalSplit = sw >= 960 && iw < sw * 0.52;
+      const detected = isVerticalSplit || isHorizontalSplit;
+
+      if (detected) {
+        if (!_splitActive) {
+          _splitActive = true;
+          const modKey = state.view;
+          ensureIntegrityStarted(modKey);
+          state.integrity[modKey].splitCount = (state.integrity[modKey].splitCount || 0) + 1;
+          saveState();
+        }
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      } else {
+        if (_splitActive) {
+          _splitActive = false;
+          render();
+        }
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+    }
+
+    function handleLeaveEvent() {
+      if (!isActiveTestView()) return;
+      const now = Date.now();
+      if (now - _lastBlurStamp < 1200) return;
+      _lastBlurStamp = now;
+      const modKey = state.view;
+      ensureIntegrityStarted(modKey);
+      const ig = state.integrity[modKey];
+      ig.tabSwitches = (ig.tabSwitches || 0) + 1;
+      ig.lastLeaveAt = now;
+      saveState();
+    }
+
+    function handleReturnEvent() {
+      if (!isActiveTestView()) return;
+      const modKey = state.view;
+      const ig = state.integrity[modKey];
+      if (ig && ig.lastLeaveAt) {
+        const diffSec = Math.max(1, Math.round((Date.now() - ig.lastLeaveAt) / 1000));
+        ig.awaySeconds = (ig.awaySeconds || 0) + diffSec;
+        ig.lastLeaveAt = null;
+        saveState();
+        showToast(`Зафіксовано вихід із тесту (#${ig.tabSwitches}). Дані передаються вчителю.`, 'warn');
+        render();
+      }
+    }
+
+    function startLiveTimer() {
+      if (_timerInterval) clearInterval(_timerInterval);
+      _timerInterval = setInterval(() => {
+        if (!isActiveTestView()) return;
+        const el = document.getElementById('live-timer');
+        if (!el) return;
+        const ig = state.integrity[state.view];
+        if (ig && ig.startedAt) {
+          el.textContent = formatDuration(Math.round((Date.now() - ig.startedAt) / 1000));
+        }
+      }, 1000);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderMascotSvg(skin, size = 88) {
+      const s = SKIN_META[skin] ? skin : 'newyear';
+      const bgCircle = {
+        newyear: '<circle cx="60" cy="60" r="54" fill="#dbeafe" stroke="#93c5fd" stroke-width="3"/><circle cx="24" cy="28" r="3" fill="#ffffff"/><circle cx="96" cy="36" r="2.5" fill="#ffffff"/>',
+        classic: '<circle cx="60" cy="60" r="54" fill="#ccfbf1" stroke="#5eead4" stroke-width="3"/>',
+        cyber: '<circle cx="60" cy="60" r="54" fill="#1e1b4b" stroke="#22d3ee" stroke-width="3"/><circle cx="60" cy="60" r="46" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="6 4"/>',
+        ethno: '<circle cx="60" cy="60" r="54" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><circle cx="60" cy="60" r="47" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 4"/>'
+      }[s];
+
+      const headGear = {
+        newyear: '<path d="M32 36 Q60 6 92 28 L86 38 Q60 28 34 38 Z" fill="#dc2626"/><rect x="30" y="33" width="58" height="9" rx="4.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/><circle cx="94" cy="29" r="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>',
+        classic: '<polygon points="60,14 84,23 60,31 36,23" fill="#0f766e"/><rect x="47" y="27" width="26" height="6" rx="2" fill="#115e59"/><path d="M84 23 L84 34" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/><circle cx="84" cy="35" r="2.5" fill="#f59e0b"/>',
+        cyber: '<path d="M40 24 L36 14 M80 24 L84 14" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="13" r="3" fill="#22d3ee"/><circle cx="84" cy="13" r="3" fill="#c084fc"/>',
+        ethno: '<path d="M35 33 Q60 22 85 33" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/><path d="M37 37 Q60 26 83 37" fill="none" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="27" r="4" fill="#dc2626"/>'
+      }[s];
+
+      const eyewear = s === 'cyber'
+        ? '<rect x="36" y="54" width="48" height="14" rx="7" fill="#06b6d4" fill-opacity="0.88" stroke="#67e8f9" stroke-width="2"/><line x1="42" y1="61" x2="78" y2="61" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85"/>'
+        : '<circle cx="48" cy="61" r="8.5" fill="#ffffff" fill-opacity="0.35" stroke="#0f172a" stroke-width="2.2"/><circle cx="72" cy="61" r="8.5" fill="#ffffff" fill-opacity="0.35" stroke="#0f172a" stroke-width="2.2"/><line x1="56.5" y1="61" x2="63.5" y2="61" stroke="#0f172a" stroke-width="2.2"/><circle cx="48" cy="61" r="3" fill="#0f172a"/><circle cx="72" cy="61" r="3" fill="#0f172a"/><circle cx="49.2" cy="59.8" r="1" fill="#ffffff"/><circle cx="73.2" cy="59.8" r="1" fill="#ffffff"/>';
+
+      const outfit = {
+        newyear: '<path d="M36 86 Q60 95 84 86 L88 106 Q60 112 32 106 Z" fill="#1d4ed8"/><path d="M38 84 Q60 93 82 84 L80 94 Q60 101 40 94 Z" fill="#dc2626"/><rect x="66" y="90" width="9" height="17" rx="3" fill="#dc2626"/><line x1="66" y1="96" x2="75" y2="96" stroke="#fde047" stroke-width="2"/>',
+        classic: '<path d="M35 88 Q60 94 85 88 L89 108 Q60 114 31 108 Z" fill="#0f766e"/><polygon points="52,88 60,104 68,88" fill="#ffffff"/><polygon points="57,90 63,90 61.5,104 58.5,104" fill="#f59e0b"/>',
+        cyber: '<path d="M34 87 Q60 95 86 87 L90 108 Q60 114 30 108 Z" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/><path d="M50 92 L60 103 L70 92" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round"/>',
+        ethno: '<path d="M35 88 Q60 94 85 88 L89 108 Q60 114 31 108 Z" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.5"/><rect x="54" y="90" width="12" height="18" fill="#dc2626" rx="2"/><path d="M56 94 L60 98 L64 94 M56 100 L60 104 L64 100" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>'
+      }[s];
+
+      return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Маскот Лекс">${bgCircle}${outfit}<polygon points="33,52 38,24 55,41" fill="#ea580c"/><polygon points="38,47 41,31 50,42" fill="#fed7aa"/><polygon points="87,52 82,24 65,41" fill="#ea580c"/><polygon points="82,47 79,31 70,42" fill="#fed7aa"/><path d="M32 60 C32 42 46 36 60 36 C74 36 88 42 88 60 C88 76 74 88 60 88 C46 88 32 76 32 60 Z" fill="#f97316"/><path d="M33 65 C37 80 50 87 60 87 C70 87 83 80 87 65 C79 69 70 72 60 72 C50 72 41 69 33 65 Z" fill="#fff7ed"/><polygon points="56,73 64,73 60,78" fill="#0f172a"/><path d="M54 80 Q60 84 66 80" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>${eyewear}${headGear}</svg>`;
+    }
+
+    function getMascotMessage() {
+      const meta = SKIN_META[state.skin] || SKIN_META.newyear;
+      if (state.view === 'track1') {
+        if (state.track1.submitted) return `Модуль 1 завершено (${state.track1.lastRaw}/10)! Надішли результат у таблицю або скопіюй звіт для Viber.`;
+        return 'Модуль 1 (ГР1): читай уважно формулювання, користуйся підказками за підручником і не згортай екран!';
+      }
+      if (state.view === 'track2') {
+        if (state.track2.submitted) return `Фактчекінг завершено (${state.track2.lastRaw}/8)! Проглянь інсайти під кожним твердженням.`;
+        return 'Детектор фейків активний: серед 8 тверджень рівно 4 правдиві й 4 хибні.';
+      }
+      if (state.view === 'track3') {
+        if (state.track3.submitted) return `Усі 4 кейси проаналізовано (${state.track3.lastRaw}/8)!`;
+        return 'Модуль 3 (ГР3): мисли як експерт із прав людини та медіатор. Шукай рішення win-win!';
+      }
+      if (state.view === 'summative') {
+        if (state.summative.submitted) return 'Підсумкову роботу перевірено! Правильні ключі приховані для захисту академічної доброчесності.';
+        return `Підсумкова робота (Варіант ${state.summative.variant}): 4 блоки на 24 бали. Тримай повний екран — час і фокус фіксуються!`;
+      }
+      return meta.quotes[state.mascotQuoteIdx % meta.quotes.length];
+    }
+
+    function renderMascotBanner(compact = false) {
+      const meta = SKIN_META[state.skin] || SKIN_META.newyear;
+      return `
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4 mb-5 flex items-center gap-3.5 sm:gap-4 no-print">
+          <button type="button" id="btn-mascot-interact" title="Натисни на Лекса!" class="shrink-0 mascot-float focus:outline-none hover:scale-105 transition">
+            ${renderMascotSvg(state.skin, compact ? 70 : 86)}
+          </button>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-xs font-extrabold theme-accent">${escapeHtml(meta.mascotTitle)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">${escapeHtml(meta.mascotTag)}</span>
+            </div>
+            <p class="text-xs sm:text-sm font-medium leading-snug">${escapeHtml(getMascotMessage())}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function applySkin(skin) {
+      const valid = SKIN_META[skin] ? skin : 'newyear';
+      state.skin = valid;
+      document.documentElement.setAttribute('data-skin', valid);
+      document.querySelectorAll('[data-skin-btn]').forEach(btn => {
+        const k = btn.getAttribute('data-skin-btn');
+        btn.className = k === valid
+          ? 'skin-btn px-2.5 py-1 rounded-lg text-xs font-bold transition btn-primary shadow-sm'
+          : 'skin-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+      });
+    }
+
+    function initSnowflakes() {
+      const layer = document.getElementById('snow-layer');
+      if (!layer || layer.children.length > 0) return;
+      const chars = ['❄', '❅', '•'];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement('span');
+        span.className = 'snowflake';
+        span.textContent = chars[i % chars.length];
+        span.style.left = `${(i * 5.7) % 98}%`;
+        span.style.animationDuration = `${8 + (i % 7) * 2.2}s`;
+        span.style.animationDelay = `${(i % 6) * -1.8}s`;
+        span.style.fontSize = `${11 + (i % 4) * 3}px`;
+        layer.appendChild(span);
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-teal-700 text-white border-teal-600',
+        warn: 'bg-amber-600 text-white border-amber-500',
+        error: 'bg-rose-700 text-white border-rose-600'
+      };
+      const el = document.createElement('div');
+      el.className = `toast-enter px-4 py-3 rounded-xl border shadow-lg text-sm font-medium ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg || 'Скопійовано', 'success')).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(successMsg || 'Скопійовано', 'success');
+      } catch (e) {
+        showToast('Не вдалося скопіювати автоматично', 'error');
+      }
+    }
+
+    function triggerConfetti() {
+      try { if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 65, origin: { y: 0.65 } }); } catch (e) {}
+    }
+
+    function score24To12(score) { return score <= 0 ? 1 : Math.min(12, Math.ceil(score / 2)); }
+    function track1Grade(raw, attempt) {
+      const base = raw === 0 ? 1 : Math.min(12, Math.round((raw / 10) * 11) + (raw === 10 ? 1 : 0));
+      return Math.min(12, base + ((attempt === '2' && raw >= 6) ? 1 : 0));
+    }
+    function track2Grade(raw, attempt) {
+      const map = [1, 2, 4, 5, 7, 8, 10, 11, 12];
+      return Math.min(12, map[Math.max(0, Math.min(8, raw))] + ((attempt === '2' && raw >= 5) ? 1 : 0));
+    }
+    function track3Grade(raw) {
+      const map = [1, 2, 4, 5, 7, 8, 10, 11, 12];
+      return map[Math.max(0, Math.min(8, raw))];
+    }
+
+    function requireStudentName() {
+      const name = (state.studentName || '').trim();
+      if (!name || name.length < 3) {
+        showToast('Спочатку введіть своє прізвище та ім’я на головній сторінці.', 'warn');
+        state.view = 'hub';
+        saveState();
+        render();
+        setTimeout(() => {
+          const inp = document.getElementById('student-name-input');
+          if (inp) inp.focus();
+        }, 60);
+        return false;
+      }
+      return true;
+    }
+
+    function sendToGoogleSheet(payload, onSuccess) {
+      const url = (state.sheetUrl || DEFAULT_SHEET_URL).trim();
+      if (!url || !url.startsWith('https://')) {
+        showToast('URL Google Таблиці не налаштовано.', 'warn');
+        return;
+      }
+      fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        showToast('Результат надіслано в Google Таблицю вчителя!', 'success');
+        if (typeof onSuccess === 'function') onSuccess();
+      }).catch(() => {
+        showToast('Не вдалося надіслати онлайн. Скопіюйте текстовий звіт і надішліть вчителю у Viber.', 'warn');
+      });
+    }
+
+    function updateHeader() {
+      const pill = document.getElementById('header-student-pill');
+      const nameSpan = document.getElementById('header-student-name');
+      if (pill && nameSpan) {
+        if ((state.studentName || '').trim()) {
+          nameSpan.textContent = `${state.studentName.trim()} (${state.studentClass || '10 клас'})`;
+          pill.classList.remove('hidden');
+          pill.classList.add('md:inline-flex');
+        } else {
+          pill.classList.add('hidden');
+          pill.classList.remove('md:inline-flex');
+        }
+      }
+    }
+
+    function renderHub() {
+      const g1 = state.track1.bestGrade;
+      const g2 = state.track2.bestGrade;
+      const g3 = state.track3.bestGrade;
+      const gSum = state.summative.bestGrade;
+      const completedCount = [g1, g2, g3, gSum].filter(x => x !== null).length;
+      const skinMeta = SKIN_META[state.skin] || SKIN_META.newyear;
+
+      return `
+        <section class="hero-gradient rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-5 relative overflow-hidden">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold mb-3 border border-white/20">
+                <span>${escapeHtml(skinMeta.badge)}</span>
+                <span>•</span>
+                <span>🛡️ Антисписування 2.0</span>
+                <span>•</span>
+                <span>10 клас (Вербицька)</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Громадянська аналітична лабораторія</h1>
+              <p class="text-white/90 text-sm sm:text-base leading-relaxed">
+                Ідентичність і соціалізація, права людини та дитини, полікультурність, протидія стереотипам і медіація конфліктів (Розділи 1–3, Теми 1.1–3.4).
+              </p>
+            </div>
+            <div class="bg-white/15 backdrop-blur rounded-2xl p-4 border border-white/20 min-w-[230px]">
+              <div class="text-xs uppercase tracking-wider text-white/80 font-semibold mb-1">Ваш прогрес</div>
+              <div class="text-2xl font-extrabold mb-2">${completedCount} / 4 модулі</div>
+              <div class="w-full h-2 bg-white/25 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-amber-300 rounded-full transition-all" style="width: ${(completedCount / 4) * 100}%"></div>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 text-center text-xs">
+                <div class="bg-white/15 rounded-lg py-1"><div class="text-white/80 text-[10px]">ГР1</div><div class="font-bold">${g1 ?? '—'}</div></div>
+                <div class="bg-white/15 rounded-lg py-1"><div class="text-white/80 text-[10px]">ГР2</div><div class="font-bold">${g2 ?? '—'}</div></div>
+                <div class="bg-white/15 rounded-lg py-1"><div class="text-white/80 text-[10px]">ГР3</div><div class="font-bold">${g3 ?? '—'}</div></div>
+                <div class="bg-amber-400/35 rounded-lg py-1"><div class="text-amber-100 text-[10px]">Підс.</div><div class="font-bold">${gSum ?? '—'}</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        ${renderMascotBanner(false)}
+
+        <section class="glass-card rounded-2xl p-5 mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-end gap-4">
+            <div class="flex-1">
+              <label for="student-name-input" class="block text-xs font-bold uppercase tracking-wider theme-accent mb-1.5">
+                Прізвище та ім'я учня / учениці (обов'язково для журналу)
+              </label>
+              <input id="student-name-input" type="text" value="${escapeHtml(state.studentName)}" placeholder="Наприклад: Коваленко Дарина" class="w-full px-4 py-2.5 rounded-xl border theme-input focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none text-sm font-medium" />
+            </div>
+            <div class="sm:w-40">
+              <label for="student-class-input" class="block text-xs font-bold uppercase tracking-wider theme-accent mb-1.5">Клас</label>
+              <input id="student-class-input" type="text" value="${escapeHtml(state.studentClass)}" class="w-full px-4 py-2.5 rounded-xl border theme-input focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none text-sm font-medium" />
+            </div>
+          </div>
+          <p class="text-xs theme-muted mt-2.5 flex items-center gap-1.5">
+            <i data-lucide="shield" class="w-3.5 h-3.5 theme-accent shrink-0"></i>
+            <span>Під час тесту фіксуються час виконання, виходи з вкладки та розділення екрана — ці показники автоматично передаються в таблицю вчителя разом з оцінкою.</span>
+          </p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">Модуль 1 • ГР1</span>
+                ${g1 !== null ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Оцінка: ${g1}/12</span>` : '<span class="text-xs theme-muted font-medium">Ще не пройдено</span>'}
+              </div>
+              <h2 class="text-lg font-bold mb-1.5">Поняття, права та інституції</h2>
+              <p class="text-sm theme-muted mb-4">2 спроби по 10 аналітичних запитань із підказками за темами 1.1–3.4. Спроба 2 дає +1 формувальний бонус.</p>
+            </div>
+            <button type="button" data-nav="track1" class="w-full py-2.5 px-4 rounded-xl btn-primary text-sm font-semibold flex items-center justify-center gap-2">
+              <span>Відкрити Модуль 1</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">Модуль 2 • ГР2</span>
+                ${g2 !== null ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Оцінка: ${g2}/12</span>` : '<span class="text-xs theme-muted font-medium">Ще не пройдено</span>'}
+              </div>
+              <h2 class="text-lg font-bold mb-1.5">Фактчекінг: міфи та реальність</h2>
+              <p class="text-sm theme-muted mb-4">2 спроби по 8 тверджень (рівно 4 правдиві + 4 фейки). Знайдіть 4 хибні твердження та оберіть правильне виправлення.</p>
+            </div>
+            <button type="button" data-nav="track2" class="w-full py-2.5 px-4 rounded-xl btn-primary text-sm font-semibold flex items-center justify-center gap-2">
+              <span>Відкрити Модуль 2</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">Модуль 3 • ГР3</span>
+                ${g3 !== null ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Оцінка: ${g3}/12</span>` : '<span class="text-xs theme-muted font-medium">Ще не пройдено</span>'}
+              </div>
+              <h2 class="text-lg font-bold mb-1.5">Правові та життєві кейси</h2>
+              <p class="text-sm theme-muted mb-4">4 реальні ситуації (ідентичність, мирні зібрання, кібербулінг, командний конфлікт) по 2 запитання в кожному.</p>
+            </div>
+            <button type="button" data-nav="track3" class="w-full py-2.5 px-4 rounded-xl btn-primary text-sm font-semibold flex items-center justify-center gap-2">
+              <span>Відкрити Модуль 3</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between border-2 border-amber-400/70">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Підсумкова робота • 5 варіантів</span>
+                ${gSum !== null ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Оцінка: ${gSum}/12</span>` : '<span class="text-xs text-amber-600 font-bold">24 бали → 1–12</span>'}
+              </div>
+              <h2 class="text-lg font-bold mb-1.5">Семестрова підсумкова робота</h2>
+              <p class="text-sm theme-muted mb-4">5 рівноцінних варіантів: 4 блоки на 24 бали + рефлексія. Після завершення показується лише бал (без розкриття ключів).</p>
+            </div>
+            <button type="button" data-nav="summative" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition">
+              <span>Перейти до підсумкової</span><i data-lucide="award" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </section>
+
+        <section class="glass-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="book-open" class="w-5 h-5 theme-accent"></i>
+            <h3 class="text-base font-bold">Охоплені теми підручника (10 клас, П. Вербицька та ін.)</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${TOPICS_META.map(sec => `
+              <div class="rounded-xl p-4 theme-subcard border">
+                <div class="text-xs font-extrabold uppercase tracking-wide theme-accent mb-2">${escapeHtml(sec.section)}</div>
+                <ul class="space-y-1.5 text-xs theme-muted">
+                  ${sec.topics.map(t => `<li class="flex items-start gap-1.5"><span class="theme-accent font-bold">•</span><span>${escapeHtml(t)}</span></li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTrack1() {
+      const attempt = state.track1.attempt;
+      const items = TRACK1_SETS[attempt] || TRACK1_SETS['1'];
+      const submitted = state.track1.submitted;
+      const answeredCount = items.filter(q => state.track1.answers[q.id] !== undefined).length;
+      const vaultT1 = submitted ? getKeyVault().t1[attempt] : null;
+
+      let rawScore = 0;
+      if (submitted) {
+        items.forEach(q => { if (state.track1.answers[q.id] === vaultT1[q.id]) rawScore++; });
+      }
+      const grade = submitted ? track1Grade(rawScore, attempt) : null;
+      const verdict = submitted ? getIntegrityVerdict('track1') : null;
+
+      return `
+        <div class="protected-zone">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3 no-print">
+            <button type="button" data-nav="hub" class="inline-flex items-center gap-1.5 text-sm font-semibold theme-accent">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i><span>На головну лабораторії</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" data-t1-attempt="1" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border ${attempt === '1' ? 'btn-primary border-transparent' : 'bg-white text-slate-700 border-slate-300'}">Спроба 1</button>
+              <button type="button" data-t1-attempt="2" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border ${attempt === '2' ? 'btn-primary border-transparent' : 'bg-white text-slate-700 border-slate-300'}">Спроба 2 (+1 бонус)</button>
+            </div>
+          </div>
+
+          ${!submitted ? renderIntegrityBar('track1') : ''}
+          ${renderMascotBanner(true)}
+
+          <div class="glass-card rounded-2xl p-5 sm:p-6 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">Модуль 1 • ГР1 • Спроба ${attempt}</span>
+              <span class="text-xs font-semibold theme-muted">Відповідей: ${answeredCount} / ${items.length}</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold mb-1">Поняття, права та інституції</h1>
+            <p class="text-sm theme-muted">Оберіть одну правильну відповідь у кожному із 10 запитань.</p>
+          </div>
+
+          <div class="space-y-4 mb-6">
+            ${items.map((q, idx) => {
+              const chosen = state.track1.answers[q.id];
+              const isHintOpen = !!state.track1.hintsOpen[q.id];
+              const rightIdx = submitted ? vaultT1[q.id] : -1;
+              return `
+                <div class="glass-card rounded-2xl p-5">
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <div class="font-bold text-sm sm:text-base leading-snug">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-extrabold mr-2" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">${idx + 1}</span>
+                      ${escapeHtml(q.q)}
+                    </div>
+                    <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">${escapeHtml(q.ref)}</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+                    ${q.options.map((opt, oi) => {
+                      const isSelected = chosen === oi;
+                      let cls = 'border-slate-200 bg-white hover:border-teal-400 text-slate-800';
+                      if (submitted) {
+                        if (oi === rightIdx) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                        else if (isSelected && oi !== rightIdx) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+                        else cls = 'border-slate-200 bg-slate-50 text-slate-500';
+                      } else if (isSelected) {
+                        cls = 'border-teal-500 bg-teal-50 text-teal-950 font-semibold ring-2 ring-teal-400';
+                      }
+                      return `<button type="button" data-t1-q="${q.id}" data-t1-opt="${oi}" ${submitted ? 'disabled' : ''} class="text-left px-3.5 py-2.5 rounded-xl border text-sm transition ${cls}"><span class="font-bold mr-1.5">${String.fromCharCode(65 + oi)}.</span>${escapeHtml(opt)}</button>`;
+                    }).join('')}
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <button type="button" data-t1-hint="${q.id}" class="text-xs font-semibold theme-accent inline-flex items-center gap-1 no-print">
+                      <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i><span>${isHintOpen ? 'Сховати підказку' : 'Підказка за підручником'}</span>
+                    </button>
+                    ${submitted ? `<span class="text-xs font-bold ${chosen === rightIdx ? 'text-emerald-600' : 'text-rose-600'}">${chosen === rightIdx ? '✓ Правильно' : '✗ Помилка'}</span>` : ''}
+                  </div>
+                  ${isHintOpen ? `<div class="mt-2.5 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950">${escapeHtml(q.hint)} (${escapeHtml(q.ref)})</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!submitted ? `
+            <div class="flex justify-end no-print">
+              <button type="button" id="btn-submit-t1" class="px-6 py-3 rounded-xl btn-primary text-sm font-bold shadow-md">Перевірити Модуль 1</button>
+            </div>
+          ` : `
+            <div class="glass-card rounded-2xl p-6 border-2 border-teal-400">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider theme-accent">Результат Модуля 1 (ГР1 • Спроба ${attempt})</div>
+                  <div class="text-3xl font-extrabold mt-1">${grade} / 12 балів</div>
+                  <div class="text-sm theme-muted">Правильних відповідей: ${rawScore} з 10</div>
+                </div>
+                <div class="flex flex-wrap gap-2 no-print">
+                  <button type="button" id="btn-send-t1" class="px-4 py-2.5 rounded-xl btn-primary text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="send" class="w-4 h-4"></i><span>${state.track1.sentToSheet ? 'Надіслати повторно' : 'Надіслати в таблицю'}</span></button>
+                  <button type="button" id="btn-copy-t1" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="copy" class="w-4 h-4"></i><span>Скопіювати звіт для Viber</span></button>
+                  <button type="button" id="btn-retry-t1" class="px-4 py-2.5 rounded-xl border border-teal-400 text-xs font-bold">Пройти іншу спробу</button>
+                </div>
+              </div>
+              <div class="inline-block px-3 py-1.5 rounded-lg border text-xs font-bold mb-2 ${verdict.badgeCls}">${escapeHtml(verdict.summary)}</div>
+              <p class="text-xs theme-muted">Зробіть скріншот оцінки або скопіюйте звіт і надішліть вчителю у Viber.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderTrack2() {
+      const attempt = state.track2.attempt;
+      const items = TRACK2_SETS[attempt] || TRACK2_SETS['1'];
+      const submitted = state.track2.submitted;
+      const selectedCount = items.filter(it => !!state.track2.selectedFakes[it.id]).length;
+      const vaultT2 = submitted ? getKeyVault().t2[attempt] : null;
+
+      let rawScore = 0;
+      if (submitted) {
+        items.forEach(it => {
+          const k = vaultT2[it.id];
+          if (k.f === 1 && state.track2.selectedFakes[it.id]) {
+            rawScore += 1;
+            if (state.track2.chosenFixes[it.id] === k.x) rawScore += 1;
+          }
+        });
+      }
+      const grade = submitted ? track2Grade(rawScore, attempt) : null;
+      const verdict = submitted ? getIntegrityVerdict('track2') : null;
+
+      return `
+        <div class="protected-zone">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3 no-print">
+            <button type="button" data-nav="hub" class="inline-flex items-center gap-1.5 text-sm font-semibold theme-accent">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i><span>На головну лабораторії</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" data-t2-attempt="1" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border ${attempt === '1' ? 'btn-primary border-transparent' : 'bg-white text-slate-700 border-slate-300'}">Спроба 1</button>
+              <button type="button" data-t2-attempt="2" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border ${attempt === '2' ? 'btn-primary border-transparent' : 'bg-white text-slate-700 border-slate-300'}">Спроба 2 (+1 бонус)</button>
+            </div>
+          </div>
+
+          ${!submitted ? renderIntegrityBar('track2') : ''}
+          ${renderMascotBanner(true)}
+
+          <div class="glass-card rounded-2xl p-5 sm:p-6 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">Модуль 2 • ГР2 • Фактчекінг • Спроба ${attempt}</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${selectedCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">Позначено фейків: ${selectedCount} / 4</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold mb-1">Знайдіть 4 хибні твердження та виправте їх</h1>
+            <p class="text-sm theme-muted">Серед 8 тверджень рівно 4 — правдиві, а 4 — фейки (максимум 4 позначки).</p>
+          </div>
+
+          <div class="space-y-4 mb-6">
+            ${items.map((it, idx) => {
+              const marked = !!state.track2.selectedFakes[it.id];
+              const chosenFix = state.track2.chosenFixes[it.id];
+              const k = submitted ? vaultT2[it.id] : null;
+              let cardBorder = marked ? 'border-amber-400' : 'border-slate-200';
+              if (submitted) {
+                if (k.f === 1 && marked && chosenFix === k.x) cardBorder = 'border-emerald-500';
+                else if (k.f === 0 && !marked) cardBorder = 'border-emerald-400';
+                else cardBorder = 'border-rose-400';
+              }
+              return `
+                <div class="glass-card rounded-2xl p-5 border-2 ${cardBorder}">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="text-sm sm:text-base font-semibold leading-snug">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-extrabold mr-2" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">${idx + 1}</span>
+                      ${escapeHtml(it.text)}
+                      <span class="ml-2 inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-medium">${escapeHtml(it.ref)}</span>
+                    </div>
+                    <button type="button" data-t2-toggle="${it.id}" ${submitted ? 'disabled' : ''} class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${marked ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-300'}">
+                      ${marked ? '🚩 Позначено як фейк' : 'Позначити як фейк'}
+                    </button>
+                  </div>
+                  ${marked ? `
+                    <div class="mt-4 pt-3 border-t border-amber-300/60">
+                      <div class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">Оберіть правильне виправлення:</div>
+                      <div class="space-y-2">
+                        ${it.fixes.map((fix, fi) => {
+                          const isChosen = chosenFix === fi;
+                          let fCls = isChosen ? 'border-sky-500 bg-sky-50 text-sky-950 font-semibold ring-2 ring-sky-400' : 'border-slate-200 bg-white text-slate-700';
+                          if (submitted) {
+                            if (k.f === 1 && fi === k.x) fCls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                            else if (isChosen && (k.f === 0 || fi !== k.x)) fCls = 'border-rose-400 bg-rose-50 text-rose-900';
+                          }
+                          return `<button type="button" data-t2-fix-id="${it.id}" data-t2-fix-idx="${fi}" ${submitted ? 'disabled' : ''} class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm ${fCls}">${escapeHtml(fix)}</button>`;
+                        }).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+                  ${submitted ? `<div class="mt-3 p-3 rounded-xl theme-subcard border text-xs"><span class="font-bold ${k.f === 1 ? 'text-amber-600' : 'text-emerald-600'}">${k.f === 1 ? 'ФЕЙК:' : 'ПРАВДА:'}</span> ${escapeHtml(k.i)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!submitted ? `
+            <div class="flex justify-end no-print">
+              <button type="button" id="btn-submit-t2" class="px-6 py-3 rounded-xl btn-primary text-sm font-bold shadow-md">Перевірити фактчекінг</button>
+            </div>
+          ` : `
+            <div class="glass-card rounded-2xl p-6 border-2 border-sky-400">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider theme-accent">Результат Модуля 2 (ГР2 • Спроба ${attempt})</div>
+                  <div class="text-3xl font-extrabold mt-1">${grade} / 12 балів</div>
+                  <div class="text-sm theme-muted">Набрано ${rawScore} з 8 балів фактчекінгу</div>
+                </div>
+                <div class="flex flex-wrap gap-2 no-print">
+                  <button type="button" id="btn-send-t2" class="px-4 py-2.5 rounded-xl btn-primary text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="send" class="w-4 h-4"></i><span>${state.track2.sentToSheet ? 'Надіслати повторно' : 'Надіслати в таблицю'}</span></button>
+                  <button type="button" id="btn-copy-t2" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="copy" class="w-4 h-4"></i><span>Скопіювати звіт для Viber</span></button>
+                  <button type="button" id="btn-retry-t2" class="px-4 py-2.5 rounded-xl border border-sky-400 text-xs font-bold">Пройти іншу спробу</button>
+                </div>
+              </div>
+              <div class="inline-block px-3 py-1.5 rounded-lg border text-xs font-bold mb-2 ${verdict.badgeCls}">${escapeHtml(verdict.summary)}</div>
+              <p class="text-xs theme-muted">Зробіть скріншот оцінки або скопіюйте звіт і надішліть вчителю у Viber.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderTrack3() {
+      const submitted = state.track3.submitted;
+      const vaultT3 = submitted ? getKeyVault().t3 : null;
+      let totalQ = 0, answered = 0, rawScore = 0;
+
+      TRACK3_CASES.forEach(c => {
+        c.questions.forEach((q, qi) => {
+          totalQ++;
+          const key = `${c.id}_q${qi}`;
+          if (state.track3.answers[key] !== undefined) answered++;
+          if (submitted && state.track3.answers[key] === vaultT3[key].c) rawScore++;
+        });
+      });
+      const grade = submitted ? track3Grade(rawScore) : null;
+      const verdict = submitted ? getIntegrityVerdict('track3') : null;
+
+      return `
+        <div class="protected-zone">
+          <div class="mb-4 flex items-center justify-between gap-3 no-print">
+            <button type="button" data-nav="hub" class="inline-flex items-center gap-1.5 text-sm font-semibold theme-accent">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i><span>На головну лабораторії</span>
+            </button>
+            <span class="text-xs font-semibold theme-muted">Відповідей: ${answered} / ${totalQ}</span>
+          </div>
+
+          ${!submitted ? renderIntegrityBar('track3') : ''}
+          ${renderMascotBanner(true)}
+
+          <div class="glass-card rounded-2xl p-5 sm:p-6 mb-6">
+            <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">Модуль 3 • ГР3 • Кейси та аргументація</span>
+            <h1 class="text-xl sm:text-2xl font-extrabold mt-2 mb-1">Аналіз правових і життєвих ситуацій</h1>
+            <p class="text-sm theme-muted">Проаналізуйте 4 реальні кейси з громадянської освіти та дайте відповіді на 2 запитання до кожного.</p>
+          </div>
+
+          <div class="space-y-6 mb-6">
+            ${TRACK3_CASES.map(c => `
+              <div class="glass-card rounded-2xl p-5 sm:p-6">
+                <div class="inline-block px-2.5 py-1 rounded-full text-xs font-bold mb-2" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">${escapeHtml(c.badge)}</div>
+                <h2 class="text-lg font-extrabold mb-2">${escapeHtml(c.title)}</h2>
+                <div class="p-4 rounded-xl theme-subcard border-l-4 border-teal-500 text-sm leading-relaxed mb-4">${escapeHtml(c.story)}</div>
+                <div class="space-y-4">
+                  ${c.questions.map((q, qi) => {
+                    const key = `${c.id}_q${qi}`;
+                    const chosen = state.track3.answers[key];
+                    const vk = submitted ? vaultT3[key] : null;
+                    return `
+                      <div class="pt-3 border-t border-slate-200/60">
+                        <div class="text-sm font-bold mb-2.5">${qi + 1}. ${escapeHtml(q.q)}</div>
+                        <div class="space-y-2">
+                          ${q.options.map((opt, oi) => {
+                            const isSel = chosen === oi;
+                            let cls = 'border-slate-200 bg-white text-slate-800';
+                            if (submitted) {
+                              if (oi === vk.c) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                              else if (isSel && oi !== vk.c) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+                              else cls = 'border-slate-200 bg-slate-50 text-slate-500';
+                            } else if (isSel) {
+                              cls = 'border-teal-500 bg-teal-50 text-teal-950 font-semibold ring-2 ring-teal-400';
+                            }
+                            return `<button type="button" data-t3-key="${key}" data-t3-opt="${oi}" ${submitted ? 'disabled' : ''} class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm ${cls}">${escapeHtml(opt)}</button>`;
+                          }).join('')}
+                        </div>
+                        ${submitted ? `<div class="mt-2.5 p-3 rounded-xl theme-subcard border text-xs"><strong>Інсайт:</strong> ${escapeHtml(vk.i)}</div>` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${!submitted ? `
+            <div class="flex justify-end no-print">
+              <button type="button" id="btn-submit-t3" class="px-6 py-3 rounded-xl btn-primary text-sm font-bold shadow-md">Перевірити кейси</button>
+            </div>
+          ` : `
+            <div class="glass-card rounded-2xl p-6 border-2 border-indigo-400">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider theme-accent">Результат Модуля 3 (ГР3 • Кейси)</div>
+                  <div class="text-3xl font-extrabold mt-1">${grade} / 12 балів</div>
+                  <div class="text-sm theme-muted">Правильних рішень: ${rawScore} з 8</div>
+                </div>
+                <div class="flex flex-wrap gap-2 no-print">
+                  <button type="button" id="btn-send-t3" class="px-4 py-2.5 rounded-xl btn-primary text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="send" class="w-4 h-4"></i><span>${state.track3.sentToSheet ? 'Надіслати повторно' : 'Надіслати в таблицю'}</span></button>
+                  <button type="button" id="btn-copy-t3" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="copy" class="w-4 h-4"></i><span>Скопіювати звіт для Viber</span></button>
+                  <button type="button" id="btn-retry-t3" class="px-4 py-2.5 rounded-xl border border-indigo-400 text-xs font-bold">Пройти ще раз</button>
+                </div>
+              </div>
+              <div class="inline-block px-3 py-1.5 rounded-lg border text-xs font-bold mb-2 ${verdict.badgeCls}">${escapeHtml(verdict.summary)}</div>
+              <p class="text-xs theme-muted">Зробіть скріншот оцінки або скопіюйте звіт і надішліть вчителю у Viber.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function computeSummativeBreakdown() {
+      const vk = state.summative.variant;
+      const v = SUMMATIVE_VARIANTS[vk];
+      const kv = getKeyVault().sum[vk];
+      let b1 = 0, b2 = 0, b3 = 0, b4 = 0;
+
+      v.block1Items.forEach((_, idx) => {
+        if (state.summative.block1[idx] === kv.b1[idx]) b1 += 1;
+      });
+      kv.b2.forEach((rightId, idx) => {
+        if (state.summative.block2Order[idx] === rightId) b2 += 1;
+      });
+      v.block3Items.forEach(it => {
+        const k = kv.b3[it.id];
+        if (k.f === 1 && state.summative.block3Fakes[it.id]) {
+          b3 += 1;
+          if (state.summative.block3Fixes[it.id] === k.x) b3 += 1;
+        }
+      });
+      v.block4Cases.forEach(c => {
+        if (state.summative.block4[c.id] === kv.b4[c.id]) b4 += 2;
+      });
+      const total = b1 + b2 + b3 + b4;
+      return { b1, b2, b3, b4, total, grade12: score24To12(total) };
+    }
+
+    function renderSummative() {
+      const vKey = state.summative.variant;
+      const v = SUMMATIVE_VARIANTS[vKey];
+      const submitted = state.summative.submitted;
+      const b3SelectedCount = v.block3Items.filter(it => !!state.summative.block3Fakes[it.id]).length;
+      const breakdown = submitted ? computeSummativeBreakdown() : null;
+      const verdict = submitted ? getIntegrityVerdict('summative') : null;
+
+      const labelMap = {};
+      v.block2Items.forEach(item => { labelMap[item.id] = item.label; });
+
+      return `
+        <div class="protected-zone">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3 no-print">
+            <button type="button" data-nav="hub" class="inline-flex items-center gap-1.5 text-sm font-semibold theme-accent">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i><span>На головну лабораторії</span>
+            </button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${['1', '2', '3', '4', '5'].map(k => `
+                <button type="button" data-sum-variant="${k}" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${vKey === k ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-300'}">Варіант ${k}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${!submitted ? renderIntegrityBar('summative') : ''}
+          ${renderMascotBanner(true)}
+
+          <div class="glass-card rounded-2xl p-5 sm:p-6 mb-6 border-l-4 border-amber-500">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Підсумкова робота • ${escapeHtml(v.title)}</span>
+              <span class="text-xs font-bold theme-muted">Максимум: 24 бали → шкала 1–12</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold mb-1">Семестрова підсумкова робота (Розділи 1–3)</h1>
+            <p class="text-sm theme-muted">Виконайте 4 аналітичні блоки (6 + 6 + 8 + 4 = 24 бали) та заповніть Блок 5 рефлексії. З міркувань академічної доброчесності правильні ключі після завершення не розкриваються.</p>
+          </div>
+
+          <!-- Block 1 -->
+          <section class="glass-card rounded-2xl p-5 sm:p-6 mb-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-base sm:text-lg font-extrabold">Блок 1. Понятійний аналіз (6 балів)</h2>
+              <span class="text-xs font-semibold theme-accent">6 ситуацій • 8 термінів (2 зайві)</span>
+            </div>
+            <div class="space-y-3">
+              ${v.block1Items.map((it, idx) => {
+                const val = state.summative.block1[idx] || '';
+                return `
+                  <div class="p-4 rounded-xl border theme-subcard">
+                    <div class="text-sm font-medium mb-2.5"><strong>${idx + 1}.</strong> ${escapeHtml(it.situation)}</div>
+                    <select data-sum-b1="${idx}" ${submitted ? 'disabled' : ''} class="w-full sm:w-80 px-3 py-2 rounded-lg border theme-input text-sm font-semibold outline-none">
+                      <option value="">— Оберіть поняття —</option>
+                      ${v.block1Terms.map(term => `<option value="${escapeHtml(term)}" ${val === term ? 'selected' : ''}>${escapeHtml(term)}</option>`).join('')}
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Block 2 -->
+          <section class="glass-card rounded-2xl p-5 sm:p-6 mb-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-base sm:text-lg font-extrabold">Блок 2. Логічна послідовність (6 балів)</h2>
+              <span class="text-xs font-semibold theme-accent">По 1 балу за точну позицію</span>
+            </div>
+            <p class="text-sm theme-muted mb-4">${escapeHtml(v.block2Title)} Використовуйте кнопки ↑ / ↓.</p>
+            <div class="space-y-2">
+              ${state.summative.block2Order.map((id, idx) => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl border bg-white border-slate-200">
+                  <div class="flex items-center gap-3 text-sm font-medium">
+                    <span class="w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">${idx + 1}</span>
+                    <span>${escapeHtml(labelMap[id] || '')}</span>
+                  </div>
+                  ${!submitted ? `
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" data-sum-move="up" data-sum-idx="${idx}" ${idx === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg border border-slate-300 bg-slate-50 disabled:opacity-35 flex items-center justify-center font-bold">↑</button>
+                      <button type="button" data-sum-move="down" data-sum-idx="${idx}" ${idx === 5 ? 'disabled' : ''} class="w-8 h-8 rounded-lg border border-slate-300 bg-slate-50 disabled:opacity-35 flex items-center justify-center font-bold">↓</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Block 3 -->
+          <section class="glass-card rounded-2xl p-5 sm:p-6 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h2 class="text-base sm:text-lg font-extrabold">Блок 3. Фактчекінг (8 балів)</h2>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${b3SelectedCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">Позначено фейків: ${b3SelectedCount} / 4</span>
+            </div>
+            <p class="text-sm theme-muted mb-4">Серед 6 тверджень знайдіть рівно 4 фейки (+1 бал за виявлення, +1 бал за правильне виправлення).</p>
+            <div class="space-y-3">
+              ${v.block3Items.map((it, idx) => {
+                const marked = !!state.summative.block3Fakes[it.id];
+                const chosenFix = state.summative.block3Fixes[it.id];
+                return `
+                  <div class="p-4 rounded-xl border-2 bg-white ${marked ? 'border-amber-400' : 'border-slate-200'}">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div class="text-sm font-medium"><strong>${idx + 1}.</strong> ${escapeHtml(it.text)}</div>
+                      <button type="button" data-sum-b3-toggle="${it.id}" ${submitted ? 'disabled' : ''} class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border ${marked ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 border-slate-300'}">
+                        ${marked ? '🚩 Фейк' : 'Позначити фейк'}
+                      </button>
+                    </div>
+                    ${marked ? `
+                      <div class="mt-3 pt-2.5 border-t border-amber-300/60 space-y-1.5">
+                        ${it.fixes.map((fix, fi) => {
+                          const isChosen = chosenFix === fi;
+                          const fCls = isChosen ? 'border-sky-500 bg-sky-50 text-sky-950 font-semibold ring-2 ring-sky-400' : 'border-slate-200 bg-white text-slate-700';
+                          return `<button type="button" data-sum-b3-fix-id="${it.id}" data-sum-b3-fix-idx="${fi}" ${submitted ? 'disabled' : ''} class="w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm ${fCls}">${escapeHtml(fix)}</button>`;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Block 4 -->
+          <section class="glass-card rounded-2xl p-5 sm:p-6 mb-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-base sm:text-lg font-extrabold">Блок 4. Прикладні кейси (4 бали)</h2>
+              <span class="text-xs font-semibold theme-accent">По 2 бали за кейс</span>
+            </div>
+            <div class="space-y-4">
+              ${v.block4Cases.map(c => {
+                const chosen = state.summative.block4[c.id];
+                return `
+                  <div class="p-4 rounded-xl border theme-subcard">
+                    <div class="text-sm font-extrabold theme-accent mb-1">${escapeHtml(c.title)}</div>
+                    <p class="text-sm theme-muted mb-3">${escapeHtml(c.prompt)}</p>
+                    <div class="space-y-2">
+                      ${c.options.map((opt, oi) => {
+                        const isSel = chosen === oi;
+                        const cls = isSel ? 'border-teal-500 bg-teal-50 text-teal-950 font-semibold ring-2 ring-teal-400' : 'border-slate-200 bg-white text-slate-800';
+                        return `<button type="button" data-sum-b4-id="${c.id}" data-sum-b4-opt="${oi}" ${submitted ? 'disabled' : ''} class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm ${cls}">${escapeHtml(opt)}</button>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Block 5 -->
+          <section class="glass-card rounded-2xl p-5 sm:p-6 mb-6">
+            <h2 class="text-base sm:text-lg font-extrabold mb-2">Блок 5. Рефлексія та громадянський висновок</h2>
+            <p class="text-xs sm:text-sm theme-muted mb-3">Оцініть власну впевненість у темах Розділів 1–3 та сформулюйте одне правило, яке ви застосовуватимете в житті.</p>
+            <div class="flex flex-wrap gap-2 mb-3">
+              ${['Впевнено орієнтуюся в усіх темах', 'Добре розумію, але хочу повторити механізми захисту прав', 'Потребую додаткової практики у кейсах і медіації'].map(opt => `
+                <button type="button" data-sum-refl="${escapeHtml(opt)}" ${submitted ? 'disabled' : ''} class="px-3 py-1.5 rounded-full text-xs font-semibold border ${state.summative.reflectionRating === opt ? 'btn-primary border-transparent' : 'bg-white text-slate-700 border-slate-300'}">${escapeHtml(opt)}</button>
+              `).join('')}
+            </div>
+            <textarea id="sum-reflection-text" rows="2" ${submitted ? 'disabled' : ''} placeholder="Мій головний висновок із Розділів 1–3..." class="w-full px-3.5 py-2.5 rounded-xl border theme-input outline-none text-sm">${escapeHtml(state.summative.reflectionText)}</textarea>
+          </section>
+
+          ${!submitted ? `
+            <div class="flex justify-end no-print">
+              <button type="button" id="btn-submit-sum" class="px-7 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white text-sm font-bold shadow-md">
+                Завершити та перевірити підсумкову роботу
+              </button>
+            </div>
+          ` : `
+            <div class="glass-card rounded-2xl p-6 border-2 border-amber-400">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Підсумкова робота • ${escapeHtml(v.title)}</div>
+                  <div class="text-3xl font-extrabold mt-1">${breakdown.grade12} / 12 балів</div>
+                  <div class="text-sm theme-muted font-medium">Набрано ${breakdown.total} з 24 балів (Б1: ${breakdown.b1}/6 • Б2: ${breakdown.b2}/6 • Б3: ${breakdown.b3}/8 • Б4: ${breakdown.b4}/4)</div>
+                </div>
+                <div class="flex flex-wrap gap-2 no-print">
+                  <button type="button" id="btn-send-sum" class="px-4 py-2.5 rounded-xl btn-primary text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="send" class="w-4 h-4"></i><span>${state.summative.sentToSheet ? 'Надіслати повторно' : 'Надіслати в таблицю'}</span></button>
+                  <button type="button" id="btn-copy-sum" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="copy" class="w-4 h-4"></i><span>Скопіювати звіт для Viber</span></button>
+                  <button type="button" id="btn-retry-sum" class="px-4 py-2.5 rounded-xl border border-amber-400 text-xs font-bold">Спробувати інший варіант</button>
+                </div>
+              </div>
+              <div class="inline-block px-3 py-1.5 rounded-lg border text-xs font-bold mb-2 ${verdict.badgeCls}">${escapeHtml(verdict.summary)}</div>
+              <p class="text-xs theme-muted">Правильні ключі підсумкової роботи доступні лише вчителю. Зробіть скріншот оцінки або скопіюйте звіт і надішліть вчителю у Viber.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderTeacherPanel() {
+      const kv = getKeyVault();
+      return `
+        <div class="mb-4 flex items-center justify-between gap-3 no-print">
+          <button type="button" data-nav="hub" class="inline-flex items-center gap-1.5 text-sm font-semibold theme-accent">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i><span>Повернутися до учнівського режиму</span>
+          </button>
+          <button type="button" id="btn-lock-teacher" class="px-3.5 py-1.5 rounded-lg border border-rose-300 bg-rose-50 text-rose-800 text-xs font-bold">Вийти з режиму учителя</button>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 mb-6 border-2 border-amber-400">
+          <h1 class="text-xl font-extrabold mb-2">Панель учителя • Ключі, Антисписування 2.0 та Google Таблиця</h1>
+          <p class="text-sm theme-muted mb-4">Результати записуються на аркуш <strong>«${escapeHtml(SHEET_NAME)}»</strong> разом із телеметрією чесності (час виконання, виходи з вкладки, розділення екрана) у колонці «Коментар / Рефлексія».</p>
+          <div class="mb-4">
+            <label for="teacher-sheet-url" class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1">URL вебдодатка Apps Script</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="teacher-sheet-url" type="url" value="${escapeHtml(state.sheetUrl)}" class="flex-1 px-3.5 py-2 rounded-xl border theme-input text-xs font-mono" />
+              <button type="button" id="btn-save-sheet-url" class="px-4 py-2 rounded-xl btn-primary text-xs font-bold">Зберегти URL</button>
+            </div>
+          </div>
+          <button type="button" id="btn-copy-apps-script" class="px-4 py-2 rounded-xl border border-teal-400 text-xs font-bold inline-flex items-center gap-1.5">
+            <i data-lucide="code" class="w-4 h-4"></i><span>Скопіювати код Apps Script</span>
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <div class="glass-card rounded-2xl p-5">
+            <h2 class="text-base font-extrabold theme-accent mb-3">Ключі: Модуль 1 (ГР1)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              ${['1', '2'].map(sk => `
+                <div class="p-3 rounded-xl theme-subcard border">
+                  <div class="font-bold mb-2">Спроба ${sk}</div>
+                  <ol class="space-y-1 list-decimal list-inside theme-muted">
+                    ${TRACK1_SETS[sk].map(q => {
+                      const ci = kv.t1[sk][q.id];
+                      return `<li><strong>${String.fromCharCode(65 + ci)}</strong> — ${escapeHtml(q.options[ci])} (${escapeHtml(q.ref)})</li>`;
+                    }).join('')}
+                  </ol>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <h2 class="text-base font-extrabold theme-accent mb-3">Ключі: Модуль 2 (ГР2 — Фейки)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              ${['1', '2'].map(sk => `
+                <div class="p-3 rounded-xl theme-subcard border">
+                  <div class="font-bold mb-2">Спроба ${sk}</div>
+                  <ul class="space-y-1.5 theme-muted">
+                    ${TRACK2_SETS[sk].map((it, i) => {
+                      const k = kv.t2[sk][it.id];
+                      return `<li><strong>#${i + 1}</strong> — ${k.f === 1 ? `<span class="text-rose-600 font-bold">ФЕЙК</span> (випр.: ${escapeHtml(it.fixes[k.x])})` : '<span class="text-emerald-600 font-bold">ПРАВДА</span>'}</li>`;
+                    }).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <h2 class="text-base font-extrabold theme-accent mb-3">Ключі: Модуль 3 (ГР3 — Кейси)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              ${TRACK3_CASES.map(c => `
+                <div class="p-3 rounded-xl theme-subcard border">
+                  <div class="font-bold mb-1">${escapeHtml(c.title)}</div>
+                  ${c.questions.map((q, qi) => {
+                    const ci = kv.t3[`${c.id}_q${qi}`].c;
+                    return `<div class="theme-muted mt-1"><strong>П${qi + 1}:</strong> ${escapeHtml(q.options[ci])}</div>`;
+                  }).join('')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <h2 class="text-base font-extrabold theme-accent mb-3">Ключі: Підсумкова робота (Варіанти 1–5)</h2>
+            <div class="space-y-3 text-xs">
+              ${['1', '2', '3', '4', '5'].map(vk => {
+                const v = SUMMATIVE_VARIANTS[vk];
+                const sk = kv.sum[vk];
+                const b2Map = {};
+                v.block2Items.forEach(x => { b2Map[x.id] = x.label; });
+                return `
+                  <div class="p-3.5 rounded-xl theme-subcard border">
+                    <div class="font-extrabold mb-1.5">${escapeHtml(v.title)}</div>
+                    <div class="mb-1 theme-muted"><strong>Блок 1:</strong> ${sk.b1.map((ans, i) => `${i + 1}–${escapeHtml(ans)}`).join('; ')}</div>
+                    <div class="mb-1 theme-muted"><strong>Блок 2 (порядок):</strong> ${sk.b2.map((id, i) => `${i + 1}. ${escapeHtml(b2Map[id] || '')}`).join(' → ')}</div>
+                    <div class="mb-1 theme-muted"><strong>Блок 3 (фейки):</strong> ${v.block3Items.map((it, i) => sk.b3[it.id].f === 1 ? `#${i + 1}` : null).filter(Boolean).join(', ')}</div>
+                    <div class="theme-muted"><strong>Блок 4:</strong> ${v.block4Cases.map((c, i) => `Кейс ${i + 1}: ${escapeHtml(c.options[sk.b4[c.id]])}`).join(' | ')}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+      applySkin(state.skin);
+      updateHeader();
+      if (state.view === 'track1') { ensureIntegrityStarted('track1'); root.innerHTML = renderTrack1(); }
+      else if (state.view === 'track2') { ensureIntegrityStarted('track2'); root.innerHTML = renderTrack2(); }
+      else if (state.view === 'track3') { ensureIntegrityStarted('track3'); root.innerHTML = renderTrack3(); }
+      else if (state.view === 'summative') { ensureIntegrityStarted('summative'); root.innerHTML = renderSummative(); }
+      else if (state.view === 'teacher' && state.teacherUnlocked) { root.innerHTML = renderTeacherPanel(); }
+      else { root.innerHTML = renderHub(); }
+
+      bindViewEvents();
+      checkSplitScreen();
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function bindViewEvents() {
+      const mascotBtn = document.getElementById('btn-mascot-interact');
+      if (mascotBtn) {
+        mascotBtn.addEventListener('click', () => {
+          state.mascotQuoteIdx = (state.mascotQuoteIdx + 1) % 4;
+          saveState();
+          render();
+          const freshBtn = document.getElementById('btn-mascot-interact');
+          if (freshBtn) {
+            freshBtn.classList.add('mascot-pop');
+            setTimeout(() => freshBtn.classList.remove('mascot-pop'), 380);
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-nav');
+          if (target !== 'hub' && !requireStudentName()) return;
+          state.view = target;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      const nameInput = document.getElementById('student-name-input');
+      if (nameInput) nameInput.addEventListener('input', e => { state.studentName = e.target.value; saveState(); updateHeader(); });
+      const classInput = document.getElementById('student-class-input');
+      if (classInput) classInput.addEventListener('input', e => { state.studentClass = e.target.value; saveState(); updateHeader(); });
+
+      // Track 1
+      document.querySelectorAll('[data-t1-attempt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const att = btn.getAttribute('data-t1-attempt');
+          if (state.track1.attempt === att) return;
+          state.track1.attempt = att;
+          state.track1.answers = {};
+          state.track1.hintsOpen = {};
+          state.track1.submitted = false;
+          state.track1.sentToSheet = false;
+          resetIntegrity('track1');
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-t1-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.track1.submitted) return;
+          state.track1.answers[btn.getAttribute('data-t1-q')] = parseInt(btn.getAttribute('data-t1-opt'), 10);
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-t1-hint]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-t1-hint');
+          state.track1.hintsOpen[qid] = !state.track1.hintsOpen[qid];
+          saveState();
+          render();
+        });
+      });
+      const btnSubT1 = document.getElementById('btn-submit-t1');
+      if (btnSubT1) {
+        btnSubT1.addEventListener('click', () => {
+          const items = TRACK1_SETS[state.track1.attempt];
+          const unanswered = items.filter(q => state.track1.answers[q.id] === undefined).length;
+          if (unanswered > 0) { showToast(`Дайте відповідь ще на ${unanswered} запитань.`, 'warn'); return; }
+          const vaultT1 = getKeyVault().t1[state.track1.attempt];
+          let raw = 0;
+          items.forEach(q => { if (state.track1.answers[q.id] === vaultT1[q.id]) raw++; });
+          const g = track1Grade(raw, state.track1.attempt);
+          freezeIntegrity('track1');
+          state.track1.submitted = true;
+          state.track1.lastRaw = raw;
+          state.track1.bestGrade = Math.max(state.track1.bestGrade || 0, g);
+          saveState();
+          render();
+          if (g >= 10) triggerConfetti();
+        });
+      }
+      const btnSendT1 = document.getElementById('btn-send-t1');
+      if (btnSendT1) {
+        btnSendT1.addEventListener('click', () => {
+          const g = track1Grade(state.track1.lastRaw, state.track1.attempt);
+          const v = getIntegrityVerdict('track1');
+          sendToGoogleSheet({
+            sheetName: SHEET_NAME,
+            studentName: state.studentName.trim(),
+            studentClass: state.studentClass.trim() || '10 клас',
+            trackTitle: '10 кл. ГО — Модуль 1 (ГР1)',
+            attemptOrVariant: `Спроба ${state.track1.attempt}`,
+            rawScore: `${state.track1.lastRaw}/10`,
+            grade12: g,
+            details: v.summary
+          }, () => { state.track1.sentToSheet = true; saveState(); render(); });
+        });
+      }
+      const btnCopyT1 = document.getElementById('btn-copy-t1');
+      if (btnCopyT1) {
+        btnCopyT1.addEventListener('click', () => {
+          const g = track1Grade(state.track1.lastRaw, state.track1.attempt);
+          const v = getIntegrityVerdict('track1');
+          copyText(`Громадянська освіта (10 клас) | ${state.studentName.trim()} | Модуль 1 (ГР1, Спроба ${state.track1.attempt}) | ${state.track1.lastRaw}/10 → ${g}/12 | [${v.summary}]`, 'Звіт скопійовано для Viber');
+        });
+      }
+      const btnRetryT1 = document.getElementById('btn-retry-t1');
+      if (btnRetryT1) {
+        btnRetryT1.addEventListener('click', () => {
+          state.track1.attempt = state.track1.attempt === '1' ? '2' : '1';
+          state.track1.answers = {};
+          state.track1.hintsOpen = {};
+          state.track1.submitted = false;
+          state.track1.sentToSheet = false;
+          resetIntegrity('track1');
+          saveState();
+          render();
+        });
+      }
+
+      // Track 2
+      document.querySelectorAll('[data-t2-attempt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const att = btn.getAttribute('data-t2-attempt');
+          if (state.track2.attempt === att) return;
+          state.track2.attempt = att;
+          state.track2.selectedFakes = {};
+          state.track2.chosenFixes = {};
+          state.track2.submitted = false;
+          state.track2.sentToSheet = false;
+          resetIntegrity('track2');
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-t2-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.track2.submitted) return;
+          const id = btn.getAttribute('data-t2-toggle');
+          const items = TRACK2_SETS[state.track2.attempt];
+          const curCount = items.filter(it => !!state.track2.selectedFakes[it.id]).length;
+          if (!state.track2.selectedFakes[id] && curCount >= 4) { showToast('Можна позначити не більше 4 фейків.', 'warn'); return; }
+          state.track2.selectedFakes[id] = !state.track2.selectedFakes[id];
+          if (!state.track2.selectedFakes[id]) delete state.track2.chosenFixes[id];
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-t2-fix-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.track2.submitted) return;
+          state.track2.chosenFixes[btn.getAttribute('data-t2-fix-id')] = parseInt(btn.getAttribute('data-t2-fix-idx'), 10);
+          saveState();
+          render();
+        });
+      });
+      const btnSubT2 = document.getElementById('btn-submit-t2');
+      if (btnSubT2) {
+        btnSubT2.addEventListener('click', () => {
+          const items = TRACK2_SETS[state.track2.attempt];
+          const selected = items.filter(it => !!state.track2.selectedFakes[it.id]);
+          if (selected.length !== 4) { showToast(`Позначте рівно 4 фейки (зараз ${selected.length}).`, 'warn'); return; }
+          if (selected.some(it => state.track2.chosenFixes[it.id] === undefined)) { showToast('Оберіть виправлення для кожного з 4 фейків.', 'warn'); return; }
+          const vaultT2 = getKeyVault().t2[state.track2.attempt];
+          let raw = 0;
+          items.forEach(it => {
+            const k = vaultT2[it.id];
+            if (k.f === 1 && state.track2.selectedFakes[it.id]) {
+              raw += 1;
+              if (state.track2.chosenFixes[it.id] === k.x) raw += 1;
+            }
+          });
+          const g = track2Grade(raw, state.track2.attempt);
+          freezeIntegrity('track2');
+          state.track2.submitted = true;
+          state.track2.lastRaw = raw;
+          state.track2.bestGrade = Math.max(state.track2.bestGrade || 0, g);
+          saveState();
+          render();
+          if (g >= 10) triggerConfetti();
+        });
+      }
+      const btnSendT2 = document.getElementById('btn-send-t2');
+      if (btnSendT2) {
+        btnSendT2.addEventListener('click', () => {
+          const g = track2Grade(state.track2.lastRaw, state.track2.attempt);
+          const v = getIntegrityVerdict('track2');
+          sendToGoogleSheet({
+            sheetName: SHEET_NAME,
+            studentName: state.studentName.trim(),
+            studentClass: state.studentClass.trim() || '10 клас',
+            trackTitle: '10 кл. ГО — Модуль 2 (ГР2)',
+            attemptOrVariant: `Спроба ${state.track2.attempt}`,
+            rawScore: `${state.track2.lastRaw}/8`,
+            grade12: g,
+            details: v.summary
+          }, () => { state.track2.sentToSheet = true; saveState(); render(); });
+        });
+      }
+      const btnCopyT2 = document.getElementById('btn-copy-t2');
+      if (btnCopyT2) {
+        btnCopyT2.addEventListener('click', () => {
+          const g = track2Grade(state.track2.lastRaw, state.track2.attempt);
+          const v = getIntegrityVerdict('track2');
+          copyText(`Громадянська освіта (10 клас) | ${state.studentName.trim()} | Модуль 2 (ГР2, Спроба ${state.track2.attempt}) | ${state.track2.lastRaw}/8 → ${g}/12 | [${v.summary}]`, 'Звіт скопійовано для Viber');
+        });
+      }
+      const btnRetryT2 = document.getElementById('btn-retry-t2');
+      if (btnRetryT2) {
+        btnRetryT2.addEventListener('click', () => {
+          state.track2.attempt = state.track2.attempt === '1' ? '2' : '1';
+          state.track2.selectedFakes = {};
+          state.track2.chosenFixes = {};
+          state.track2.submitted = false;
+          state.track2.sentToSheet = false;
+          resetIntegrity('track2');
+          saveState();
+          render();
+        });
+      }
+
+      // Track 3
+      document.querySelectorAll('[data-t3-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.track3.submitted) return;
+          state.track3.answers[btn.getAttribute('data-t3-key')] = parseInt(btn.getAttribute('data-t3-opt'), 10);
+          saveState();
+          render();
+        });
+      });
+      const btnSubT3 = document.getElementById('btn-submit-t3');
+      if (btnSubT3) {
+        btnSubT3.addEventListener('click', () => {
+          const vaultT3 = getKeyVault().t3;
+          let missing = 0, raw = 0;
+          TRACK3_CASES.forEach(c => {
+            c.questions.forEach((_, qi) => {
+              const key = `${c.id}_q${qi}`;
+              if (state.track3.answers[key] === undefined) missing++;
+              else if (state.track3.answers[key] === vaultT3[key].c) raw++;
+            });
+          });
+          if (missing > 0) { showToast(`Дайте відповідь ще на ${missing} запитань у кейсах.`, 'warn'); return; }
+          const g = track3Grade(raw);
+          freezeIntegrity('track3');
+          state.track3.submitted = true;
+          state.track3.lastRaw = raw;
+          state.track3.bestGrade = Math.max(state.track3.bestGrade || 0, g);
+          saveState();
+          render();
+          if (g >= 10) triggerConfetti();
+        });
+      }
+      const btnSendT3 = document.getElementById('btn-send-t3');
+      if (btnSendT3) {
+        btnSendT3.addEventListener('click', () => {
+          const g = track3Grade(state.track3.lastRaw);
+          const v = getIntegrityVerdict('track3');
+          sendToGoogleSheet({
+            sheetName: SHEET_NAME,
+            studentName: state.studentName.trim(),
+            studentClass: state.studentClass.trim() || '10 клас',
+            trackTitle: '10 кл. ГО — Модуль 3 (ГР3)',
+            attemptOrVariant: '4 кейси',
+            rawScore: `${state.track3.lastRaw}/8`,
+            grade12: g,
+            details: v.summary
+          }, () => { state.track3.sentToSheet = true; saveState(); render(); });
+        });
+      }
+      const btnCopyT3 = document.getElementById('btn-copy-t3');
+      if (btnCopyT3) {
+        btnCopyT3.addEventListener('click', () => {
+          const g = track3Grade(state.track3.lastRaw);
+          const v = getIntegrityVerdict('track3');
+          copyText(`Громадянська освіта (10 клас) | ${state.studentName.trim()} | Модуль 3 (ГР3, Кейси) | ${state.track3.lastRaw}/8 → ${g}/12 | [${v.summary}]`, 'Звіт скопійовано для Viber');
+        });
+      }
+      const btnRetryT3 = document.getElementById('btn-retry-t3');
+      if (btnRetryT3) {
+        btnRetryT3.addEventListener('click', () => {
+          state.track3.answers = {};
+          state.track3.submitted = false;
+          state.track3.sentToSheet = false;
+          resetIntegrity('track3');
+          saveState();
+          render();
+        });
+      }
+
+      // Summative
+      document.querySelectorAll('[data-sum-variant]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const vk = btn.getAttribute('data-sum-variant');
+          if (state.summative.variant === vk) return;
+          state.summative.variant = vk;
+          state.summative.block1 = {};
+          state.summative.block2Order = [...SUMMATIVE_VARIANTS[vk].block2InitialOrder];
+          state.summative.block3Fakes = {};
+          state.summative.block3Fixes = {};
+          state.summative.block4 = {};
+          state.summative.submitted = false;
+          state.summative.sentToSheet = false;
+          resetIntegrity('summative');
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b1]').forEach(sel => {
+        sel.addEventListener('change', e => { state.summative.block1[sel.getAttribute('data-sum-b1')] = e.target.value; saveState(); });
+      });
+      document.querySelectorAll('[data-sum-move]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.summative.submitted) return;
+          const dir = btn.getAttribute('data-sum-move');
+          const idx = parseInt(btn.getAttribute('data-sum-idx'), 10);
+          const arr = [...state.summative.block2Order];
+          const swapIdx = dir === 'up' ? idx - 1 : idx + 1;
+          if (swapIdx < 0 || swapIdx >= arr.length) return;
+          [arr[idx], arr[swapIdx]] = [arr[swapIdx], arr[idx]];
+          state.summative.block2Order = arr;
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b3-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.summative.submitted) return;
+          const id = btn.getAttribute('data-sum-b3-toggle');
+          const v = SUMMATIVE_VARIANTS[state.summative.variant];
+          const curCount = v.block3Items.filter(it => !!state.summative.block3Fakes[it.id]).length;
+          if (!state.summative.block3Fakes[id] && curCount >= 4) { showToast('У Блоці 3 можна позначити рівно 4 фейки.', 'warn'); return; }
+          state.summative.block3Fakes[id] = !state.summative.block3Fakes[id];
+          if (!state.summative.block3Fakes[id]) delete state.summative.block3Fixes[id];
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b3-fix-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.summative.submitted) return;
+          state.summative.block3Fixes[btn.getAttribute('data-sum-b3-fix-id')] = parseInt(btn.getAttribute('data-sum-b3-fix-idx'), 10);
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-b4-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.summative.submitted) return;
+          state.summative.block4[btn.getAttribute('data-sum-b4-id')] = parseInt(btn.getAttribute('data-sum-b4-opt'), 10);
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sum-refl]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.summative.submitted) return;
+          state.summative.reflectionRating = btn.getAttribute('data-sum-refl');
+          saveState();
+          render();
+        });
+      });
+      const reflText = document.getElementById('sum-reflection-text');
+      if (reflText) reflText.addEventListener('input', e => { state.summative.reflectionText = e.target.value; saveState(); });
+
+      const btnSubSum = document.getElementById('btn-submit-sum');
+      if (btnSubSum) {
+        btnSubSum.addEventListener('click', () => {
+          const v = SUMMATIVE_VARIANTS[state.summative.variant];
+          if (!v.block1Items.every((_, i) => !!(state.summative.block1[i] || ''))) { showToast('Заповніть усі 6 пунктів Блоку 1.', 'warn'); return; }
+          const b3Sel = v.block3Items.filter(it => !!state.summative.block3Fakes[it.id]);
+          if (b3Sel.length !== 4) { showToast('У Блоці 3 позначте рівно 4 фейки.', 'warn'); return; }
+          if (b3Sel.some(it => state.summative.block3Fixes[it.id] === undefined)) { showToast('Оберіть виправлення для кожного фейку в Блоці 3.', 'warn'); return; }
+          if (!v.block4Cases.every(c => state.summative.block4[c.id] !== undefined)) { showToast('Дайте відповідь на обидва кейси у Блоці 4.', 'warn'); return; }
+
+          freezeIntegrity('summative');
+          const res = computeSummativeBreakdown();
+          state.summative.submitted = true;
+          state.summative.lastRaw = res.total;
+          state.summative.bestGrade = Math.max(state.summative.bestGrade || 0, res.grade12);
+          saveState();
+          render();
+          if (res.grade12 >= 10) triggerConfetti();
+        });
+      }
+      const btnSendSum = document.getElementById('btn-send-sum');
+      if (btnSendSum) {
+        btnSendSum.addEventListener('click', () => {
+          const res = computeSummativeBreakdown();
+          const v = getIntegrityVerdict('summative');
+          const refl = [state.summative.reflectionRating, state.summative.reflectionText].filter(Boolean).join(' — ');
+          sendToGoogleSheet({
+            sheetName: SHEET_NAME,
+            studentName: state.studentName.trim(),
+            studentClass: state.studentClass.trim() || '10 клас',
+            trackTitle: '10 кл. ГО — Підсумкова робота (Розділи 1–3)',
+            attemptOrVariant: `Варіант ${state.summative.variant}`,
+            rawScore: `${res.total}/24 (Б1:${res.b1}, Б2:${res.b2}, Б3:${res.b3}, Б4:${res.b4})`,
+            grade12: res.grade12,
+            details: `[${v.summary}]${refl ? ' | ' + refl : ''}`
+          }, () => { state.summative.sentToSheet = true; saveState(); render(); });
+        });
+      }
+      const btnCopySum = document.getElementById('btn-copy-sum');
+      if (btnCopySum) {
+        btnCopySum.addEventListener('click', () => {
+          const res = computeSummativeBreakdown();
+          const v = getIntegrityVerdict('summative');
+          copyText(`Громадянська освіта (10 клас) | ${state.studentName.trim()} | Підсумкова (Варіант ${state.summative.variant}) | ${res.total}/24 → ${res.grade12}/12 | [${v.summary}]`, 'Звіт скопійовано для Viber');
+        });
+      }
+      const btnRetrySum = document.getElementById('btn-retry-sum');
+      if (btnRetrySum) {
+        btnRetrySum.addEventListener('click', () => {
+          const nextVar = String((parseInt(state.summative.variant, 10) % 5) + 1);
+          state.summative.variant = nextVar;
+          state.summative.block1 = {};
+          state.summative.block2Order = [...SUMMATIVE_VARIANTS[nextVar].block2InitialOrder];
+          state.summative.block3Fakes = {};
+          state.summative.block3Fixes = {};
+          state.summative.block4 = {};
+          state.summative.submitted = false;
+          state.summative.sentToSheet = false;
+          resetIntegrity('summative');
+          saveState();
+          render();
+        });
+      }
+
+      // Teacher panel
+      const btnLock = document.getElementById('btn-lock-teacher');
+      if (btnLock) btnLock.addEventListener('click', () => { state.teacherUnlocked = false; state.view = 'hub'; saveState(); render(); });
+      const btnSaveUrl = document.getElementById('btn-save-sheet-url');
+      if (btnSaveUrl) btnSaveUrl.addEventListener('click', () => {
+        const inp = document.getElementById('teacher-sheet-url');
+        if (inp) { state.sheetUrl = inp.value.trim() || DEFAULT_SHEET_URL; saveState(); showToast('URL збережено.', 'success'); }
+      });
+      const btnCopyScript = document.getElementById('btn-copy-apps-script');
+      if (btnCopyScript) btnCopyScript.addEventListener('click', () => copyText(APPS_SCRIPT_CODE, 'Код Google Apps Script скопійовано.'));
+    }
+
+    function initAntiCheatListeners() {
+      function isFormField(target) {
+        return target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
+      }
+      ['contextmenu', 'copy', 'cut', 'selectstart', 'dragstart'].forEach(evt => {
+        document.addEventListener(evt, e => {
+          if (isActiveTestView() && !isFormField(e.target)) {
+            e.preventDefault();
+          }
+        });
+      });
+      document.addEventListener('keydown', e => {
+        if (!isActiveTestView()) return;
+        const k = (e.key || '').toLowerCase();
+        const blocked = e.key === 'F12' || ((e.ctrlKey || e.metaKey) && ['c', 'u', 'p'].includes(k)) || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k));
+        if (blocked && !isFormField(e.target)) {
+          e.preventDefault();
+          showToast('Копіювання та інструменти розробника вимкнено під час тесту.', 'warn');
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) handleLeaveEvent();
+        else handleReturnEvent();
+      });
+      window.addEventListener('blur', handleLeaveEvent);
+      window.addEventListener('focus', handleReturnEvent);
+      window.addEventListener('resize', checkSplitScreen);
+
+      const btnRecheck = document.getElementById('btn-recheck-fullscreen');
+      if (btnRecheck) btnRecheck.addEventListener('click', checkSplitScreen);
+    }
+
+    function initGlobalListeners() {
+      document.querySelectorAll('[data-skin-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextSkin = btn.getAttribute('data-skin-btn');
+          applySkin(nextSkin);
+          saveState();
+          render();
+          showToast(`Активовано скін: ${SKIN_META[nextSkin].name}`, 'info');
+        });
+      });
+
+      const btnHome = document.getElementById('btn-home');
+      if (btnHome) btnHome.addEventListener('click', () => { state.view = 'hub'; saveState(); render(); });
+      const btnPrint = document.getElementById('btn-print');
+      if (btnPrint) btnPrint.addEventListener('click', () => window.print());
+
+      const modal = document.getElementById('teacher-modal');
+      const pinInput = document.getElementById('teacher-pin-input');
+      const pinErr = document.getElementById('teacher-pin-error');
+
+      function openModal() {
+        if (state.teacherUnlocked) { state.view = 'teacher'; saveState(); render(); return; }
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          if (pinInput) { pinInput.value = ''; pinInput.focus(); }
+          if (pinErr) pinErr.classList.add('hidden');
+        }
+      }
+      function closeModal() {
+        if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+      }
+      function submitPin() {
+        if (!pinInput) return;
+        if (pinInput.value.trim() === TEACHER_PIN) {
+          state.teacherUnlocked = true;
+          state.view = 'teacher';
+          saveState();
+          closeModal();
+          render();
+          showToast('Режим учителя активовано.', 'success');
+        } else if (pinErr) {
+          pinErr.classList.remove('hidden');
+        }
+      }
+
+      const btnTeacher = document.getElementById('btn-teacher');
+      if (btnTeacher) btnTeacher.addEventListener('click', openModal);
+      const btnClosePin = document.getElementById('btn-close-pin');
+      if (btnClosePin) btnClosePin.addEventListener('click', closeModal);
+      const btnCancelPin = document.getElementById('btn-cancel-pin');
+      if (btnCancelPin) btnCancelPin.addEventListener('click', closeModal);
+      const btnSubmitPin = document.getElementById('btn-submit-pin');
+      if (btnSubmitPin) btnSubmitPin.addEventListener('click', submitPin);
+      if (pinInput) pinInput.addEventListener('keydown', e => { if (e.key === 'Enter') submitPin(); });
+    }
+
+    initSnowflakes();
+    initAntiCheatListeners();
+    initGlobalListeners();
+    startLiveTimer();
+    render();
+  </script>
+</body>
+</html>
