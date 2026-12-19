@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Діагностика НМТ-2027: Історія України за 10 хвилин • Clio.UA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F6F3EC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EEF2F7;
+      --text-main: #182334;
+      --text-muted: #52627A;
+      --border-col: #D9E1EC;
+      --accent: #2B3E5E;
+      --accent-warm: #C95D3B;
+      --accent-gold: #E5A435;
+      --ok-bg: #E6F6EC;
+      --ok-border: #1E8E4A;
+      --ok-text: #115E31;
+      --err-bg: #FDECEC;
+      --err-border: #D93838;
+      --err-text: #8F1D1D;
+    }
+    html.dark-theme {
+      --bg-page: #111827;
+      --bg-card: #1B2538;
+      --bg-soft: #25334D;
+      --text-main: #F5F7FA;
+      --text-muted: #B6C3D8;
+      --border-col: #364866;
+      --accent: #F4B957;
+      --accent-warm: #E07A57;
+      --accent-gold: #F4B957;
+      --ok-bg: #133925;
+      --ok-border: #34D374;
+      --ok-text: #A7F3C4;
+      --err-bg: #3F191D;
+      --err-border: #F87171;
+      --err-text: #FECACA;
+    }
+    html {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    html.scale-130 { font-size: 20px; }
+    html.scale-160 { font-size: 24px; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      min-height: 100vh;
+    }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-col);
+    }
+    .soft-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-col);
+    }
+    .muted { color: var(--text-muted); }
+    .opt-btn {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-col);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-warm);
+      transform: translateY(-1px);
+    }
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background-color: var(--bg-soft);
+      box-shadow: 0 0 0 2px rgba(43, 62, 94, 0.18);
+    }
+    html.dark-theme .opt-btn.selected {
+      box-shadow: 0 0 0 2px rgba(244, 185, 87, 0.35);
+    }
+    .opt-btn.correct {
+      background-color: var(--ok-bg) !important;
+      border-color: var(--ok-border) !important;
+      color: var(--ok-text) !important;
+    }
+    .opt-btn.wrong {
+      background-color: var(--err-bg) !important;
+      border-color: var(--err-border) !important;
+      color: var(--err-text) !important;
+    }
+    .matrix-cell {
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 2px solid var(--border-col);
+      border-radius: 0.65rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .matrix-cell:hover:not(:disabled) {
+      border-color: var(--accent-warm);
+    }
+    .matrix-cell.selected {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    html.dark-theme .matrix-cell.selected {
+      color: #111827;
+    }
+    .matrix-cell.correct {
+      background-color: var(--ok-border) !important;
+      border-color: var(--ok-border) !important;
+      color: #FFFFFF !important;
+    }
+    .matrix-cell.wrong {
+      background-color: var(--err-border) !important;
+      border-color: var(--err-border) !important;
+      color: #FFFFFF !important;
+    }
+    .matrix-cell.missed {
+      border: 3px dashed var(--ok-border) !important;
+      background-color: var(--ok-bg) !important;
+      color: var(--ok-text) !important;
+    }
+    .nav-dot {
+      border: 2px solid var(--border-col);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+    }
+    .nav-dot.current {
+      border-color: var(--accent-warm);
+      box-shadow: 0 0 0 2px rgba(201, 93, 59, 0.25);
+    }
+    .nav-dot.done-ok {
+      background-color: var(--ok-border);
+      border-color: var(--ok-border);
+      color: #FFFFFF;
+    }
+    .nav-dot.done-part {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #182334;
+    }
+    .nav-dot.done-err {
+      background-color: var(--err-border);
+      border-color: var(--err-border);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="sticky top-0 z-30 card border-x-0 border-t-0 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-black text-white text-sm shrink-0" style="background: linear-gradient(135deg, #2B3E5E, #C95D3B);">UA</div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-base leading-tight">Діагностика НМТ-2027 • Історія України</div>
+          <div class="text-xs muted leading-tight">Clio.UA • 12 завдань • Усі 4 формати УЦОЯО</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1 soft-box rounded-xl px-2.5 py-1 text-xs sm:text-sm font-bold" aria-label="Таймер">
+          <span>⏱</span>
+          <span id="timerDisplay" class="tabular-nums">10:00</span>
+          <button id="pauseTimerBtn" type="button" class="ml-1 px-1.5 py-0.5 rounded-md text-xs font-semibold hover:opacity-80" style="background-color: var(--bg-card); border: 1px solid var(--border-col);" title="Пауза / Продовжити">⏸</button>
+        </div>
+
+        <div class="flex items-center soft-box rounded-xl p-0.5 text-xs font-bold" role="group" aria-label="Масштаб тексту">
+          <button type="button" data-scale="100" class="scale-btn px-2 py-1 rounded-lg">100%</button>
+          <button type="button" data-scale="130" class="scale-btn px-2 py-1 rounded-lg">130%</button>
+          <button type="button" data-scale="160" class="scale-btn px-2 py-1 rounded-lg">160%</button>
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="soft-box px-2.5 py-1.5 rounded-xl text-xs font-bold hover:opacity-85" title="Перемкнути тему">🌙 Тема</button>
+        <button id="fullscreenBtn" type="button" class="soft-box px-2.5 py-1.5 rounded-xl text-xs font-bold hover:opacity-85 hidden sm:inline-flex" title="На весь екран">⛶ Екран</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 py-5 sm:py-7">
+    <!-- Start View -->
+    <section id="startView" class="card rounded-3xl p-6 sm:p-8 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase mb-4" style="background-color: rgba(244, 185, 87, 0.25); color: var(--accent-warm);">
+        <span>⚡ Експрес-перевірка рівня за 10 хвилин</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-3">Скільки балів з історії України ви набрали б на НМТ-2027 просто зараз?</h1>
+      <p class="muted text-sm sm:text-base leading-relaxed mb-6">
+        Цей тренажер містить 12 діагностичних завдань у всіх чотирьох офіційних форматах УЦОЯО: вибір однієї відповіді, встановлення відповідності («Бланк А»), хронологічна послідовність та вибір 3 відповідей із 7. Після завершення ви отримаєте орієнтовний бал за шкалою 100–200 та персональну карту прогалин за історичними епохами.
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <div class="soft-box rounded-2xl p-3.5 text-center">
+          <div class="text-xl font-black" style="color: var(--accent-warm);">12</div>
+          <div class="text-xs muted font-semibold">завдань</div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5 text-center">
+          <div class="text-xl font-black" style="color: var(--accent-warm);">22</div>
+          <div class="text-xs muted font-semibold">тестові бали</div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5 text-center">
+          <div class="text-xl font-black" style="color: var(--accent-warm);">4</div>
+          <div class="text-xs muted font-semibold">формати НМТ</div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5 text-center">
+          <div class="text-xl font-black" style="color: var(--accent-warm);">10 хв</div>
+          <div class="text-xs muted font-semibold">без реєстрації</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="startBtn" type="button" class="px-6 py-3.5 rounded-2xl font-extrabold text-white text-base shadow-md hover:opacity-95 transition" style="background: linear-gradient(135deg, #2B3E5E, #C95D3B);">
+          Почати діагностику →
+        </button>
+        <span class="text-xs muted">Гарячі клавіші: ← / → навігація • H підказка • Enter перевірка • E пояснення</span>
+      </div>
+    </section>
+
+    <!-- Quiz View -->
+    <section id="quizView" class="hidden space-y-4">
+      <!-- Progress & Question Strip -->
+      <div class="card rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+          <span id="progressLabel">Завдання 1 з 12</span>
+          <span id="scoreBadge" class="px-2.5 py-1 rounded-lg soft-box">Набрано: 0 / 22 балів</span>
+        </div>
+        <div id="questionStrip" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Question Card -->
+      <article class="card rounded-3xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="qTypeBadge" class="px-3 py-1 rounded-full text-xs font-extrabold" style="background-color: rgba(43, 62, 94, 0.12); color: var(--accent);"></span>
+            <span id="qEraBadge" class="px-3 py-1 rounded-full text-xs font-bold soft-box muted"></span>
+          </div>
+          <span id="qMaxPts" class="text-xs font-extrabold muted"></span>
+        </div>
+
+        <h2 id="qText" class="text-lg sm:text-xl font-bold leading-snug mb-5"></h2>
+
+        <div id="qBody" class="space-y-3"></div>
+
+        <!-- Hint Box -->
+        <div id="hintBox" class="hidden mt-5 rounded-2xl p-4 text-sm leading-relaxed" style="background-color: rgba(244, 185, 87, 0.18); border: 1px solid rgba(229, 164, 53, 0.6);">
+          <div class="font-extrabold mb-1">💡 Методична підказка</div>
+          <div id="hintText"></div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedbackBox" class="hidden mt-5 rounded-2xl p-4 text-sm font-bold"></div>
+
+        <!-- Explanation Box (Hidden by default even after checking) -->
+        <div id="explanationBox" class="hidden mt-4 rounded-2xl p-4 text-sm leading-relaxed soft-box">
+          <div class="font-extrabold mb-1">📖 Пояснення</div>
+          <div id="explanationText"></div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-col);">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="hintBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold soft-box hover:opacity-85">💡 Підказка (за потреби)</button>
+            <button id="checkBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-extrabold text-white shadow-sm hover:opacity-95" style="background-color: #2B3E5E;">✓ Перевірити відповідь</button>
+            <button id="toggleExpBtn" type="button" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold soft-box hover:opacity-85">📖 Показати пояснення</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold soft-box hover:opacity-85">← Назад</button>
+            <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-extrabold text-white hover:opacity-95" style="background-color: #C95D3B;">Далі →</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Results View -->
+    <section id="resultsView" class="hidden space-y-5">
+      <div class="card rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase mb-3" style="background-color: var(--ok-bg); color: var(--ok-text);">
+          ✓ Діагностику завершено
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black mb-2" id="resVerdict">Ваш результат діагностики НМТ-2027</h2>
+        <p class="muted text-sm sm:text-base mb-6" id="resAdvice"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
+          <div class="soft-box rounded-2xl p-4 text-center">
+            <div class="text-xs muted font-bold mb-1">Тестові бали</div>
+            <div id="resRaw" class="text-2xl font-black" style="color: var(--accent-warm);">0 / 22</div>
+          </div>
+          <div class="soft-box rounded-2xl p-4 text-center">
+            <div class="text-xs muted font-bold mb-1">Орієнтир НМТ</div>
+            <div id="resNmt" class="text-2xl font-black" style="color: var(--accent);">100</div>
+          </div>
+          <div class="soft-box rounded-2xl p-4 text-center">
+            <div class="text-xs muted font-bold mb-1">Шкільна оцінка</div>
+            <div id="resSchool" class="text-2xl font-black">1 / 12</div>
+          </div>
+          <div class="soft-box rounded-2xl p-4 text-center">
+            <div class="text-xs muted font-bold mb-1">Витрачений час</div>
+            <div id="resTime" class="text-2xl font-black tabular-nums">00:00</div>
+          </div>
+        </div>
+
+        <h3 class="text-lg font-extrabold mb-3">📊 Карта прогалин за епохами</h3>
+        <div id="eraBreakdown" class="space-y-3 mb-7"></div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="reviewBtn" type="button" class="px-5 py-3 rounded-2xl font-bold text-sm soft-box hover:opacity-85">🔍 Переглянути свої відповіді</button>
+          <button id="restartBtn" type="button" class="px-6 py-3 rounded-2xl font-extrabold text-sm text-white shadow-sm hover:opacity-95" style="background: linear-gradient(135deg, #2B3E5E, #C95D3B);">↻ Пройти діагностику ще раз</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: 'single',
+        era: 'Давня історія та Русь',
+        maxPoints: 1,
+        text: 'Унаслідок якої події 988 року Русь-Україна увійшла до кола європейських християнських держав, а в Києві збудували перший кам’яний храм — Десятинну церкву?',
+        options: [
+          { k: 'А', t: 'Укладення першої писемної збірки законів «Руська правда»' },
+          { k: 'Б', t: 'Запровадження християнства як державної релігії князем Володимиром Великим' },
+          { k: 'В', t: 'Об’єднання північних і південних руських земель князем Олегом' },
+          { k: 'Г', t: 'Проведення Любецького з’їзду князів для припинення усобиць' }
+        ],
+        correct: 'Б',
+        hint: 'Зверніть увагу на рік (988) та назву храму, на утримання якого князь виділив десяту частину своїх прибутків.',
+        explanation: 'У 988 році київський князь Володимир Великий охрестив Русь, що зміцнило міжнародний авторитет держави та дало поштовх розвитку писемності й кам’яної архітектури (Десятинна церква, 989–996 рр.). «Руську правду» започаткував Ярослав Мудрий, Олег об’єднав землі у 882 р., а Любецький з’їзд відбувся у 1097 р.'
+      },
+      {
+        id: 2,
+        type: 'single',
+        era: 'Давня історія та Русь',
+        maxPoints: 1,
+        text: 'Яке значення для Галицько-Волинської держави мала подія, що відбулася 1253 року в місті Дорогичині?',
+        options: [
+          { k: 'А', t: 'Загибель князя Романа Мстиславича та початок боярської смути' },
+          { k: 'Б', t: 'Утворення окремої Галицької православної митрополії' },
+          { k: 'В', t: 'Коронація Данила Романовича та визнання його держави королівством у Європі' },
+          { k: 'Г', t: 'Поразка русько-половецького війська на річці Калці' }
+        ],
+        correct: 'В',
+        hint: 'Ключовий маркер — місто Дорогичин і 1253 рік. Тоді посланець Папи Римського передав правителю символ найвищої європейської влади.',
+        explanation: 'У 1253 р. в Дорогичині Данило Романович прийняв королівську корону від папи Інокентія IV, намагаючись створити антимонгольську коаліцію та закріпивши статус Королівства Русі. Битва на Калці була в 1223 р., а Галицьку митрополію утворили в 1303 р.'
+      },
+      {
+        id: 3,
+        type: 'single',
+        era: 'Козацька доба',
+        maxPoints: 1,
+        text: 'Що стало головним наслідком укладення Люблінської унії 1569 року для українських земель?',
+        options: [
+          { k: 'А', t: 'Більшість українських земель опинилася у складі Польського королівства в межах Речі Посполитої' },
+          { k: 'Б', t: 'Утворення Греко-католицької (унійної) церкви на території України' },
+          { k: 'В', t: 'Заснування першої Запорозької Січі на острові Мала Хортиця' },
+          { k: 'Г', t: 'Поділ Гетьманщини на Правобережну та Лівобережну по Дніпру' }
+        ],
+        correct: 'А',
+        hint: 'Не плутайте політичну унію 1569 року з церковною унією 1596 року.',
+        explanation: 'Люблінська унія 1569 р. об’єднала Польщу і Велике князівство Литовське в Річ Посполиту, перевівши Київщину, Волинь, Брацлавщину й Підляшшя під владу Польської корони. Греко-католицька церква виникла після Берестейської унії 1596 р., Січ на Малій Хортиці засновано 1556 р., а поділ по Дніпру закріпило Андрусівське перемир’я 1667 р.'
+      },
+      {
+        id: 4,
+        type: 'single',
+        era: 'Козацька доба',
+        maxPoints: 1,
+        text: 'Який документ 1649 року вперше юридично закріпив автономію Козацької держави (Війська Запорозького) в межах Київського, Чернігівського та Брацлавського воєводств із реєстром 40 тисяч козаків?',
+        options: [
+          { k: 'А', t: 'Білоцерківський договір' },
+          { k: 'Б', t: 'Гадяцький договір' },
+          { k: 'В', t: 'Зборівський договір' },
+          { k: 'Г', t: 'Березневі статті' }
+        ],
+        correct: 'В',
+        hint: 'Цю угоду Богдан Хмельницький уклав після успішної битви 1649 року, коли кримський хан змусив його піти на переговори з польським королем.',
+        explanation: 'Зборівський договір (серпень 1649 р.) уперше офіційно визнав владу гетьмана на території трьох воєводств і встановив 40-тисячний реєстр. Білоцерківський договір (1651 р.) скоротив його до 20 тис. і 1 воєводства; Березневі статті — 1654 р.; Гадяцький договір Івана Виговського — 1658 р.'
+      },
+      {
+        id: 5,
+        type: 'single',
+        era: 'XIX ст. і Революція',
+        maxPoints: 1,
+        text: 'Програмний документ якої таємної організації 1846–1847 років мав назву «Книга буття українського народу» та обґрунтовував ідею вільної федерації слов’янських республік із центром у Києві?',
+        options: [
+          { k: 'А', t: '«Руської трійці» у Львові' },
+          { k: 'Б', t: 'Кирило-Мефодіївського братства' },
+          { k: 'В', t: 'Революційної української партії (РУП)' },
+          { k: 'Г', t: 'Братства тарасівців' }
+        ],
+        correct: 'Б',
+        hint: 'До цієї першої української політичної організації в Наддніпрянщині входили Микола Костомаров, Пантелеймон Куліш і Тарас Шевченко.',
+        explanation: 'Кирило-Мефодіївське братство діяло в Києві у 1846–1847 рр. «Книгу буття українського народу» написав Микола Костомаров. «Руська трійця» видала «Русалку Дністровую» (1837), Братство тарасівців виникло у 1891 р., а РУП — у 1900 р.'
+      },
+      {
+        id: 6,
+        type: 'single',
+        era: 'XIX ст. і Революція',
+        maxPoints: 1,
+        text: 'Яким документом Українська Центральна Рада 22 січня 1918 року проголосила Українську Народну Республіку «самостійною, ні від кого не залежною, вільною, суверенною державою українського народу»?',
+        options: [
+          { k: 'А', t: 'Першим Універсалом' },
+          { k: 'Б', t: 'Третім Універсалом' },
+          { k: 'В', t: 'Четвертим Універсалом' },
+          { k: 'Г', t: 'Актом Злуки' }
+        ],
+        correct: 'В',
+        hint: 'Це останній із чотирьох універсалів УЦР, ухвалений під час наступу більшовицьких військ на Київ.',
+        explanation: 'Четвертий Універсал УЦР (22 січня 1918 р.) проголосив повну державну незалежність УНР. І Універсал проголосив автономію (червень 1917), ІІІ Універсал — створення УНР у федерації з Росією (листопад 1917), а Акт Злуки УНР і ЗУНР відбувся 22 січня 1919 р.'
+      },
+      {
+        id: 7,
+        type: 'single',
+        era: 'XX ст. та Незалежність',
+        maxPoints: 1,
+        text: 'Яку назву в народі отримала радянська постанова від 7 серпня 1932 року, що стала одним із ключових каральних інструментів організації Голодомору-геноциду в Україні?',
+        options: [
+          { k: 'А', t: '«Закон про п’ять колосків»' },
+          { k: 'Б', t: '«Указ про чорні дошки»' },
+          { k: 'В', t: '«Закон про продрозкладку»' },
+          { k: 'Г', t: '«Постанова про розкуркулення»' }
+        ],
+        correct: 'А',
+        hint: 'Постанова передбачала розстріл або 10 років таборів навіть за жменю зерна, зібрану на колгоспному полі.',
+        explanation: 'Постанову «Про охорону майна державних підприємств, колгоспів і кооперації...» від 7 серпня 1932 р. у народі назвали «Законом про п’ять колосків». Вона позбавила селян права рятувати життя залишками врожаю на полях.'
+      },
+      {
+        id: 8,
+        type: 'single',
+        era: 'XX ст. та Незалежність',
+        maxPoints: 1,
+        text: 'Яка подія 1 грудня 1991 року остаточно підтвердила Акт проголошення незалежності України (понад 90% голосів «за») та відкрила шлях до масового міжнародного визнання нашої держави?',
+        options: [
+          { k: 'А', t: 'Ухвалення Декларації про державний суверенітет України' },
+          { k: 'Б', t: 'Проведення Всеукраїнського референдуму та перших виборів Президента України' },
+          { k: 'В', t: 'Прийняття Конституції України Верховною Радою' },
+          { k: 'Г', t: 'Підписання Будапештського меморандуму' }
+        ],
+        correct: 'Б',
+        hint: 'Акт проголошення незалежності ухвалили 24 серпня 1991 року, але остаточне слово народ сказав на початку зими того ж року.',
+        explanation: '1 грудня 1991 р. відбувся Всеукраїнський референдум (90,32% підтримали незалежність у всіх регіонах, включно з Кримом і Донбасом) та вибори першого Президента Леоніда Кравчука. Декларацію ухвалили 16 липня 1990 р., Конституцію — 28 червня 1996 р.'
+      },
+      {
+        id: 9,
+        type: 'matching',
+        era: 'Козацька доба',
+        maxPoints: 4,
+        text: 'Установіть відповідність між історичною постаттю (1–4) та її ключовим внеском в історію України (А–Д):',
+        rows: [
+          { n: '1', t: 'Ярослав Мудрий' },
+          { n: '2', t: 'Петро Могила' },
+          { n: '3', t: 'Іван Мазепа' },
+          { n: '4', t: 'Михайло Грушевський' }
+        ],
+        cols: [
+          { k: 'А', t: 'Голова Української Центральної Ради, автор багатотомної «Історії України-Руси»' },
+          { k: 'Б', t: 'Засновник Києво-Могилянського колегіуму, ініціатор реформи православної церкви' },
+          { k: 'В', t: 'Гетьман, меценат українського бароко, уклав союз зі Швецією проти Московського царства' },
+          { k: 'Г', t: 'Будівничий Софійського собору в Києві, творець першої писемної збірки законів «Руська правда»' },
+          { k: 'Д', t: 'Автор першої конституції козацької держави («Пакти і Конституції прав і вольностей Війська Запорозького»)' }
+        ],
+        correct: { '1': 'Г', '2': 'Б', '3': 'В', '4': 'А' },
+        hint: 'Згадайте, хто очолив УЦР у 1917 році, а який варіант (Д) належить Пилипу Орлику — він тут зайвий дистрактор.',
+        explanation: '1–Г (Ярослав Мудрий — Софія Київська та «Руська правда»); 2–Б (Петро Могила — колегіум 1632 р.); 3–В (Іван Мазепа — козацьке бароко та союз із Карлом XII); 4–А (Михайло Грушевський — голова УЦР). Варіант Д стосується Пилипа Орлика (1710 р.).'
+      },
+      {
+        id: 10,
+        type: 'matching',
+        era: 'XX ст. та Незалежність',
+        maxPoints: 4,
+        text: 'Установіть відповідність між подією XX століття (1–4) та роком, коли вона відбулася (А–Д):',
+        rows: [
+          { n: '1', t: 'Проголошення Акта Злуки УНР і ЗУНР на Софійській площі' },
+          { n: '2', t: 'Проголошення Акта відновлення Української Держави у Львові' },
+          { n: '3', t: 'Передача Кримської області зі складу РРФСР до складу УРСР' },
+          { n: '4', t: '«Революція на граніті» — студентське голодування в Києві' }
+        ],
+        cols: [
+          { k: 'А', t: '1919 рік' },
+          { k: 'Б', t: '1941 рік' },
+          { k: 'В', t: '1954 рік' },
+          { k: 'Г', t: '1986 рік' },
+          { k: 'Д', t: '1990 рік' }
+        ],
+        correct: { '1': 'А', '2': 'Б', '3': 'В', '4': 'Д' },
+        hint: 'Зверніть увагу на 1986 рік — це рік Чорнобильської катастрофи, тому він є зайвим у цьому переліку.',
+        explanation: '1–А (Акт Злуки — 22 січня 1919 р.); 2–Б (Акт відновлення Української Держави — 30 червня 1941 р.); 3–В (передача Криму — лютий 1954 р.); 4–Д («Революція на граніті» — жовтень 1990 р.).'
+      },
+      {
+        id: 11,
+        type: 'chrono',
+        era: 'Давня історія та Русь',
+        maxPoints: 3,
+        text: 'Установіть хронологічну послідовність подій українського державотворення та культури (від найранішої — 1 до найпізнішої — 4):',
+        events: [
+          { k: 'А', t: 'Видання Емського указу про заборону українського друкованого слова в Російській імперії' },
+          { k: 'Б', t: 'Укладення Конституції Пилипа Орлика' },
+          { k: 'В', t: 'Ухвалення Конституції незалежної України Верховною Радою' },
+          { k: 'Г', t: 'Створення Пересопницького Євангелія — першого перекладу Святого Письма староукраїнською мовою' }
+        ],
+        correctOrder: ['Г', 'Б', 'А', 'В'],
+        hint: 'Подумайте про століття: XVI (Пересопницьке Євангеліє) → XVIII (козацька конституція) → XIX (імперські заборони) → XX (незалежна Україна).',
+        explanation: 'Правильна послідовність: 1–Г (Пересопницьке Євангеліє, 1556–1561 рр.) → 2–Б (Конституція Пилипа Орлика, 1710 р.) → 3–А (Емський указ Олександра II, 1876 р.) → 4–В (Конституція України, 28 червня 1996 р.).'
+      },
+      {
+        id: 12,
+        type: 'multi3',
+        era: 'XIX ст. і Революція',
+        maxPoints: 3,
+        text: 'Укажіть 3 правильні твердження, що характеризують політику «українізації» (коренізації) в УСРР у 1920-х роках:',
+        options: [
+          { n: 1, t: 'Переведення діловодства державних установ і преси на українську мову' },
+          { n: 2, t: 'Стрімке зростання мережі україномовних шкіл та ліквідація неписьменності' },
+          { n: 3, t: 'Запровадження багатопартійної демократичної системи та вільних виборів' },
+          { n: 4, t: 'Спалах українського культурного відродження в літературі, театрі та кіно (М. Хвильовий, Л. Курбас, О. Довженко)' },
+          { n: 5, t: 'Офіційна відмова більшовиків від комуністичної ідеології в освіті' },
+          { n: 6, t: 'Приєднання західноукраїнських земель до складу УСРР' },
+          { n: 7, t: 'Повна приватизація важкої промисловості та залізниць' }
+        ],
+        correct: [1, 2, 4],
+        hint: 'Більшовики дозволили мовно-культурний розвиток, щоб зміцнити свою владу, але ніколи не відмовлялися від однопартійної диктатури та контролю над стратегічною промисловістю.',
+        explanation: 'Правильні відповіді — 1, 2, 4. Політика коренізації (1923–початок 1930-х) охопила діловодство, освіту й спричинила потужний культурний злет, але однопартійна диктатура й комуністична ідеологія залишалися непорушними (пізніше митців знищили під час «Розстріляного відродження»).'
+      }
+    ];
+
+    const TOTAL_MAX_POINTS = QUESTIONS.reduce((sum, q) => sum + q.maxPoints, 0); // 22
+
+    const state = {
+      view: 'start',
+      idx: 0,
+      answers: {}, // qId -> user selection
+      checked: {}, // qId -> { points, isFull, detail }
+      hintOpen: {},
+      expOpen: {},
+      secondsLeft: 600,
+      elapsedSeconds: 0,
+      paused: false,
+      timerId: null,
+      scale: '100',
+      dark: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function savePrefs() {
+      try {
+        localStorage.setItem('clio_nmt27_prefs', JSON.stringify({ scale: state.scale, dark: state.dark }));
+      } catch (_) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem('clio_nmt27_prefs');
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p.scale) setScale(p.scale, false);
+          if (p.dark) setTheme(true, false);
+        }
+      } catch (_) {}
+    }
+
+    function setScale(val, persist = true) {
+      state.scale = val;
+      document.documentElement.classList.remove('scale-130', 'scale-160');
+      if (val === '130') document.documentElement.classList.add('scale-130');
+      if (val === '160') document.documentElement.classList.add('scale-160');
+      document.querySelectorAll('.scale-btn').forEach((btn) => {
+        const active = btn.dataset.scale === val;
+        btn.style.backgroundColor = active ? 'var(--accent)' : 'transparent';
+        btn.style.color = active ? (state.dark ? '#111827' : '#FFFFFF') : 'var(--text-main)';
+      });
+      if (persist) savePrefs();
+    }
+
+    function setTheme(dark, persist = true) {
+      state.dark = dark;
+      document.documentElement.classList.toggle('dark-theme', dark);
+      $('themeToggleBtn').textContent = dark ? '☀️ Світла' : '🌙 Тема';
+      setScale(state.scale, false);
+      if (persist) savePrefs();
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        if (state.paused || state.view !== 'quiz') return;
+        state.elapsedSeconds += 1;
+        if (state.secondsLeft > 0) {
+          state.secondsLeft -= 1;
+          $('timerDisplay').textContent = formatTime(state.secondsLeft);
+        } else {
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function getTotalPoints() {
+      return Object.values(state.checked).reduce((s, r) => s + r.points, 0);
+    }
+
+    function scoreQuestion(q, ans) {
+      if (q.type === 'single') {
+        const ok = ans === q.correct;
+        return { points: ok ? 1 : 0, isFull: ok };
+      }
+      if (q.type === 'matching') {
+        const map = ans || {};
+        let pts = 0;
+        Object.keys(q.correct).forEach((row) => {
+          if (map[row] === q.correct[row]) pts += 1;
+        });
+        return { points: pts, isFull: pts === 4 };
+      }
+      if (q.type === 'chrono') {
+        // UCEQA official algorithm for 4-item chronology (0, 1, 2, or 3 points)
+        const map = ans || {};
+        const userArr = [map['1'] || '', map['2'] || '', map['3'] || '', map['4'] || ''];
+        const corr = q.correctOrder;
+        const exact = userArr.every((v, i) => v === corr[i]);
+        if (exact) return { points: 3, isFull: true };
+        const firstOk = userArr[0] === corr[0];
+        const lastOk = userArr[3] === corr[3];
+        // Check if only one adjacent pair swapped
+        let adjSwap = false;
+        for (let i = 0; i < 3; i++) {
+          const swapped = [...corr];
+          [swapped[i], swapped[i + 1]] = [swapped[i + 1], swapped[i]];
+          if (userArr.every((v, idx) => v === swapped[idx])) {
+            adjSwap = true;
+            break;
+          }
+        }
+        if ((firstOk && lastOk) || adjSwap) return { points: 2, isFull: false };
+        if (firstOk || lastOk) return { points: 1, isFull: false };
+        return { points: 0, isFull: false };
+      }
+      if (q.type === 'multi3') {
+        const arr = Array.isArray(ans) ? ans : [];
+        let pts = 0;
+        arr.forEach((n) => {
+          if (q.correct.includes(n)) pts += 1;
+        });
+        return { points: pts, isFull: pts === 3 && arr.length === 3 };
+      }
+      return { points: 0, isFull: false };
+    }
+
+    function hasSelection(q) {
+      const ans = state.answers[q.id];
+      if (!ans) return false;
+      if (q.type === 'single') return Boolean(ans);
+      if (q.type === 'matching' || q.type === 'chrono') return Object.keys(ans).length > 0;
+      if (q.type === 'multi3') return ans.length > 0;
+      return false;
+    }
+
+    function renderStrip() {
+      const strip = $('questionStrip');
+      strip.innerHTML = '';
+      QUESTIONS.forEach((q, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(i + 1);
+        let cls = 'nav-dot w-9 h-9 rounded-xl text-xs font-extrabold transition ';
+        if (i === state.idx) cls += 'current ';
+        const res = state.checked[q.id];
+        if (res) {
+          if (res.points === q.maxPoints) cls += 'done-ok ';
+          else if (res.points > 0) cls += 'done-part ';
+          else cls += 'done-err ';
+        }
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          state.idx = i;
+          renderQuestion();
+        });
+        strip.appendChild(btn);
+      });
+    }
+
+    function typeLabel(t) {
+      if (t === 'single') return '1 правильна відповідь (А–Г)';
+      if (t === 'matching') return 'Відповідність • Бланк А (1–4 × А–Д)';
+      if (t === 'chrono') return 'Хронологія • Бланк А (1–4 × А–Г)';
+      return 'Вибір 3 відповідей із 7';
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.idx];
+      const isChecked = Boolean(state.checked[q.id]);
+      $('progressLabel').textContent = `Завдання ${state.idx + 1} з ${QUESTIONS.length}`;
+      $('scoreBadge').textContent = `Набрано: ${getTotalPoints()} / ${TOTAL_MAX_POINTS} балів`;
+      $('qTypeBadge').textContent = typeLabel(q.type);
+      $('qEraBadge').textContent = q.era;
+      $('qMaxPts').textContent = `Макс. ${q.maxPoints} ${q.maxPoints === 1 ? 'бал' : (q.maxPoints < 5 ? 'бали' : 'балів')}`;
+      $('qText').textContent = q.text;
+
+      renderStrip();
+      const body = $('qBody');
+      body.innerHTML = '';
+
+      if (q.type === 'single') {
+        const sel = state.answers[q.id] || '';
+        q.options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isChecked;
+          let cls = 'opt-btn w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-start gap-3 ';
+          if (!isChecked && sel === opt.k) cls += 'selected ';
+          if (isChecked) {
+            if (opt.k === q.correct) cls += 'correct ';
+            else if (sel === opt.k) cls += 'wrong ';
+          }
+          btn.className = cls;
+          btn.innerHTML = `<span class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center font-black text-sm soft-box">${opt.k}</span><span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${opt.t}</span>`;
+          btn.addEventListener('click', () => {
+            if (isChecked) return;
+            state.answers[q.id] = opt.k;
+            renderQuestion();
+          });
+          body.appendChild(btn);
+        });
+      }
+
+      if (q.type === 'matching' || q.type === 'chrono') {
+        const isMatch = q.type === 'matching';
+        const ansMap = state.answers[q.id] || {};
+        const letters = isMatch ? ['А', 'Б', 'В', 'Г', 'Д'] : ['А', 'Б', 'В', 'Г'];
+        const correctMap = isMatch
+          ? q.correct
+          : { '1': q.correctOrder[0], '2': q.correctOrder[1], '3': q.correctOrder[2], '4': q.correctOrder[3] };
+
+        const gridWrap = document.createElement('div');
+        gridWrap.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4';
+
+        const leftBox = document.createElement('div');
+        leftBox.className = 'soft-box rounded-2xl p-4 space-y-2.5';
+        if (isMatch) {
+          leftBox.innerHTML = `<div class="text-xs font-extrabold uppercase muted mb-1">Позиції (1–4)</div>` +
+            q.rows.map((r) => `<div class="text-sm sm:text-base"><span class="font-black mr-1.5" style="color: var(--accent-warm);">${r.n}.</span>${r.t}</div>`).join('');
+        } else {
+          leftBox.innerHTML = `<div class="text-xs font-extrabold uppercase muted mb-1">Події (А–Г)</div>` +
+            q.events.map((e) => `<div class="text-sm sm:text-base"><span class="font-black mr-1.5" style="color: var(--accent-warm);">${e.k}.</span>${e.t}</div>`).join('');
+        }
+        gridWrap.appendChild(leftBox);
+
+        if (isMatch) {
+          const rightBox = document.createElement('div');
+          rightBox.className = 'soft-box rounded-2xl p-4 space-y-2.5';
+          rightBox.innerHTML = `<div class="text-xs font-extrabold uppercase muted mb-1">Варіанти (А–Д)</div>` +
+            q.cols.map((c) => `<div class="text-sm sm:text-base"><span class="font-black mr-1.5" style="color: var(--accent);">${c.k}.</span>${c.t}</div>`).join('');
+          gridWrap.appendChild(rightBox);
+        } else {
+          const rightBox = document.createElement('div');
+          rightBox.className = 'soft-box rounded-2xl p-4 flex flex-col justify-center';
+          rightBox.innerHTML = `<div class="text-xs font-extrabold uppercase muted mb-2">Як заповнити «Бланк А»</div>
+            <p class="text-sm leading-relaxed">Оберіть у таблиці нижче по одній літері для кожного рангу: <strong>1</strong> — найраніша подія, <strong>4</strong> — найпізніша подія. Оцінювання за алгоритмом УЦОЯО (0–3 бали).</p>`;
+          gridWrap.appendChild(rightBox);
+        }
+        body.appendChild(gridWrap);
+
+        // Matrix Blank A
+        const blankWrap = document.createElement('div');
+        blankWrap.className = 'soft-box rounded-2xl p-4 overflow-x-auto';
+        const table = document.createElement('table');
+        table.className = 'w-full max-w-md mx-auto text-center border-collapse';
+        const thead = document.createElement('thead');
+        thead.innerHTML = `<tr><th class="p-2 text-xs font-extrabold muted">Бланк А</th>${letters.map((l) => `<th class="p-2 text-sm font-black">${l}</th>`).join('')}</tr>`;
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        ['1', '2', '3', '4'].forEach((rowNum) => {
+          const tr = document.createElement('tr');
+          const th = document.createElement('td');
+          th.className = 'p-2 font-black text-base';
+          th.textContent = rowNum;
+          tr.appendChild(th);
+
+          letters.forEach((letKey) => {
+            const td = document.createElement('td');
+            td.className = 'p-1.5';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = isChecked;
+            const picked = ansMap[rowNum] === letKey;
+            const isRight = correctMap[rowNum] === letKey;
+            let cls = 'matrix-cell ';
+            if (!isChecked && picked) cls += 'selected ';
+            if (isChecked) {
+              if (picked && isRight) cls += 'correct ';
+              else if (picked && !isRight) cls += 'wrong ';
+              else if (!picked && isRight) cls += 'missed ';
+            }
+            btn.className = cls;
+            btn.textContent = picked ? '✕' : (isChecked && isRight ? '✓' : '');
+            btn.setAttribute('aria-label', `Рядок ${rowNum}, літера ${letKey}`);
+            btn.addEventListener('click', () => {
+              if (isChecked) return;
+              const cur = { ...(state.answers[q.id] || {}) };
+              // Keep 1-to-1 uniqueness across rows
+              Object.keys(cur).forEach((r) => {
+                if (cur[r] === letKey) delete cur[r];
+              });
+              cur[rowNum] = letKey;
+              state.answers[q.id] = cur;
+              renderQuestion();
+            });
+            td.appendChild(btn);
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        blankWrap.appendChild(table);
+        body.appendChild(blankWrap);
+      }
+
+      if (q.type === 'multi3') {
+        const selArr = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+        const counter = document.createElement('div');
+        counter.className = 'text-xs font-extrabold muted mb-2';
+        counter.textContent = `Обрано цифр: ${selArr.length} з 3`;
+        body.appendChild(counter);
+
+        q.options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isChecked;
+          const picked = selArr.includes(opt.n);
+          const isRight = q.correct.includes(opt.n);
+          let cls = 'opt-btn w-full text-left rounded-2xl p-3.5 flex items-start gap-3 ';
+          if (!isChecked && picked) cls += 'selected ';
+          if (isChecked) {
+            if (isRight && picked) cls += 'correct ';
+            else if (!isRight && picked) cls += 'wrong ';
+            else if (isRight && !picked) cls += 'correct ';
+          }
+          btn.className = cls;
+          btn.innerHTML = `<span class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center font-black text-sm soft-box">${opt.n}</span><span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${opt.t}</span>`;
+          btn.addEventListener('click', () => {
+            if (isChecked) return;
+            let next = [...selArr];
+            if (next.includes(opt.n)) {
+              next = next.filter((x) => x !== opt.n);
+            } else if (next.length < 3) {
+              next.push(opt.n);
+            } else {
+              next.shift();
+              next.push(opt.n);
+            }
+            state.answers[q.id] = next.sort((a, b) => a - b);
+            renderQuestion();
+          });
+          body.appendChild(btn);
+        });
+      }
+
+      // Hint visibility
+      const hOpen = Boolean(state.hintOpen[q.id]);
+      $('hintBox').classList.toggle('hidden', !hOpen);
+      $('hintText').textContent = q.hint;
+      $('hintBtn').disabled = isChecked;
+      $('hintBtn').classList.toggle('opacity-50', isChecked);
+
+      // Check & Feedback
+      if (isChecked) {
+        const res = state.checked[q.id];
+        $('checkBtn').classList.add('hidden');
+        $('toggleExpBtn').classList.remove('hidden');
+        const eOpen = Boolean(state.expOpen[q.id]);
+        $('explanationBox').classList.toggle('hidden', !eOpen);
+        $('explanationText').textContent = q.explanation;
+        $('toggleExpBtn').textContent = eOpen ? '📖 Сховати пояснення' : '📖 Показати пояснення';
+
+        const fb = $('feedbackBox');
+        fb.classList.remove('hidden');
+        if (res.points === q.maxPoints) {
+          fb.style.backgroundColor = 'var(--ok-bg)';
+          fb.style.color = 'var(--ok-text)';
+          fb.style.border = '1px solid var(--ok-border)';
+          fb.textContent = `✓ Точно! Зараховано максимум: ${res.points} із ${q.maxPoints} балів.`;
+        } else if (res.points > 0) {
+          fb.style.backgroundColor = 'rgba(244, 185, 87, 0.22)';
+          fb.style.color = 'var(--text-main)';
+          fb.style.border = '1px solid var(--accent-gold)';
+          fb.textContent = `⚡ Частково правильно: ${res.points} із ${q.maxPoints} балів. Натисніть «Показати пояснення», щоб розібрати нюанси.`;
+        } else {
+          fb.style.backgroundColor = 'var(--err-bg)';
+          fb.style.color = 'var(--err-text)';
+          fb.style.border = '1px solid var(--err-border)';
+          fb.textContent = `✕ Поки 0 із ${q.maxPoints} балів. Правильні варіанти підсвічено зеленим — відкрийте пояснення, щоб зафіксувати тему.`;
+        }
+      } else {
+        $('checkBtn').classList.remove('hidden');
+        $('toggleExpBtn').classList.add('hidden');
+        $('feedbackBox').classList.add('hidden');
+        $('explanationBox').classList.add('hidden');
+      }
+
+      $('prevBtn').disabled = state.idx === 0;
+      $('prevBtn').classList.toggle('opacity-40', state.idx === 0);
+      $('nextBtn').textContent = state.idx === QUESTIONS.length - 1 ? 'Завершити діагностику ✓' : 'Далі →';
+    }
+
+    function checkCurrent() {
+      const q = QUESTIONS[state.idx];
+      if (state.checked[q.id]) return;
+      if (!hasSelection(q)) {
+        const fb = $('feedbackBox');
+        fb.classList.remove('hidden');
+        fb.style.backgroundColor = 'rgba(244, 185, 87, 0.22)';
+        fb.style.color = 'var(--text-main)';
+        fb.style.border = '1px solid var(--accent-gold)';
+        fb.textContent = 'Оберіть хоча б один варіант відповіді перед перевіркою.';
+        return;
+      }
+      state.checked[q.id] = scoreQuestion(q, state.answers[q.id]);
+      state.expOpen[q.id] = false; // Never auto-open explanation
+      renderQuestion();
+    }
+
+    function estimateNmtScore(pts) {
+      // Threshold ~17% (4/22) maps to 100, 22/22 maps to 200
+      if (pts < 4) return 'Не складено (< 100)';
+      const nmt = Math.round(100 + ((pts - 4) / (TOTAL_MAX_POINTS - 4)) * 100);
+      return `${Math.min(200, Math.max(100, nmt))} / 200`;
+    }
+
+    function finishQuiz() {
+      // Auto-check any unanswered/unchecked questions
+      QUESTIONS.forEach((q) => {
+        if (!state.checked[q.id]) {
+          state.checked[q.id] = scoreQuestion(q, state.answers[q.id]);
+        }
+      });
+      state.view = 'results';
+      if (state.timerId) clearInterval(state.timerId);
+
+      const pts = getTotalPoints();
+      const pct = Math.round((pts / TOTAL_MAX_POINTS) * 100);
+      const school = Math.max(1, Math.min(12, Math.round((pts / TOTAL_MAX_POINTS) * 12)));
+
+      $('quizView').classList.add('hidden');
+      $('resultsView').classList.remove('hidden');
+      $('resRaw').textContent = `${pts} / ${TOTAL_MAX_POINTS}`;
+      $('resNmt').textContent = estimateNmtScore(pts);
+      $('resSchool').textContent = `${school} / 12`;
+      $('resTime').textContent = formatTime(state.elapsedSeconds);
+
+      if (pct >= 82) {
+        $('resVerdict').textContent = 'Сильний старт! База на високий бал уже є';
+        $('resAdvice').textContent = 'Ви впевнено орієнтуєтеся в ключових датах і подіях. На зимових канікулах достатньо точково підтягнути дрібні прогалини нижче.';
+      } else if (pct >= 50) {
+        $('resVerdict').textContent = 'Хороший фундамент — є з чим працювати без паніки';
+        $('resAdvice').textContent = 'Ви знаєте основні віхи, але втрачаєте бали на деталях і відповідностях. 15 хвилин на день на канікулах легко додадуть +30–40 балів за шкалою НМТ.';
+      } else {
+        $('resVerdict').textContent = 'Чудово, що перевірили рівень саме в грудні!';
+        $('resAdvice').textContent = 'До НМТ-2027 ще достатньо часу. Почніть із тієї епохи, де нижче найменший відсоток, і рухайтеся поступово — по одній темі щодня.';
+      }
+
+      // Era gap map
+      const eras = {};
+      QUESTIONS.forEach((q) => {
+        if (!eras[q.era]) eras[q.era] = { got: 0, max: 0 };
+        eras[q.era].got += state.checked[q.id].points;
+        eras[q.era].max += q.maxPoints;
+      });
+      const wrap = $('eraBreakdown');
+      wrap.innerHTML = '';
+      Object.entries(eras).forEach(([eraName, data]) => {
+        const p = Math.round((data.got / data.max) * 100);
+        const color = p >= 75 ? '#1E8E4A' : (p >= 45 ? '#E5A435' : '#D93838');
+        const status = p >= 75 ? 'Сильна сторона' : (p >= 45 ? 'Потребує повторення' : 'Пріоритет на канікули');
+        const row = document.createElement('div');
+        row.className = 'soft-box rounded-2xl p-3.5';
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold mb-1.5">
+            <span>${eraName}</span>
+            <span>${data.got} / ${data.max} балів (${p}%) • <span style="color:${color};">${status}</span></span>
+          </div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--border-col);">
+            <div class="h-full rounded-full transition-all" style="width:${p}%; background-color:${color};"></div>
+          </div>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    function resetQuiz() {
+      state.idx = 0;
+      state.answers = {};
+      state.checked = {};
+      state.hintOpen = {};
+      state.expOpen = {};
+      state.secondsLeft = 600;
+      state.elapsedSeconds = 0;
+      state.paused = false;
+      $('timerDisplay').textContent = '10:00';
+      $('pauseTimerBtn').textContent = '⏸';
+      state.view = 'quiz';
+      $('startView').classList.add('hidden');
+      $('resultsView').classList.add('hidden');
+      $('quizView').classList.remove('hidden');
+      renderQuestion();
+      startTimer();
+    }
+
+    // Event bindings
+    $('startBtn').addEventListener('click', resetQuiz);
+    $('restartBtn').addEventListener('click', resetQuiz);
+    $('reviewBtn').addEventListener('click', () => {
+      state.view = 'quiz';
+      state.idx = 0;
+      $('resultsView').classList.add('hidden');
+      $('quizView').classList.remove('hidden');
+      renderQuestion();
+    });
+
+    $('hintBtn').addEventListener('click', () => {
+      const q = QUESTIONS[state.idx];
+      if (state.checked[q.id]) return;
+      state.hintOpen[q.id] = !state.hintOpen[q.id];
+      renderQuestion();
+    });
+
+    $('checkBtn').addEventListener('click', checkCurrent);
+
+    $('toggleExpBtn').addEventListener('click', () => {
+      const q = QUESTIONS[state.idx];
+      state.expOpen[q.id] = !state.expOpen[q.id];
+      renderQuestion();
+    });
+
+    $('prevBtn').addEventListener('click', () => {
+      if (state.idx > 0) {
+        state.idx -= 1;
+        renderQuestion();
+      }
+    });
+
+    $('nextBtn').addEventListener('click', () => {
+      if (state.idx < QUESTIONS.length - 1) {
+        state.idx += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    $('pauseTimerBtn').addEventListener('click', () => {
+      state.paused = !state.paused;
+      $('pauseTimerBtn').textContent = state.paused ? '▶' : '⏸';
+    });
+
+    document.querySelectorAll('.scale-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setScale(btn.dataset.scale));
+    });
+
+    $('themeToggleBtn').addEventListener('click', () => setTheme(!state.dark));
+
+    $('fullscreenBtn').addEventListener('click', () => {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      } catch (_) {}
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'quiz') return;
+      const key = e.key;
+      if (key === 'ArrowRight' && state.idx < QUESTIONS.length - 1) {
+        state.idx += 1;
+        renderQuestion();
+      } else if (key === 'ArrowLeft' && state.idx > 0) {
+        state.idx -= 1;
+        renderQuestion();
+      } else if (key === 'Enter') {
+        const q = QUESTIONS[state.idx];
+        if (!state.checked[q.id]) checkCurrent();
+      } else if (key.toLowerCase() === 'h') {
+        const q = QUESTIONS[state.idx];
+        if (!state.checked[q.id]) {
+          state.hintOpen[q.id] = !state.hintOpen[q.id];
+          renderQuestion();
+        }
+      } else if (key.toLowerCase() === 'e') {
+        const q = QUESTIONS[state.idx];
+        if (state.checked[q.id]) {
+          state.expOpen[q.id] = !state.expOpen[q.id];
+          renderQuestion();
+        }
+      }
+    });
+
+    loadPrefs();
+    setScale(state.scale, false);
+  </script>
+</body>
+</html>
