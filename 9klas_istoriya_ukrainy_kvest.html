@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e1b4b'/%3E%3Cstop offset='55%25' stop-color='%23881337'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 46h32v4H16zM20 26h4v18h-4zM30 26h4v18h-4zM40 26h4v18h-4zM16 24l16-10 16 10z' fill='%23fef3c7'/%3E%3Ccircle cx='32' cy='19' r='2.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e1b4b'/%3E%3Cstop offset='55%25' stop-color='%23881337'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 46h32v4H16zM20 26h4v18h-4zM30 26h4v18h-4zM40 26h4v18h-4zM16 24l16-10 16 10z' fill='%23fef3c7'/%3E%3Ccircle cx='32' cy='19' r='2.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <title>Довге ХІХ століття • 9 клас • Історія України (НУШ, § 1–12)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -49,6 +50,264 @@
         border: 1px solid #cbd5e1 !important;
       }
     }
+  
+    /* =========================================================================
+       АНТИСПИСУВАННЯ 2.0 + 4 ТЕМАТИЧНІ СКІНИ + МАСКОТ ЛЕКС
+       ========================================================================= */
+    body.ac-guard {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    body.ac-guard input,
+    body.ac-guard textarea,
+    body.ac-guard select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+    #app-root.ac-blurred {
+      filter: blur(14px);
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+
+    /* Skin Bar */
+    .skin-pill {
+      transition: all 0.18s ease;
+    }
+    .skin-pill.skin-active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+    }
+
+    /* SKIN: WINTER */
+    body[data-skin="winter"] {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 48%, #e0e7ff 100%) !important;
+      color: #0f172a !important;
+    }
+    body[data-skin="winter"] header {
+      background: linear-gradient(90deg, #0c4a6e 0%, #0369a1 52%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(186, 230, 253, 0.35) !important;
+    }
+    body[data-skin="winter"] header .text-stone-900,
+    body[data-skin="winter"] header .text-stone-700,
+    body[data-skin="winter"] header .text-stone-500 {
+      color: #e0f2fe !important;
+    }
+    body[data-skin="winter"] header #btn-edit-profile {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      color: #ffffff !important;
+    }
+    body[data-skin="winter"] #skin-ac-bar {
+      background: rgba(240, 249, 255, 0.92) !important;
+      border-color: #bae6fd !important;
+    }
+    body[data-skin="winter"] .skin-pill.skin-active {
+      background: #0369a1 !important;
+      border-color: #0369a1 !important;
+      color: #ffffff !important;
+    }
+    body[data-skin="winter"] .warm-card,
+    body[data-skin="winter"] .bg-white {
+      border-color: #bae6fd;
+    }
+
+    /* SKIN: CYBER */
+    body[data-skin="cyber"] {
+      background: radial-gradient(circle at top right, #1e1b4b 0%, #0b1120 48%, #020617 100%) !important;
+      color: #e2e8f0 !important;
+    }
+    body[data-skin="cyber"] header {
+      background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 55%, #0e7490 100%) !important;
+      color: #f8fafc !important;
+      border-color: rgba(34, 211, 238, 0.3) !important;
+    }
+    body[data-skin="cyber"] header .text-stone-900,
+    body[data-skin="cyber"] header .text-stone-700,
+    body[data-skin="cyber"] header .text-stone-500 {
+      color: #cffafe !important;
+    }
+    body[data-skin="cyber"] header #btn-edit-profile {
+      background: rgba(34, 211, 238, 0.14) !important;
+      border-color: rgba(34, 211, 238, 0.4) !important;
+      color: #ecfeff !important;
+    }
+    body[data-skin="cyber"] #skin-ac-bar {
+      background: rgba(15, 23, 42, 0.92) !important;
+      border-color: rgba(34, 211, 238, 0.25) !important;
+      color: #e2e8f0 !important;
+    }
+    body[data-skin="cyber"] .skin-pill {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    body[data-skin="cyber"] .skin-pill.skin-active {
+      background: linear-gradient(135deg, #06b6d4 0%, #7c3aed 100%) !important;
+      border-color: #22d3ee !important;
+      color: #ffffff !important;
+    }
+    body[data-skin="cyber"] .bg-white,
+    body[data-skin="cyber"] .warm-card,
+    body[data-skin="cyber"] section.bg-white,
+    body[data-skin="cyber"] .bg-\[\#fffdf9\] {
+      background-color: #111827 !important;
+      border-color: #283548 !important;
+      color: #e2e8f0 !important;
+    }
+    body[data-skin="cyber"] .bg-slate-50,
+    body[data-skin="cyber"] .bg-stone-50,
+    body[data-skin="cyber"] .bg-amber-50,
+    body[data-skin="cyber"] .bg-teal-50,
+    body[data-skin="cyber"] .bg-cyan-50,
+    body[data-skin="cyber"] .bg-sky-50,
+    body[data-skin="cyber"] .bg-indigo-50,
+    body[data-skin="cyber"] .bg-emerald-50,
+    body[data-skin="cyber"] .bg-rose-50,
+    body[data-skin="cyber"] .bg-\[\#faf7f2\] {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    body[data-skin="cyber"] .text-slate-900,
+    body[data-skin="cyber"] .text-slate-800,
+    body[data-skin="cyber"] .text-stone-900,
+    body[data-skin="cyber"] .text-stone-800,
+    body[data-skin="cyber"] .text-teal-900,
+    body[data-skin="cyber"] .text-cyan-950,
+    body[data-skin="cyber"] .text-amber-950,
+    body[data-skin="cyber"] .text-emerald-950,
+    body[data-skin="cyber"] .text-rose-950 {
+      color: #f1f5f9 !important;
+    }
+    body[data-skin="cyber"] .text-slate-700,
+    body[data-skin="cyber"] .text-slate-600,
+    body[data-skin="cyber"] .text-stone-700,
+    body[data-skin="cyber"] .text-stone-600 {
+      color: #cbd5e1 !important;
+    }
+    body[data-skin="cyber"] .text-slate-500,
+    body[data-skin="cyber"] .text-stone-500 {
+      color: #94a3b8 !important;
+    }
+    body[data-skin="cyber"] .text-teal-800,
+    body[data-skin="cyber"] .text-teal-700,
+    body[data-skin="cyber"] .text-cyan-800 {
+      color: #22d3ee !important;
+    }
+    body[data-skin="cyber"] .text-amber-800,
+    body[data-skin="cyber"] .text-amber-700 {
+      color: #fbbf24 !important;
+    }
+    body[data-skin="cyber"] input,
+    body[data-skin="cyber"] select,
+    body[data-skin="cyber"] textarea {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #334155 !important;
+    }
+    body[data-skin="cyber"] .bg-slate-100,
+    body[data-skin="cyber"] .bg-stone-100 {
+      background-color: #1e293b !important;
+      color: #e2e8f0 !important;
+    }
+
+    /* SKIN: ETHNO */
+    body[data-skin="ethno"] {
+      background: linear-gradient(135deg, #fdf6e9 0%, #fef2f2 52%, #fffbeb 100%) !important;
+      color: #292524 !important;
+    }
+    body[data-skin="ethno"] header {
+      background: linear-gradient(90deg, #7f1d1d 0%, #991b1b 50%, #b45309 100%) !important;
+      color: #fffbeb !important;
+      border-bottom: 4px solid #fbbf24 !important;
+    }
+    body[data-skin="ethno"] header .text-stone-900,
+    body[data-skin="ethno"] header .text-stone-700,
+    body[data-skin="ethno"] header .text-stone-500 {
+      color: #fef3c7 !important;
+    }
+    body[data-skin="ethno"] header #btn-edit-profile {
+      background: rgba(255, 251, 235, 0.18) !important;
+      border-color: rgba(253, 230, 138, 0.45) !important;
+      color: #fffbeb !important;
+    }
+    body[data-skin="ethno"] #skin-ac-bar {
+      background: #fffbeb !important;
+      border-color: #fcd34d !important;
+      background-image: repeating-linear-gradient(90deg, rgba(185, 28, 28, 0.08) 0 8px, transparent 8px 16px) !important;
+    }
+    body[data-skin="ethno"] .skin-pill.skin-active {
+      background: #991b1b !important;
+      border-color: #991b1b !important;
+      color: #fffbeb !important;
+    }
+
+    /* Winter subtle snow */
+    #winter-snow-layer {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      overflow: hidden;
+      display: none;
+    }
+    body[data-skin="winter"] #winter-snow-layer {
+      display: block;
+    }
+    .snow-dot {
+      position: absolute;
+      top: -12px;
+      color: rgba(14, 116, 144, 0.35);
+      font-size: 14px;
+      animation: snowFall linear infinite;
+      user-select: none;
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+      10% { opacity: 0.75; }
+      90% { opacity: 0.55; }
+      100% { transform: translateY(105vh) translateX(24px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow-dot { animation: none; display: none; }
+    }
+
+    /* Mascot Leks */
+    #leks-mascot-wrap {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 45;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      max-width: 310px;
+    }
+    #leks-bubble {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #leks-mascot-btn {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #leks-mascot-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    @media print {
+      #skin-ac-bar, #leks-mascot-wrap, #winter-snow-layer, #ac-split-overlay { display: none !important; }
+      body[data-skin] { background: #ffffff !important; color: #0f172a !important; }
+      #app-root.ac-blurred { filter: none !important; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -84,6 +343,23 @@
       </div>
     </div>
   </header>
+
+  <!-- Skin Switcher & Anti-Cheating 2.0 Bar -->
+  <div id="skin-ac-bar" class="bg-white/90 backdrop-blur-sm border-b border-slate-200 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1 hidden sm:inline">Скін:</span>
+        <button type="button" data-skin-btn="winter" class="skin-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-sky-400">❄️ Зима</button>
+        <button type="button" data-skin-btn="classic" class="skin-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-amber-400">🎓 Класика</button>
+        <button type="button" data-skin-btn="cyber" class="skin-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-cyan-400">⚡ Кібер</button>
+        <button type="button" data-skin-btn="ethno" class="skin-pill px-2.5 py-1 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-rose-400">🌾 Етно</button>
+      </div>
+      <div id="ac-live-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+        <span>🛡️ Антисписування 2.0 активне</span>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Student Identity Bar -->
   <section class="bg-white border-b border-amber-100 no-print">
@@ -256,6 +532,47 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  
+  <!-- Winter Snow Layer -->
+  <div id="winter-snow-layer" aria-hidden="true" class="no-print">
+    <span class="snow-dot" style="left:6%;animation-duration:11s;animation-delay:0s;">❄</span>
+    <span class="snow-dot" style="left:19%;animation-duration:14s;animation-delay:2s;">✦</span>
+    <span class="snow-dot" style="left:33%;animation-duration:10s;animation-delay:4s;">❄</span>
+    <span class="snow-dot" style="left:48%;animation-duration:13s;animation-delay:1s;">❄</span>
+    <span class="snow-dot" style="left:64%;animation-duration:12s;animation-delay:3s;">✦</span>
+    <span class="snow-dot" style="left:79%;animation-duration:15s;animation-delay:0.5s;">❄</span>
+    <span class="snow-dot" style="left:91%;animation-duration:11.5s;animation-delay:2.5s;">❄</span>
+  </div>
+
+  <!-- Anti-Cheating 2.0 Split-Screen Overlay -->
+  <div id="ac-split-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 no-print">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-500 text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl">🛡️</div>
+      <h3 class="text-lg font-extrabold text-rose-800 mb-2">Виявлено розділення екрана!</h3>
+      <p class="text-sm text-slate-700 mb-4 leading-relaxed">
+        Антисписування 2.0 тимчасово приховало текст завдання. Поверніть вікно браузера у повноекранний режим, щоб продовжити роботу. Факт розділення зафіксовано у звіті.
+      </p>
+      <button type="button" id="btn-ac-recheck" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow transition">
+        Я повернув(ла) повний екран
+      </button>
+    </div>
+  </div>
+
+  <!-- Mascot: Лис-Аналітик Лекс -->
+  <div id="leks-mascot-wrap" class="no-print">
+    <button type="button" id="leks-mascot-btn" title="Натисни на Лекса для підказки" class="relative w-14 h-14 rounded-2xl bg-white/95 border-2 border-amber-300 shadow-lg flex items-center justify-center shrink-0 focus:outline-none">
+      <span id="leks-svg-slot" class="w-12 h-12 flex items-center justify-center"></span>
+      <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow">?</span>
+    </button>
+    <div id="leks-bubble" class="hidden bg-white text-slate-800 border border-amber-200 rounded-2xl rounded-bl-sm shadow-xl px-3.5 py-2.5 text-xs leading-snug max-w-[235px]">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <span class="font-extrabold text-amber-800 text-[11px]">🦊 Лис-Аналітик Лекс</span>
+        <button type="button" id="leks-bubble-close" class="text-slate-400 hover:text-slate-700 font-bold text-xs leading-none" aria-label="Сховати підказку">✕</button>
+      </div>
+      <p id="leks-bubble-text" class="text-slate-700"></p>
     </div>
   </div>
 
@@ -1843,6 +2160,11 @@
       session: {
         startTime: null,
         tabSwitches: 0,
+        awaySec: 0,
+        splitScreens: 0,
+        copyAttempts: 0,
+        awayStart: null,
+        lastSwitchTs: 0,
         track1Attempt: 1,
         track1Answers: {},
         track1Checked: false,
@@ -1901,8 +2223,10 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && state.view !== 'hub' && state.session.startTime) {
-        state.session.tabSwitches += 1;
+      if (document.hidden) {
+        registerTabSwitch('visibility');
+      } else {
+        registerTabReturn();
       }
     });
 
@@ -1949,10 +2273,18 @@
     }
 
     function computeRiskFlag(durationSec, tabSwitches) {
-      const flags = [];
-      if (durationSec < 35) flags.push(`Дуже швидко (${durationSec}с)`);
-      if (tabSwitches >= 3) flags.push(`Перемикань вкладок: ${tabSwitches}`);
-      return flags.length ? flags.join('; ') : 'OK';
+      const awaySec = state.session.awaySec || 0;
+      const splitScreens = state.session.splitScreens || 0;
+      const copyAttempts = state.session.copyAttempts || 0;
+      const st = getAntiCheatStatusObj(durationSec, tabSwitches, awaySec, splitScreens, copyAttempts);
+      const parts = [
+        `Час: ${formatDurationUA(durationSec)}`,
+        `Виходів: ${tabSwitches}`,
+        `Поза вкладкою: ${awaySec}с`,
+        `Спліт: ${splitScreens}`
+      ];
+      if (copyAttempts > 0) parts.push(`Спроб копіюв.: ${copyAttempts}`);
+      return `${st.icon} ${st.label} (${parts.join(' | ')})`;
     }
 
     function ensureStudentName() {
@@ -2006,6 +2338,12 @@
     function startTrackTimer() {
       state.session.startTime = Date.now();
       state.session.tabSwitches = 0;
+      state.session.awaySec = 0;
+      state.session.splitScreens = 0;
+      state.session.copyAttempts = 0;
+      state.session.awayStart = null;
+      state.session.lastSwitchTs = 0;
+      syncAntiCheatUI();
     }
 
     function getElapsedSec() {
@@ -2408,7 +2746,7 @@
                         const sel = chosenFix === fIdx;
                         let fCls = 'border-slate-200 hover:border-amber-400 text-slate-700';
                         if (sel && !checked) fCls = 'border-amber-600 bg-amber-50 text-amber-950 font-semibold';
-                        if (checked && it.isFake && fIdx === it.correctFix) fCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                        if (checked && (state.teacherMode || sel) && it.isFake && fIdx === it.correctFix) fCls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
                         if (checked && sel && (!it.isFake || fIdx !== it.correctFix)) fCls = 'border-rose-500 bg-rose-100 text-rose-950';
                         return `
                           <button type="button" ${checked ? 'disabled' : ''} data-t2-fix-id="${it.id}" data-t2-fix-idx="${fIdx}"
@@ -2685,7 +3023,7 @@
                     <div class="flex-1">
                       <p class="text-xs sm:text-sm text-slate-800 font-medium"><strong>${idx + 1}.</strong> ${it.situation}</p>
                       ${showKey ? `<p class="text-[11px] font-bold text-amber-700 mt-1">Ключ: ${it.answer}</p>` : ''}
-                      ${checked ? `<p class="text-[11px] mt-1 ${ok ? 'text-emerald-800' : 'text-rose-800'}"><strong>${ok ? '✓ Правильно!' : 'Правильно: ' + it.answer + '.'}</strong> ${it.insight}</p>` : ''}
+                      ${checked ? (state.teacherMode ? `<p class="text-[11px] mt-1 ${ok ? 'text-emerald-800' : 'text-rose-800'}"><strong>${ok ? '✓ Правильно!' : 'Правильно: ' + it.answer}</strong> ${it.insight ? ' ' + it.insight : ''}</p>` : `<p class="text-[11px] mt-1 ${ok ? 'text-emerald-800' : 'text-rose-800'}"><strong>${ok ? '✓ Зараховано' : '✕ Не зараховано'}</strong></p>`) : ''}
                     </div>
                     <select ${checked ? 'disabled' : ''} data-sum-b1="${idx}" class="sm:w-52 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
                       <option value="">— Обери термін —</option>
@@ -2717,7 +3055,7 @@
                       <span class="w-7 h-7 rounded-lg bg-amber-700 text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
                       <div>
                         <p class="text-xs sm:text-sm font-medium text-slate-800">${item ? item.label : ''}</p>
-                        ${showKey || (checked && !isExact) ? `<p class="text-[11px] font-semibold text-amber-700">Правильна позиція: №${correctPos + 1}</p>` : ''}
+                        ${showKey || (checked && state.teacherMode && !isExact) ? `<p class="text-[11px] font-semibold text-amber-700">Правильна позиція: №${correctPos + 1}</p>` : ''}
                       </div>
                     </div>
                     ${!checked ? `
@@ -2813,7 +3151,7 @@
                         const sel = chosen === oIdx;
                         let cls = 'bg-white border-slate-200 hover:border-teal-400 text-slate-700';
                         if (sel && !checked) cls = 'border-teal-600 bg-teal-50 text-teal-950 font-semibold';
-                        if (checked && oIdx === c.correct) cls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+                        if (checked && (state.teacherMode || sel) && oIdx === c.correct) cls = 'border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
                         if (checked && sel && oIdx !== c.correct) cls = 'border-rose-500 bg-rose-100 text-rose-950';
                         if (showKey && !checked && oIdx === c.correct) cls += ' ring-2 ring-amber-400';
                         return `
@@ -2881,6 +3219,7 @@
                   </button>
                 </div>
               </div>
+              ${checked && !state.teacherMode ? `<div class="mt-3 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2"><span>🔒</span><span><strong>Антисписування 2.0:</strong> правильні відповіді підсумкової роботи приховані для учнів. Повні ключі відкриваються в режимі учителя (PIN).</span></div>` : ''}
             </div>
           `}
         </div>
@@ -2995,6 +3334,7 @@
 
       if (window.lucide) window.lucide.createIcons();
       bindDynamicEvents();
+      syncAntiCheatUI();
     }
 
     function bindDynamicEvents() {
@@ -3416,7 +3756,273 @@
       });
 
       render();
+      initAntiCheatAndSkins();
     });
+
+    // =========================================================================
+    // АНТИСПИСУВАННЯ 2.0 + 4 СКІНИ + МАСКОТ ЛИС-АНАЛІТИК ЛЕКС
+    // =========================================================================
+    const SKIN_STORAGE_KEY = 'ukrhist9_skin_v1';
+    const LEKS_TIPS = [
+        'Підказка від Лекса: у «Довгому ХІХ столітті» розрізняй Наддніпрянщину (Російська імперія) і Західну Україну (Австрійська імперія) — це ключ до половини тестів!',
+        'Лайфхак: 1837 рік — «Русалка Дністровая», 1840 — «Кобзар», 1846–1847 — Кирило-Мефодіївське братство, 1848 — «Весна народів» і Головна руська рада.',
+        'Увага: під час роботи не перемикай вкладки й не діли екран — Антисписування 2.0 чесно рахує кожен вихід!',
+        'У Місії 2 шукай хронологічні й географічні підміни — історичні фейки часто ховаються в датах і назвах імперій.',
+        'Спробуй різні скіни у верхній панелі — я переодягаюся під кожен стиль!'
+    ];
+    let leksTipIdx = 0;
+    let acSplitActive = false;
+    let acBaseHeight = window.innerHeight || 700;
+    let acBaseWidth = window.innerWidth || 1000;
+
+    function getLeksSvg(skin) {
+      const accWinter = `<path d="M16 20 C20 6, 44 6, 48 20 Z" fill="#0284c7"/><rect x="14" y="18" width="36" height="5" rx="2.5" fill="#e0f2fe"/><circle cx="32" cy="7" r="4" fill="#ffffff"/><path d="M18 48 Q32 54 46 48 L48 55 Q32 61 16 55 Z" fill="#0284c7"/><rect x="36" y="51" width="7" height="10" rx="2" fill="#38bdf8"/>`;
+      const accClassic = `<polygon points="32,4 54,14 32,23 10,14" fill="#1e293b"/><rect x="21" y="17" width="22" height="5" rx="2" fill="#334155"/><line x1="50" y1="15" x2="50" y2="27" stroke="#f59e0b" stroke-width="2"/><circle cx="50" cy="28" r="2.2" fill="#f59e0b"/><circle cx="25" cy="34" r="5" fill="none" stroke="#1e293b" stroke-width="1.8"/><circle cx="39" cy="34" r="5" fill="none" stroke="#1e293b" stroke-width="1.8"/><line x1="30" y1="34" x2="34" y2="34" stroke="#1e293b" stroke-width="1.8"/>`;
+      const accCyber = `<rect x="17" y="29" width="30" height="9" rx="4.5" fill="#06b6d4" fill-opacity="0.82" stroke="#22d3ee" stroke-width="1.5"/><line x1="21" y1="33.5" x2="43" y2="33.5" stroke="#ecfeff" stroke-width="1.4" stroke-dasharray="4 2"/><path d="M13 28 Q13 10 32 10 Q51 10 51 28" fill="none" stroke="#a855f7" stroke-width="3"/><circle cx="13" cy="29" r="3.5" fill="#22d3ee"/><circle cx="51" cy="29" r="3.5" fill="#22d3ee"/>`;
+      const accEthno = `<path d="M17 49 Q32 55 47 49 L49 60 L15 60 Z" fill="#fffbeb" stroke="#b91c1c" stroke-width="1.2"/><path d="M23 53 L26 50 L29 53 L32 50 L35 53 L38 50 L41 53" fill="none" stroke="#b91c1c" stroke-width="2"/><circle cx="32" cy="56" r="1.6" fill="#111827"/><circle cx="26" cy="56" r="1.4" fill="#111827"/><circle cx="38" cy="56" r="1.4" fill="#111827"/><path d="M46 18 Q53 12 56 16 Q52 21 47 22 Z" fill="#f59e0b"/>`;
+      const overlay = skin === 'winter' ? accWinter : skin === 'cyber' ? accCyber : skin === 'ethno' ? accEthno : accClassic;
+      return `<svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="15,28 19,10 30,22" fill="#ea580c"/>
+        <polygon points="18,24 20,14 26,22" fill="#fed7aa"/>
+        <polygon points="49,28 45,10 34,22" fill="#ea580c"/>
+        <polygon points="46,24 44,14 38,22" fill="#fed7aa"/>
+        <ellipse cx="32" cy="36" rx="18" ry="15" fill="#f97316"/>
+        <path d="M15 37 Q22 49 32 50 Q42 49 49 37 Q42 40 32 39 Q22 40 15 37 Z" fill="#fff7ed"/>
+        <circle cx="25" cy="34" r="2.6" fill="#0f172a"/>
+        <circle cx="39" cy="34" r="2.6" fill="#0f172a"/>
+        <circle cx="25.9" cy="33.1" r="0.9" fill="#ffffff"/>
+        <circle cx="39.9" cy="33.1" r="0.9" fill="#ffffff"/>
+        <polygon points="29,40 35,40 32,43.5" fill="#1e293b"/>
+        <path d="M28 45 Q32 48 36 45" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/>
+        ${overlay}
+      </svg>`;
+    }
+
+    function showLeksMessage(text) {
+      const bubble = document.getElementById('leks-bubble');
+      const txt = document.getElementById('leks-bubble-text');
+      if (!bubble || !txt) return;
+      txt.textContent = text;
+      bubble.classList.remove('hidden');
+    }
+
+    function applySkin(skin) {
+      const valid = ['winter', 'classic', 'cyber', 'ethno'].includes(skin) ? skin : 'classic';
+      document.body.setAttribute('data-skin', valid);
+      try { localStorage.setItem(SKIN_STORAGE_KEY, valid); } catch (e) {}
+      document.querySelectorAll('[data-skin-btn]').forEach(btn => {
+        btn.classList.toggle('skin-active', btn.dataset.skinBtn === valid);
+      });
+      const slot = document.getElementById('leks-svg-slot');
+      if (slot) slot.innerHTML = getLeksSvg(valid);
+    }
+
+    function formatDurationUA(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m > 0 ? `${m} хв ${r} с` : `${r} с`;
+    }
+
+    function isCurrentViewChecked() {
+      if (state.view === 'track1') return !!state.session.track1Checked;
+      if (state.view === 'track2') return !!state.session.track2Checked;
+      if (state.view === 'track3') return !!state.session.track3Checked;
+      if (state.view === 'summative') return !!state.session.sumChecked;
+      return true;
+    }
+
+    function isAntiCheatActive() {
+      return state.view !== 'hub' && !state.teacherMode && !isCurrentViewChecked();
+    }
+
+    function getAntiCheatStatusObj(durationSec, tabSwitches, awaySec, splitScreens, copyAttempts) {
+      const sw = tabSwitches || 0;
+      const aw = awaySec || 0;
+      const sp = splitScreens || 0;
+      const cp = copyAttempts || 0;
+      const dur = durationSec || 0;
+      if (sw >= 3 || sp >= 2 || aw >= 30 || cp >= 3 || (dur > 0 && dur < 35 && sw >= 1)) {
+        return { icon: '🚩', label: 'Ризик списування', cls: 'bg-rose-50 text-rose-800 border-rose-300' };
+      }
+      if (sw >= 1 || sp >= 1 || aw >= 10 || cp >= 1 || (dur > 0 && dur < 35)) {
+        return { icon: '⚠️', label: 'Увага', cls: 'bg-amber-50 text-amber-800 border-amber-300' };
+      }
+      return { icon: '✅', label: 'Чисто', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
+    }
+
+    function registerTabSwitch(reason) {
+      if (!isAntiCheatActive()) return;
+      const now = Date.now();
+      if (now - (state.session.lastSwitchTs || 0) < 900) return;
+      state.session.lastSwitchTs = now;
+      state.session.tabSwitches = (state.session.tabSwitches || 0) + 1;
+      if (!state.session.awayStart) state.session.awayStart = now;
+      syncAntiCheatUI();
+    }
+
+    function registerTabReturn() {
+      if (state.session.awayStart) {
+        const diff = Math.max(1, Math.round((Date.now() - state.session.awayStart) / 1000));
+        state.session.awaySec = (state.session.awaySec || 0) + diff;
+        state.session.awayStart = null;
+        if (isAntiCheatActive()) {
+          showToast(`Антисписування 2.0: зафіксовано вихід із вкладки (всього: ${state.session.tabSwitches}).`, 'warn');
+          showLeksMessage(`Гей! Я помітив вихід із тесту (${state.session.tabSwitches}). Усі перемикання записуються у звіт вчителя.`);
+        }
+        syncAntiCheatUI();
+      }
+    }
+
+    function checkSplitScreen() {
+      const overlay = document.getElementById('ac-split-overlay');
+      const root = document.getElementById('app-root');
+      if (!overlay || !root) return;
+      if (!isAntiCheatActive()) {
+        acSplitActive = false;
+        overlay.classList.add('hidden');
+        root.classList.remove('ac-blurred');
+        return;
+      }
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+
+      const sw = (window.screen && window.screen.width) ? window.screen.width : acBaseWidth;
+      const sh = (window.screen && window.screen.height) ? window.screen.height : acBaseHeight;
+      const iw = window.innerWidth || sw;
+      const ih = window.innerHeight || sh;
+
+      let isSplit = false;
+      if (sw >= 900) {
+        if (iw < Math.min(sw * 0.52, 600) || ih < sh * 0.48) isSplit = true;
+      } else {
+        if (ih < sh * 0.52 || iw < sw * 0.62) isSplit = true;
+      }
+
+      if (isSplit) {
+        if (!acSplitActive) {
+          acSplitActive = true;
+          state.session.splitScreens = (state.session.splitScreens || 0) + 1;
+          showLeksMessage('Виявлено розділення екрана! Поверни повний екран, щоб зняти захисний блюр.');
+        }
+        overlay.classList.remove('hidden');
+        root.classList.add('ac-blurred');
+      } else if (acSplitActive) {
+        acSplitActive = false;
+        overlay.classList.add('hidden');
+        root.classList.remove('ac-blurred');
+      }
+      syncAntiCheatUI();
+    }
+
+    function syncAntiCheatUI() {
+      const active = isAntiCheatActive();
+      document.body.classList.toggle('ac-guard', active);
+      const badge = document.getElementById('ac-live-badge');
+      if (!badge) return;
+      if (state.teacherMode) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300';
+        badge.textContent = '🔓 Режим учителя • Захист вимкнено';
+        return;
+      }
+      if (state.view === 'hub') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+        badge.textContent = '🛡️ Антисписування 2.0 активне';
+        return;
+      }
+      const dur = getElapsedSec();
+      const sw = state.session.tabSwitches || 0;
+      const sp = state.session.splitScreens || 0;
+      const aw = state.session.awaySec || 0;
+      const cp = state.session.copyAttempts || 0;
+      const st = getAntiCheatStatusObj(0, sw, aw, sp, cp);
+      badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${st.cls}`;
+      badge.textContent = `${st.icon} ${st.label} • ⏱ ${formatDurationUA(dur)} • Виходів: ${sw}${sp ? ' • Спліт: ' + sp : ''}`;
+    }
+
+    function initAntiCheatAndSkins() {
+      let savedSkin = 'classic';
+      try { savedSkin = localStorage.getItem(SKIN_STORAGE_KEY) || 'classic'; } catch (e) {}
+      applySkin(savedSkin);
+
+      document.querySelectorAll('[data-skin-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applySkin(btn.dataset.skinBtn);
+          const labels = { winter: '❄️ Зимовий скін', classic: '🎓 Класичний скін', cyber: '⚡ Кібер-скін', ethno: '🌾 Етно-скін' };
+          showLeksMessage(`${labels[btn.dataset.skinBtn] || 'Скін'} увімкнено! Як тобі мій новий образ?`);
+        });
+      });
+
+      const leksBtn = document.getElementById('leks-mascot-btn');
+      const leksClose = document.getElementById('leks-bubble-close');
+      if (leksBtn) {
+        leksBtn.addEventListener('click', () => {
+          const tip = LEKS_TIPS[leksTipIdx % LEKS_TIPS.length];
+          leksTipIdx += 1;
+          showLeksMessage(tip);
+        });
+      }
+      if (leksClose) {
+        leksClose.addEventListener('click', () => {
+          const b = document.getElementById('leks-bubble');
+          if (b) b.classList.add('hidden');
+        });
+      }
+
+      const recheckBtn = document.getElementById('btn-ac-recheck');
+      if (recheckBtn) {
+        recheckBtn.addEventListener('click', () => {
+          checkSplitScreen();
+          if (acSplitActive) {
+            showToast('Вікно все ще надто вузьке або низьке. Розгорніть браузер на весь екран.', 'warn');
+          }
+        });
+      }
+
+      window.addEventListener('blur', () => registerTabSwitch('blur'));
+      window.addEventListener('focus', () => registerTabReturn());
+      window.addEventListener('resize', () => checkSplitScreen());
+
+      ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(evtName => {
+        document.addEventListener(evtName, (e) => {
+          if (!isAntiCheatActive()) return;
+          const tag = e.target && e.target.tagName ? e.target.tagName : '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+          e.preventDefault();
+          if (evtName === 'copy' || evtName === 'contextmenu') {
+            state.session.copyAttempts = (state.session.copyAttempts || 0) + 1;
+            showToast('Антисписування 2.0: копіювання та пошук по тексту заблоковано під час тесту.', 'warn');
+            syncAntiCheatUI();
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!isAntiCheatActive()) return;
+        const tag = e.target && e.target.tagName ? e.target.tagName : '';
+        const key = (e.key || '').toLowerCase();
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) || (e.ctrlKey && ['u', 's', 'p'].includes(key))) {
+          e.preventDefault();
+          state.session.copyAttempts = (state.session.copyAttempts || 0) + 1;
+          showToast('Антисписування 2.0: службові клавіші вимкнено під час проходження.', 'warn');
+          syncAntiCheatUI();
+        } else if ((e.ctrlKey || e.metaKey) && key === 'c' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          e.preventDefault();
+          state.session.copyAttempts = (state.session.copyAttempts || 0) + 1;
+          showToast('Антисписування 2.0: копіювання заблоковано під час тесту.', 'warn');
+          syncAntiCheatUI();
+        }
+      });
+
+      setInterval(() => {
+        if (state.view !== 'hub' && !isCurrentViewChecked()) {
+          syncAntiCheatUI();
+        }
+      }, 1000);
+
+      syncAntiCheatUI();
+    }
+
   </script>
 </body>
 </html>
