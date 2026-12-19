@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-skin="newyear">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -48,9 +48,146 @@
         border: 1px solid #cbd5e1 !important;
       }
     }
+  
+    /* === SKINS & ANTI-CHEAT 2.0 === */
+    html[data-skin="newyear"] body {
+      background: linear-gradient(160deg, #eff6ff 0%, #f8fafc 45%, #fef2f2 100%) !important;
+      color: #0f172a !important;
+    }
+    html[data-skin="newyear"] header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #b91c1c 100%) !important;
+    }
+    html[data-skin="ethno"] body {
+      background: linear-gradient(160deg, #fffbeb 0%, #fefce8 45%, #eff6ff 100%) !important;
+      color: #1c1917 !important;
+    }
+    html[data-skin="ethno"] header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 52%, #d97706 100%) !important;
+    }
+    html[data-skin="cyber"] body {
+      background: linear-gradient(160deg, #090d1a 0%, #0f172a 50%, #17102a 100%) !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-skin="cyber"] header {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #0891b2 100%) !important;
+    }
+    html[data-skin="cyber"] section,
+    html[data-skin="cyber"] nav,
+    html[data-skin="cyber"] footer,
+    html[data-skin="cyber"] .bg-white {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: rgba(56, 189, 248, 0.25) !important;
+    }
+    html[data-skin="cyber"] .bg-slate-50,
+    html[data-skin="cyber"] .bg-slate-100,
+    html[data-skin="cyber"] .bg-slate-100\/90 {
+      background-color: rgba(15, 23, 42, 0.92) !important;
+    }
+    html[data-skin="cyber"] .text-slate-900,
+    html[data-skin="cyber"] .text-slate-800 { color: #f8fafc !important; }
+    html[data-skin="cyber"] .text-slate-700,
+    html[data-skin="cyber"] .text-slate-600 { color: #cbd5e1 !important; }
+    html[data-skin="cyber"] .text-slate-500 { color: #94a3b8 !important; }
+    html[data-skin="cyber"] .border-slate-200,
+    html[data-skin="cyber"] .border-slate-300,
+    html[data-skin="cyber"] .border-amber-100,
+    html[data-skin="cyber"] .border-amber-200 { border-color: rgba(71, 85, 105, 0.75) !important; }
+    html[data-skin="cyber"] input,
+    html[data-skin="cyber"] select,
+    html[data-skin="cyber"] textarea {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+    }
+    html[data-skin="cyber"] .bg-amber-50,
+    html[data-skin="cyber"] .bg-blue-50,
+    html[data-skin="cyber"] .bg-indigo-50,
+    html[data-skin="cyber"] .bg-teal-50,
+    html[data-skin="cyber"] .bg-emerald-50,
+    html[data-skin="cyber"] .bg-rose-50 {
+      background-color: rgba(30, 41, 59, 0.95) !important;
+    }
+    html[data-skin="cyber"] .text-amber-900,
+    html[data-skin="cyber"] .text-amber-950,
+    html[data-skin="cyber"] .text-blue-900,
+    html[data-skin="cyber"] .text-blue-950,
+    html[data-skin="cyber"] .text-indigo-900,
+    html[data-skin="cyber"] .text-teal-900,
+    html[data-skin="cyber"] .text-emerald-900,
+    html[data-skin="cyber"] .text-rose-900 {
+      color: #e2e8f0 !important;
+    }
+
+    /* Anti-selection / Touch-to-Search block during active tests */
+    body.ac-locked #app-root {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    body.ac-locked #app-root input,
+    body.ac-locked #app-root textarea,
+    body.ac-locked #app-root select {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    /* Subtle snowfall for New Year skin */
+    #snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+      display: none;
+    }
+    html[data-skin="newyear"] #snow-layer { display: block; }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(147, 197, 253, 0.65);
+      animation: snowfall linear infinite;
+      user-select: none;
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0.75; }
+      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); opacity: 0.5; }
+      100% { transform: translateY(105vh) translateX(-12px) rotate(360deg); opacity: 0; }
+    }
+    .mascot-float { animation: mascotFloat 3.4s ease-in-out infinite; }
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @media print {
+      #snow-layer, #split-screen-overlay, #ac-status-bar, #lex-mascot-strip { display: none !important; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+  <!-- Subtle Snow Layer (New Year Skin) -->
+  <div id="snow-layer" aria-hidden="true"></div>
+
+  <!-- Split-Screen Anti-Cheat Overlay -->
+  <div id="split-screen-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-xl p-6 text-center text-white no-print">
+    <div class="max-w-md rounded-3xl border border-amber-400/50 bg-slate-900/95 p-6 shadow-2xl">
+      <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-300">
+        <i data-lucide="shield-alert" class="w-8 h-8"></i>
+      </div>
+      <h2 class="text-xl font-extrabold mb-2">Виявлено розділення екрана</h2>
+      <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+        Під час виконання завдань режим розділеного екрана вимкнено. Поверніть браузер на повний екран, щоб продовжити тест. Подію зафіксовано у звіті вчителя.
+      </p>
+      <button id="btn-recheck-fullscreen" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+        Я повернув(ла) повний екран
+      </button>
+    </div>
+  </div>
+
 
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
@@ -71,6 +208,14 @@
           </p>
         </div>
       </div>
+
+      <div class="flex items-center gap-1 p-1 rounded-xl bg-black/20 border border-white/20" role="group" aria-label="Вибір скіна">
+        <button type="button" data-skin-btn="newyear" title="Зимовий скін" class="px-2 py-1 rounded-lg text-xs font-bold transition text-white/90 hover:bg-white/15">❄️ Зима</button>
+        <button type="button" data-skin-btn="classic" title="Класичний скін" class="px-2 py-1 rounded-lg text-xs font-bold transition text-white/90 hover:bg-white/15">🎓 Класика</button>
+        <button type="button" data-skin-btn="cyber" title="Кібер-скін (Темний)" class="px-2 py-1 rounded-lg text-xs font-bold transition text-white/90 hover:bg-white/15">⚡ Кібер</button>
+        <button type="button" data-skin-btn="ethno" title="Етно-скін" class="px-2 py-1 rounded-lg text-xs font-bold transition text-white/90 hover:bg-white/15">🌾 Етно</button>
+      </div>
+
       <div class="flex items-center gap-2">
         <button id="btn-open-scale" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-medium transition">
           <i data-lucide="award" class="w-4 h-4 text-amber-200"></i>
@@ -128,6 +273,33 @@
       </button>
     </div>
   </nav>
+
+
+  <!-- Anti-Cheat Status & Mascot Lex Strip -->
+  <div class="max-w-5xl w-full mx-auto px-4 pt-4 space-y-2.5 no-print">
+    <div id="ac-status-bar" class="hidden px-3.5 py-2 rounded-xl border text-xs font-semibold flex flex-wrap items-center justify-between gap-2 bg-emerald-50 text-emerald-800 border-emerald-200">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+        <span>Антисписування 2.0 активне: виділення тексту й розділення екрана заблоковано</span>
+      </div>
+      <div class="flex items-center gap-3 font-bold">
+        <span>⏱ <span id="ac-live-timer">0 с</span></span>
+        <span>Виходів: <span id="ac-tab-count">0</span></span>
+        <span>Спліт: <span id="ac-split-count">0</span></span>
+      </div>
+    </div>
+
+    <div id="lex-mascot-strip" class="bg-white rounded-2xl border border-slate-200 p-3 flex items-center gap-3 shadow-sm">
+      <button id="lex-mascot-btn" type="button" title="Натисни на Лекса для нової поради!" class="shrink-0 mascot-float focus:outline-none hover:scale-105 transition" aria-label="Маскот Лекс"></button>
+      <div class="flex-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-0.5">
+          <span id="lex-mascot-title" class="text-xs font-extrabold text-slate-900">Лис-Аналітик Лекс</span>
+          <span id="lex-mascot-tag" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-900">❄️ Зимовий образ</span>
+        </div>
+        <p id="lex-mascot-quote" class="text-xs sm:text-sm text-slate-600 leading-snug"></p>
+      </div>
+    </div>
+  </div>
 
   <!-- Main Content -->
   <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
@@ -1053,8 +1225,9 @@
             ],
             "block4Cases": [
                   {
+                        "id": "v1_c1",
                         "title": "Ситуація 1: Вибір між війною та дипломатією",
-                        "text": "У 957 р. княгиня Ольга вирушила до Константинополя з багатими дарами, щоб поновити торговельну угоду з Візантією, а згодом надіслала посольство до германського правителя Оттона І (§ 4, с. 33). Чому цей курс був стратегічно вигідним для Русі-України?",
+                        "prompt": "У 957 р. княгиня Ольга вирушила до Константинополя з багатими дарами, щоб поновити торговельну угоду з Візантією, а згодом надіслала посольство до германського правителя Оттона І (§ 4, с. 33). Чому цей курс був стратегічно вигідним для Русі-України?",
                         "options": [
                               "Він дозволив зміцнити міжнародний авторитет держави й торговельні зв’язки без виснажливих воєнних втрат",
                               "Він призвів до повної втрати незалежності Києва",
@@ -1065,8 +1238,9 @@
                         "insight": "Дипломатія Ольги зміцнила престиж Русі в Європі й зберегла ресурси для внутрішнього впорядкування держави."
                   },
                   {
+                        "id": "v1_c2",
                         "title": "Ситуація 2: Реформи Володимира Великого",
-                        "text": "У «Повісті минулих літ» (§ 6, с. 46) зазначено: Володимир посадив синів у Новгороді, Полоцьку, Турові, Ростові, Муромі, а також «почав ставити гради по Десні, і по Острі, і по Сулі, і по Стугні». Які ДВІ реформи відображено в цьому уривку?",
+                        "prompt": "У «Повісті минулих літ» (§ 6, с. 46) зазначено: Володимир посадив синів у Новгороді, Полоцьку, Турові, Ростові, Муромі, а також «почав ставити гради по Десні, і по Острі, і по Сулі, і по Стугні». Які ДВІ реформи відображено в цьому уривку?",
                         "options": [
                               "Фінансову та релігійну",
                               "Адміністративну (намісники-посадники замість племінних князів) та військову (будівництво оборонних рубежів від печенігів)",
@@ -1232,8 +1406,9 @@
             ],
             "block4Cases": [
                   {
+                        "id": "v2_c1",
                         "title": "Ситуація 1: Причини загибелі Ігоря (945 р.)",
-                        "text": "Восени 945 р. дружинники дорікали Ігорю, що вояки Свенельда багаті, а вони «голі», тож князь повернувся до деревлян по данину вдруге (§ 4, с. 29–30). Яка системна проблема держави стала головною причиною цієї трагедії?",
+                        "prompt": "Восени 945 р. дружинники дорікали Ігорю, що вояки Свенельда багаті, а вони «голі», тож князь повернувся до деревлян по данину вдруге (§ 4, с. 29–30). Яка системна проблема держави стала головною причиною цієї трагедії?",
                         "options": [
                               "Відсутність чітко визначених норм і місць збору данини (ненормоване полюддя), що породжувало свавілля та опір підлеглих племен",
                               "Надто високі податки з візантійських купців",
@@ -1244,8 +1419,9 @@
                         "insight": "Саме цю проблему вирішила княгиня Ольга, запровадивши «уроки» та «погости»."
                   },
                   {
+                        "id": "v2_c2",
                         "title": "Ситуація 2: Зміна віри у 988 році",
-                        "text": "Перед тим як прийняти християнство, Володимир Великий поставив у Києві 10 дерев’яних ідолів найшанованіших богів, але це не дало бажаного результату (§ 6, с. 47). Чому саме єдинобожжя (християнство) виявилося ефективнішим для держави?",
+                        "prompt": "Перед тим як прийняти християнство, Володимир Великий поставив у Києві 10 дерев’яних ідолів найшанованіших богів, але це не дало бажаного результату (§ 6, с. 47). Чому саме єдинобожжя (християнство) виявилося ефективнішим для держави?",
                         "options": [
                               "Бо християнство дозволяло кожному племені мати окремого верховного бога",
                               "Бо єдина віра об’єднувала різні племена навколо єдиного правителя й зближувала Русь-Україну з християнськими державами Європи",
@@ -2833,6 +3009,306 @@
 
       render();
     });
+  
+    // =========================================================================
+    // МОДУЛЬ «АНТИСПИСУВАННЯ 2.0 + МАСКОТ ЛЕКС + 4 СКІНИ»
+    // =========================================================================
+    (function initSkinsAndAntiCheat() {
+      const SKIN_KEY = 'kvest_quest_skin_v1';
+      const VALID_SKINS = ['newyear', 'classic', 'cyber', 'ethno'];
+      let currentSkin = 'newyear';
+      let quoteIdx = 0;
+
+      const LEX_META = {
+        newyear: {
+          title: 'Лис-Аналітик Лекс (Зимовий)',
+          tag: '❄️ Санта-історик',
+          quotes: [
+            'Зимова сесія в розпалі! Працюй чесно — система фіксує час і фокус.',
+            'У Місіях 1 і 2 є друга спроба з +1 формувальним бонусом!',
+            'Натисни на мене для нової підказки або перемкни скін угорі!'
+          ]
+        },
+        classic: {
+          title: 'Лис-Аналітик Лекс',
+          tag: '🎓 Класичний образ',
+          quotes: [
+            'Уважно читай запитання та порівнюй дати й факти — ти впораєшся!',
+            'Після Спроби 1 переглянь підказки за параграфами й покращ свій бал.',
+            'Справжні знання залишаються з тобою надовго — працюй самостійно!'
+          ]
+        },
+        cyber: {
+          title: 'Кібер-Лекс 2099',
+          tag: '⚡ Кібер-режим',
+          quotes: [
+            'Антисписування 2.0 онлайн: тримай повний екран і покладайся на власний інтелект!',
+            'Сканую факти... Знайди всі 4 фейки у Місії 2 без жодної помилки!',
+            'Темна тема активована — комфортно для очей і круто виглядає!'
+          ]
+        },
+        ethno: {
+          title: 'Лекс у вишиванці',
+          tag: '🌾 Український етно',
+          quotes: [
+            'Знати свою історію — означає впевнено будувати майбутнє!',
+            'Збери всі 4 бейджі мандрівника й надішли результат учителю в таблицю.',
+            'Працюй чесно та уважно — кожен бал у твоїх руках!'
+          ]
+        }
+      };
+
+      function getLexSvg(skin) {
+        const bg = {
+          newyear: '<circle cx="60" cy="60" r="54" fill="#dbeafe" stroke="#93c5fd" stroke-width="3"/>',
+          classic: '<circle cx="60" cy="60" r="54" fill="#ccfbf1" stroke="#5eead4" stroke-width="3"/>',
+          cyber: '<circle cx="60" cy="60" r="54" fill="#1e1b4b" stroke="#22d3ee" stroke-width="3"/>',
+          ethno: '<circle cx="60" cy="60" r="54" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>'
+        }[skin] || '<circle cx="60" cy="60" r="54" fill="#dbeafe" stroke="#93c5fd" stroke-width="3"/>';
+
+        const gear = {
+          newyear: '<path d="M32 36 Q60 6 92 28 L86 38 Q60 28 34 38 Z" fill="#dc2626"/><rect x="30" y="33" width="58" height="9" rx="4.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/><circle cx="94" cy="29" r="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>',
+          classic: '<polygon points="60,14 84,23 60,31 36,23" fill="#0f766e"/><rect x="47" y="27" width="26" height="6" rx="2" fill="#115e59"/><path d="M84 23 L84 34" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>',
+          cyber: '<path d="M40 24 L36 14 M80 24 L84 14" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="13" r="3" fill="#22d3ee"/><circle cx="84" cy="13" r="3" fill="#c084fc"/>',
+          ethno: '<path d="M35 33 Q60 22 85 33" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/><path d="M37 37 Q60 26 83 37" fill="none" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="27" r="4" fill="#dc2626"/>'
+        }[skin] || '';
+
+        const eyes = skin === 'cyber'
+          ? '<rect x="36" y="54" width="48" height="14" rx="7" fill="#06b6d4" fill-opacity="0.88" stroke="#67e8f9" stroke-width="2"/><line x1="42" y1="61" x2="78" y2="61" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>'
+          : '<circle cx="48" cy="61" r="8.5" fill="#ffffff" fill-opacity="0.35" stroke="#0f172a" stroke-width="2.2"/><circle cx="72" cy="61" r="8.5" fill="#ffffff" fill-opacity="0.35" stroke="#0f172a" stroke-width="2.2"/><line x1="56.5" y1="61" x2="63.5" y2="61" stroke="#0f172a" stroke-width="2.2"/><circle cx="48" cy="61" r="3" fill="#0f172a"/><circle cx="72" cy="61" r="3" fill="#0f172a"/>';
+
+        const outfit = {
+          newyear: '<path d="M36 86 Q60 95 84 86 L88 106 Q60 112 32 106 Z" fill="#1d4ed8"/><path d="M38 84 Q60 93 82 84 L80 94 Q60 101 40 94 Z" fill="#dc2626"/>',
+          classic: '<path d="M35 88 Q60 94 85 88 L89 108 Q60 114 31 108 Z" fill="#0f766e"/><polygon points="52,88 60,104 68,88" fill="#ffffff"/><polygon points="57,90 63,90 61.5,104 58.5,104" fill="#f59e0b"/>',
+          cyber: '<path d="M34 87 Q60 95 86 87 L90 108 Q60 114 30 108 Z" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>',
+          ethno: '<path d="M35 88 Q60 94 85 88 L89 108 Q60 114 31 108 Z" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.5"/><rect x="54" y="90" width="12" height="18" fill="#dc2626" rx="2"/>'
+        }[skin] || '';
+
+        return `<svg width="60" height="60" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">${bg}${outfit}<polygon points="33,52 38,24 55,41" fill="#ea580c"/><polygon points="38,47 41,31 50,42" fill="#fed7aa"/><polygon points="87,52 82,24 65,41" fill="#ea580c"/><polygon points="82,47 79,31 70,42" fill="#fed7aa"/><path d="M32 60 C32 42 46 36 60 36 C74 36 88 42 88 60 C88 76 74 88 60 88 C46 88 32 76 32 60 Z" fill="#f97316"/><path d="M33 65 C37 80 50 87 60 87 C70 87 83 80 87 65 C79 69 70 72 60 72 C50 72 41 69 33 65 Z" fill="#fff7ed"/><polygon points="56,73 64,73 60,78" fill="#0f172a"/><path d="M54 80 Q60 84 66 80" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>${eyes}${gear}</svg>`;
+      }
+
+      function renderLexStrip() {
+        const meta = LEX_META[currentSkin] || LEX_META.newyear;
+        const btn = document.getElementById('lex-mascot-btn');
+        const title = document.getElementById('lex-mascot-title');
+        const tag = document.getElementById('lex-mascot-tag');
+        const quote = document.getElementById('lex-mascot-quote');
+        if (btn) btn.innerHTML = getLexSvg(currentSkin);
+        if (title) title.textContent = meta.title;
+        if (tag) tag.textContent = meta.tag;
+        if (quote) quote.textContent = meta.quotes[quoteIdx % meta.quotes.length];
+      }
+
+      function applySkin(skin) {
+        currentSkin = VALID_SKINS.includes(skin) ? skin : 'newyear';
+        document.documentElement.setAttribute('data-skin', currentSkin);
+        document.querySelectorAll('[data-skin-btn]').forEach(b => {
+          const active = b.getAttribute('data-skin-btn') === currentSkin;
+          b.className = active
+            ? 'px-2 py-1 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-sm'
+            : 'px-2 py-1 rounded-lg text-xs font-bold transition text-white/90 hover:bg-white/15';
+        });
+        try { localStorage.setItem(SKIN_KEY, currentSkin); } catch (e) {}
+        renderLexStrip();
+      }
+
+      function initSnow() {
+        const layer = document.getElementById('snow-layer');
+        if (!layer || layer.children.length > 0) return;
+        const chars = ['❄', '❅', '•'];
+        for (let i = 0; i < 16; i++) {
+          const s = document.createElement('span');
+          s.className = 'snowflake';
+          s.textContent = chars[i % chars.length];
+          s.style.left = `${(i * 6.2) % 98}%`;
+          s.style.animationDuration = `${9 + (i % 6) * 2}s`;
+          s.style.animationDelay = `${(i % 5) * -1.7}s`;
+          s.style.fontSize = `${11 + (i % 4) * 3}px`;
+          layer.appendChild(s);
+        }
+      }
+
+      // Anti-cheat 2.0 state
+      let acSplitCount = 0;
+      let acAwaySec = 0;
+      let acLastBlur = 0;
+      let acLeaveAt = null;
+      let acSplitActive = false;
+
+      function isActiveTest() {
+        if (typeof state === 'undefined') return false;
+        if (state.teacherMode) return false;
+        if (state.view === 'track1') return !state.session.track1Checked;
+        if (state.view === 'track2') return !state.session.track2Checked;
+        if (state.view === 'track3') return !state.session.track3Checked;
+        if (state.view === 'summative') return !state.session.sumChecked;
+        return false;
+      }
+
+      function updateAcUI() {
+        const active = isActiveTest();
+        document.body.classList.toggle('ac-locked', active);
+        const bar = document.getElementById('ac-status-bar');
+        if (!bar) return;
+        if (!active) {
+          bar.classList.add('hidden');
+          return;
+        }
+        bar.classList.remove('hidden');
+        const tabEl = document.getElementById('ac-tab-count');
+        const splitEl = document.getElementById('ac-split-count');
+        const timerEl = document.getElementById('ac-live-timer');
+        const tabs = (state && state.session && state.session.tabSwitches) || 0;
+        if (tabEl) tabEl.textContent = String(tabs);
+        if (splitEl) splitEl.textContent = String(acSplitCount);
+        if (timerEl && typeof getElapsedSec === 'function') {
+          const sec = getElapsedSec();
+          const m = Math.floor(sec / 60);
+          const rem = sec % 60;
+          timerEl.textContent = m > 0 ? `${m} хв ${String(rem).padStart(2, '0')} с` : `${rem} с`;
+        }
+        const totalEvents = tabs + acSplitCount;
+        bar.className = totalEvents === 0
+          ? 'px-3.5 py-2 rounded-xl border text-xs font-semibold flex flex-wrap items-center justify-between gap-2 bg-emerald-50 text-emerald-800 border-emerald-200'
+          : totalEvents <= 2
+            ? 'px-3.5 py-2 rounded-xl border text-xs font-semibold flex flex-wrap items-center justify-between gap-2 bg-amber-50 text-amber-900 border-amber-300'
+            : 'px-3.5 py-2 rounded-xl border text-xs font-semibold flex flex-wrap items-center justify-between gap-2 bg-rose-50 text-rose-800 border-rose-300';
+      }
+
+      function checkSplit() {
+        const overlay = document.getElementById('split-screen-overlay');
+        if (!overlay) return;
+        if (!isActiveTest()) {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+          acSplitActive = false;
+          return;
+        }
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const sw = (window.screen && window.screen.width) || 1200;
+        const sh = (window.screen && window.screen.height) || 800;
+        const iw = window.innerWidth || sw;
+        const ih = window.innerHeight || sh;
+        const detected = (sh >= 500 && ih < sh * 0.54) || (sw >= 960 && iw < sw * 0.52);
+        if (detected) {
+          if (!acSplitActive) {
+            acSplitActive = true;
+            acSplitCount += 1;
+            updateAcUI();
+          }
+          overlay.classList.remove('hidden');
+          overlay.classList.add('flex');
+        } else {
+          acSplitActive = false;
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+        }
+      }
+
+      function isField(t) { return t && ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName); }
+
+      ['contextmenu', 'copy', 'cut', 'selectstart', 'dragstart'].forEach(ev => {
+        document.addEventListener(ev, e => {
+          if (isActiveTest() && !isField(e.target)) e.preventDefault();
+        });
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!isActiveTest() || isField(e.target)) return;
+        const k = (e.key || '').toLowerCase();
+        if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && ['c', 'u', 'p'].includes(k)) || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k))) {
+          e.preventDefault();
+          if (typeof showToast === 'function') showToast('Копіювання та DevTools вимкнено під час проходження тесту.', 'warn');
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        if (!isActiveTest()) return;
+        const now = Date.now();
+        if (now - acLastBlur < 1200) return;
+        acLastBlur = now;
+        acLeaveAt = now;
+        state.session.tabSwitches = (state.session.tabSwitches || 0) + 1;
+        updateAcUI();
+      });
+
+      window.addEventListener('focus', () => {
+        if (!isActiveTest() || !acLeaveAt) return;
+        acAwaySec += Math.max(1, Math.round((Date.now() - acLeaveAt) / 1000));
+        acLeaveAt = null;
+        if (typeof showToast === 'function') showToast(`Зафіксовано вихід із тесту (#${state.session.tabSwitches}). Показник передається вчителю.`, 'warn');
+        updateAcUI();
+      });
+
+      window.addEventListener('resize', checkSplit);
+
+      // Wrap startTrackTimer & computeRiskFlag so existing Google Sheets + Viber reports automatically include split-screen & away seconds!
+      if (typeof startTrackTimer === 'function') {
+        const _origStart = startTrackTimer;
+        startTrackTimer = function () {
+          acSplitCount = 0;
+          acAwaySec = 0;
+          acLeaveAt = null;
+          _origStart();
+          updateAcUI();
+          checkSplit();
+        };
+      }
+
+      if (typeof computeRiskFlag === 'function') {
+        const _origRisk = computeRiskFlag;
+        computeRiskFlag = function (durationSec, tabSwitches) {
+          const base = _origRisk(durationSec, tabSwitches);
+          const events = (tabSwitches || 0) + acSplitCount;
+          const badge = (events >= 3 || acAwaySec >= 20 || durationSec < 35) ? '🚩 Ризик' : (events >= 1 || acAwaySec >= 5) ? '⚠️ Увага' : '✅ Чисто';
+          return `${badge} (Виходів: ${tabSwitches || 0}, поза тестом: ${acAwaySec}с, Спліт: ${acSplitCount})${base !== 'OK' ? ' • ' + base : ''}`;
+        };
+      }
+
+      if (typeof render === 'function') {
+        const _origRender = render;
+        render = function () {
+          _origRender();
+          updateAcUI();
+          checkSplit();
+        };
+      }
+
+      // Bind skin & mascot events on load
+      function bootEnhancements() {
+        try {
+          const saved = localStorage.getItem(SKIN_KEY);
+          if (VALID_SKINS.includes(saved)) currentSkin = saved;
+        } catch (e) {}
+        initSnow();
+        applySkin(currentSkin);
+        document.querySelectorAll('[data-skin-btn]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applySkin(btn.getAttribute('data-skin-btn'));
+            if (typeof showToast === 'function') showToast(`Скін змінено: ${LEX_META[currentSkin].tag}`, 'info');
+          });
+        });
+        const lexBtn = document.getElementById('lex-mascot-btn');
+        if (lexBtn) {
+          lexBtn.addEventListener('click', () => {
+            quoteIdx = (quoteIdx + 1) % 3;
+            renderLexStrip();
+          });
+        }
+        const recheckBtn = document.getElementById('btn-recheck-fullscreen');
+        if (recheckBtn) recheckBtn.addEventListener('click', checkSplit);
+        setInterval(updateAcUI, 1000);
+        updateAcUI();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootEnhancements);
+      } else {
+        bootEnhancements();
+      }
+    })();
+
   </script>
 </body>
 </html>
