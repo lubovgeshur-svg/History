@@ -236,7 +236,7 @@
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-3"
            style="background: var(--pill-bg); border: 1px solid var(--pill-border); color: var(--pill-text);">
         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
-        Зимова сесія • Історія та суспільство (5–11 класи)
+        Зимова сесія • Історія, ДІС та громадянська освіта (5–11 класи)
       </div>
       <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
         Обери свій клас і предмет
@@ -244,6 +244,21 @@
       <p class="text-sm sm:text-base opacity-80">
         Натисни на свій клас нижче, пройди місії та підтверди результат учителю.
       </p>
+    </div>
+
+    <!-- Portal Mascot Lex (changes outfit with skin!) -->
+    <div class="max-w-2xl mx-auto w-full mb-5 rounded-2xl px-4 py-3 flex items-center gap-3.5 shadow-sm"
+         style="background: var(--tip-bg); border: 1px solid var(--tip-border); backdrop-filter: blur(8px);">
+      <button id="portalMascotBtn" type="button" title="Натисни на Лекса для нової поради!"
+              class="shrink-0 hover:scale-105 transition focus:outline-none" aria-label="Маскот Лекс"></button>
+      <div class="min-w-0 flex-1 text-left">
+        <div class="flex flex-wrap items-center gap-2 mb-0.5">
+          <span id="portalMascotName" class="text-xs font-extrabold" style="color: var(--text-main);">Лис-Аналітик Лекс</span>
+          <span id="portalMascotBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold"
+                style="background: var(--pill-bg); border: 1px solid var(--pill-border); color: var(--pill-text);">❄️ Зимовий образ</span>
+        </div>
+        <p id="portalMascotQuote" class="text-xs sm:text-sm leading-snug" style="color: var(--text-muted);"></p>
+      </div>
     </div>
 
     <!-- Quick Grade Filter (Simpler UX on Mobile & Desktop) -->
@@ -539,6 +554,33 @@
         </div>
       </a>
 
+      <!-- 10 Grade Card: Civic Education -->
+      <a href="./10klas_gromadyanska_osvita_kvest.html" data-card-grade="10"
+         class="quest-card group flex flex-col rounded-3xl p-5 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-600 via-sky-500 to-amber-400"></div>
+        <div class="flex items-start justify-between gap-2 mb-3.5 pt-1">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-600 to-sky-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="scale" class="w-5 h-5"></i>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200">
+            10 клас • Розділи 1–3
+          </span>
+        </div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-teal-700 mb-1">
+          Громадянська освіта • Вербицька
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5 group-hover:text-teal-700 transition">
+          Громадянська лабораторія Лекса
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+          Ідентичність і соціалізація, права людини та дитини, полікультурність, стереотипи й медіація (Теми 1.1–3.4). 5 варіантів + 4 скіни.
+        </p>
+        <div class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-amber-500 group-hover:from-teal-700 group-hover:to-amber-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <span>10 клас • Громадянська освіта</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+        </div>
+      </a>
+
 
       <!-- 11 Grade Card: History of Ukraine -->
       <a href="./11klas_istoriya_ukrainy_kvest.html" data-card-grade="11"
@@ -693,6 +735,92 @@
         if (active) drawSnow();
       }
 
+      const mascotBtn = document.getElementById('portalMascotBtn');
+      const mascotNameEl = document.getElementById('portalMascotName');
+      const mascotBadgeEl = document.getElementById('portalMascotBadge');
+      const mascotQuoteEl = document.getElementById('portalMascotQuote');
+      let mascotQuoteIdx = 0;
+
+      const MASCOT_SKINS = {
+        winter: {
+          name: 'Лис-Аналітик Лекс (Зимовий)',
+          badge: '❄️ Зимовий образ',
+          quotes: [
+            'Привіт! Обирай свій клас нижче — у 10 класі вже додано нову Громадянську лабораторію!',
+            'У Місіях 1 і 2 є друга спроба з +1 формувальним бонусом — користуйся підказками!',
+            'Натисни на мене або перемкни скін угорі, щоб змінити мій зимовий образ.'
+          ]
+        },
+        pine: {
+          name: 'Святковий Лекс біля ялинки',
+          badge: '🎄 Ялинковий образ',
+          quotes: [
+            'Зимова сесія триває! Пройди квест свого класу та зафіксуй результат у таблиці.',
+            'Святковий настрій + критичне мислення = легкі 12 балів у семестрі!',
+            'Не забудь після фіналу зробити скріншот оцінки або скопіювати звіт для Viber.'
+          ]
+        },
+        classic: {
+          name: 'Лис-Аналітик Лекс',
+          badge: '☀️ Академічний образ',
+          quotes: [
+            'Готовий до аналітичних місій! Обирай свій клас і предмет у фільтрі нижче.',
+            'Працюєш із фактами та джерелами — тренуєш головні навички НУШ.',
+            'Зазирни в новий квест із Громадянської освіти для 10 класу — там усередині ще 4 скіни!'
+          ]
+        }
+      };
+
+      function getPortalMascotSvg(skin) {
+        const bg = skin === 'pine'
+          ? '<circle cx="60" cy="60" r="54" fill="#d1fae5" stroke="#fbbf24" stroke-width="3"/>'
+          : skin === 'classic'
+            ? '<circle cx="60" cy="60" r="54" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>'
+            : '<circle cx="60" cy="60" r="54" fill="#dbeafe" stroke="#93c5fd" stroke-width="3"/>';
+
+        const gear = skin === 'pine'
+          ? '<polygon points="60,12 65,24 78,24 68,31 72,43 60,36 48,43 52,31 42,24 55,24" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>'
+          : skin === 'classic'
+            ? '<polygon points="60,14 84,23 60,31 36,23" fill="#0f766e"/><rect x="47" y="27" width="26" height="6" rx="2" fill="#115e59"/><path d="M84 23 L84 34" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>'
+            : '<path d="M32 36 Q60 6 92 28 L86 38 Q60 28 34 38 Z" fill="#dc2626"/><rect x="30" y="33" width="58" height="9" rx="4.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/><circle cx="94" cy="29" r="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>';
+
+        const outfit = skin === 'pine'
+          ? '<path d="M36 86 Q60 95 84 86 L88 106 Q60 112 32 106 Z" fill="#047857"/><path d="M38 84 Q60 93 82 84 L80 94 Q60 101 40 94 Z" fill="#fbbf24"/>'
+          : skin === 'classic'
+            ? '<path d="M35 88 Q60 94 85 88 L89 108 Q60 114 31 108 Z" fill="#0f766e"/><polygon points="52,88 60,104 68,88" fill="#ffffff"/><polygon points="57,90 63,90 61.5,104 58.5,104" fill="#f59e0b"/>'
+            : '<path d="M36 86 Q60 95 84 86 L88 106 Q60 112 32 106 Z" fill="#1d4ed8"/><path d="M38 84 Q60 93 82 84 L80 94 Q60 101 40 94 Z" fill="#dc2626"/>';
+
+        return `<svg width="62" height="62" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          ${bg}${outfit}
+          <polygon points="33,52 38,24 55,41" fill="#ea580c"/><polygon points="38,47 41,31 50,42" fill="#fed7aa"/>
+          <polygon points="87,52 82,24 65,41" fill="#ea580c"/><polygon points="82,47 79,31 70,42" fill="#fed7aa"/>
+          <path d="M32 60 C32 42 46 36 60 36 C74 36 88 42 88 60 C88 76 74 88 60 88 C46 88 32 76 32 60 Z" fill="#f97316"/>
+          <path d="M33 65 C37 80 50 87 60 87 C70 87 83 80 87 65 C79 69 70 72 60 72 C50 72 41 69 33 65 Z" fill="#fff7ed"/>
+          <polygon points="56,73 64,73 60,78" fill="#0f172a"/>
+          <path d="M54 80 Q60 84 66 80" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="48" cy="61" r="8.5" fill="#ffffff" fill-opacity="0.35" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="72" cy="61" r="8.5" fill="#ffffff" fill-opacity="0.35" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="56.5" y1="61" x2="63.5" y2="61" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="48" cy="61" r="3" fill="#0f172a"/><circle cx="72" cy="61" r="3" fill="#0f172a"/>
+          ${gear}
+        </svg>`;
+      }
+
+      function renderPortalMascot() {
+        const meta = MASCOT_SKINS[currentSkin] || MASCOT_SKINS.winter;
+        if (mascotBtn) mascotBtn.innerHTML = getPortalMascotSvg(currentSkin);
+        if (mascotNameEl) mascotNameEl.textContent = meta.name;
+        if (mascotBadgeEl) mascotBadgeEl.textContent = meta.badge;
+        if (mascotQuoteEl) mascotQuoteEl.textContent = meta.quotes[mascotQuoteIdx % meta.quotes.length];
+      }
+
+      if (mascotBtn) {
+        mascotBtn.addEventListener('click', () => {
+          mascotQuoteIdx = (mascotQuoteIdx + 1) % 3;
+          renderPortalMascot();
+        });
+      }
+
       function applySkin(skin) {
         currentSkin = VALID_SKINS.includes(skin) ? skin : 'winter';
         htmlEl.setAttribute('data-skin', currentSkin);
@@ -701,6 +829,7 @@
         });
         try { localStorage.setItem(SKIN_KEY, currentSkin); } catch (e) {}
         syncSnow();
+        renderPortalMascot();
       }
 
       function applyGradeFilter(grade) {
