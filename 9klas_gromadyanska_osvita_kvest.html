@@ -211,7 +211,9 @@
     teacherUnlocked: false,
     sessionStartedAt: Date.now(),
     tabSwitches: 0,
+    awaySec: 0,
     splitScreenHits: 0,
+    trackStartedAt: Date.now(),
     t1Attempt: "1",
     t1Answers: { "1": {}, "2": {} },
     t1Hints: {},
@@ -287,14 +289,29 @@
     saveState();
   }
 
+  let hiddenAtTs = null;
+
+  function formatDurationUk(sec) {
+    const s = Math.max(0, Math.round(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m > 0 ? `${m} хв ${r} с` : `${r} с`;
+  }
+
   function getIntegrityReport() {
     const sw = state.tabSwitches || 0;
     const sp = state.splitScreenHits || 0;
-    const dur = Math.max(1, Math.round((Date.now() - (state.sessionStartedAt || Date.now())) / 1000));
-    let status = "✅ Чисто";
-    if (sw >= 4 || sp >= 2) status = "🚩 Ризик списування";
-    else if (sw >= 2 || sp >= 1) status = "⚠ Увага";
-    return { status, tabSwitches: sw, splitScreenHits: sp, durationSec: dur };
+    const away = Math.round(state.awaySec || 0);
+    const startRef = state.trackStartedAt || state.sessionStartedAt || Date.now();
+    const dur = Math.max(1, Math.round((Date.now() - startRef) / 1000));
+    let label = "✅ Чисто";
+    if (sw >= 3 || sp >= 2 || away >= 30) {
+      label = "🚩 Ризик списування";
+    } else if (sw >= 1 || sp >= 1 || dur < 25) {
+      label = "⚠️ Увага";
+    }
+    const fullMarker = `${label} (Час: ${formatDurationUk(dur)} | Виходів: ${sw} | Поза вкладкою: ${away}с | Спліт: ${sp})`;
+    return { status: label, riskFlag: fullMarker, tabSwitches: sw, awaySec: away, splitScreenHits: sp, durationSec: dur };
   }
 
   function updateIntegrityBanner() {
@@ -308,7 +325,7 @@
       return;
     }
     banner.classList.remove("hidden");
-    txt.textContent = `Перемикань вкладок: ${rep.tabSwitches} • Підозр на розділений екран: ${rep.splitScreenHits}. Працюй чесно й самостійно!`;
+    txt.textContent = `Перемикань вкладок: ${rep.tabSwitches} (поза вкладкою: ${rep.awaySec}с) • Спліт-екран: ${rep.splitScreenHits}. Працюй чесно й самостійно!`;
     pill.textContent = rep.status;
   }
 
@@ -333,8 +350,15 @@
   }
 
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden && state.view !== "hub" && state.view !== "teacher") {
+    if (state.view === "hub" || state.view === "teacher") return;
+    if (document.hidden) {
+      hiddenAtTs = Date.now();
       state.tabSwitches = (state.tabSwitches || 0) + 1;
+      saveState();
+      updateIntegrityBanner();
+    } else if (hiddenAtTs) {
+      state.awaySec = (state.awaySec || 0) + Math.max(1, Math.round((Date.now() - hiddenAtTs) / 1000));
+      hiddenAtTs = null;
       saveState();
       updateIntegrityBanner();
     }
@@ -355,22 +379,39 @@
     }
   });
 
-  function syncToGoogleSheets(trackTitle, resultGroup, score12, attemptInfo, details) {
+  function syncToGoogleSheets(trackTitle, resultGroup, score12, attemptInfo, rawScoreText, bonusPts, reflectionText) {
     const rep = getIntegrityReport();
+    const rawCls = (state.studentClass || "9 клас").trim();
+    const formattedCls = /клас/i.test(rawCls) ? rawCls : `${rawCls} клас`;
+    const safeRaw = rawScoreText ? String(rawScoreText) : "";
+    const bonusNum = Number(bonusPts || 0);
+    const gradeNum = Number(score12 || 1);
+    const refl = reflectionText || "";
     const payload = {
       sheetName: SHEET_NAME,
       timestamp: new Date().toLocaleString("uk-UA"),
       studentName: (state.studentName || "Анонімний учень").trim(),
-      studentClass: (state.studentClass || "9").trim(),
+      studentClass: formattedCls,
       trackTitle: `9 клас ГО • ${trackTitle}`,
-      resultGroup,
-      score: score12,
-      attemptInfo,
-      integrityStatus: rep.status,
-      tabSwitches: rep.tabSwitches,
-      splitScreenHits: rep.splitScreenHits,
+      resultGroup: resultGroup,
+      attemptInfo: attemptInfo,
+      rawScore: safeRaw,
+      testScore: safeRaw,
+      bonus: bonusNum,
+      formativeBonus: bonusNum,
+      grade12: gradeNum,
+      grade: gradeNum,
+      finalGrade: gradeNum,
+      score: gradeNum,
       durationSec: rep.durationSec,
-      details: details || "",
+      tabSwitches: rep.tabSwitches,
+      awaySec: rep.awaySec,
+      splitScreenHits: rep.splitScreenHits,
+      riskFlag: rep.riskFlag,
+      riskMarker: rep.riskFlag,
+      integrityStatus: rep.riskFlag,
+      reflection: refl,
+      details: safeRaw,
     };
     try {
       fetch(GOOGLE_SCRIPT_URL, {
@@ -390,7 +431,7 @@
       `📌 Етап: ${trackTitle} (${resultGroup})`,
       `⭐ Оцінка: ${score12} / 12 балів`,
       extra ? `📝 Деталі: ${extra}` : "",
-      `🔍 Доброчесність: ${rep.status} (вкладок: ${rep.tabSwitches}, час: ${rep.durationSec} с)`,
+      `🔍 Доброчесність: ${rep.riskFlag}`,
     ].filter(Boolean).join("\n");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text)
@@ -924,6 +965,7 @@
         const target = btn.getAttribute("data-nav");
         if (target !== "hub" && target !== "teacher" && !ensureStudentReady()) return;
         state.view = target;
+        if (target !== "hub" && target !== "teacher") state.trackStartedAt = Date.now();
         if (target === "summative" && !state.sumStartedAt) state.sumStartedAt = Date.now();
         saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -945,7 +987,7 @@
       let raw = 0; DATA.t1[att].forEach((it) => { if (ans[it.id] === KEYS.t1[att][it.id]) raw++; });
       let grade12 = raw === 0 ? 1 : Math.min(12, Math.round((raw / 10) * 12) + (att === "2" ? 1 : 0));
       state.t1Checked[att] = true; state.t1Score[att] = grade12; saveState();
-      syncToGoogleSheets("Трек 1: Навігатор Комунікації та Влади", "ГР1", grade12, `Спроба ${att}`, `${raw}/10`);
+      syncToGoogleSheets("Трек 1: Навігатор Комунікації та Влади", "ГР1", grade12, `Спроба ${att}`, `${raw} із 10`, att === "2" ? 1 : 0, "");
       if (grade12 >= 10 && window.confetti) window.confetti({ particleCount: 70, spread: 65 });
       render();
     });
@@ -976,7 +1018,7 @@
       DATA.t2[att].forEach((it) => { const k = KEYS.t2[att][it.id]; if (k.f && sel.includes(it.id)) { pts += 2; if (fixes[it.id] === k.c) pts += 1; } });
       const grade12 = Math.max(1, Math.min(12, pts));
       state.t2Checked[att] = true; state.t2Score[att] = grade12; saveState();
-      syncToGoogleSheets("Трек 2: Детектор Маніпуляцій", "ГР2", grade12, `Спроба ${att}`, `${pts}/12`);
+      syncToGoogleSheets("Трек 2: Детектор Маніпуляцій", "ГР2", grade12, `Спроба ${att}`, `${pts} із 12`, 0, "");
       if (grade12 >= 10 && window.confetti) window.confetti({ particleCount: 70, spread: 65 });
       render();
     });
@@ -993,7 +1035,7 @@
       let raw = 0; DATA.t3.forEach((c) => c.questions.forEach((q, qi) => { if (state.t3Answers[`${c.id}_${qi}`] === KEYS.t3[c.id][qi]) raw++; }));
       const grade12 = raw === 0 ? 1 : Math.min(12, Math.round((raw / 8) * 12));
       state.t3Checked = true; state.t3Score = grade12; saveState();
-      syncToGoogleSheets("Трек 3: Практикум Медіації та Демократії", "ГР3", grade12, "4 кейси", `${raw}/8`);
+      syncToGoogleSheets("Трек 3: Практикум Медіації та Демократії", "ГР3", grade12, "4 кейси", `${raw} із 8`, 0, "");
       if (grade12 >= 10 && window.confetti) window.confetti({ particleCount: 70, spread: 65 });
       render();
     });
@@ -1050,7 +1092,7 @@
       const raw = b1 + b2 + b3 + b4;
       const grade12 = raw === 0 ? 1 : Math.ceil(raw / 2);
       state.sumChecked[vk] = true; state.sumScore[vk] = { raw, grade12 }; saveState();
-      syncToGoogleSheets("Підсумкова робота (§ 1–6)", "ГР1-ГР3", grade12, `Варіант ${vk}`, `Б1:${b1}/6, Б2:${b2}/6, Б3:${b3}/6, Б4:${b4}/6 (${raw}/24)`);
+      syncToGoogleSheets("Підсумкова робота (§ 1–6)", "ГР1-ГР3", grade12, `Варіант ${vk}`, `${raw}/24 (Б1:${b1}, Б2:${b2}, Б3:${b3}, Б4:${b4})`, 0, [state.sumReflectionChoice, state.sumReflectionNote].filter(Boolean).join(" • "));
       if (grade12 >= 10 && window.confetti) window.confetti({ particleCount: 90, spread: 75 });
       render(); window.scrollTo({ top: 0, behavior: "smooth" });
     });
@@ -1098,6 +1140,13 @@
         results["sum_v" + vk] = document.getElementById("app-root").innerHTML;
       });
       return results;
+    },
+    testSync: function () {
+      state.studentName = 'Тест Учень';
+      state.tabSwitches = 2;
+      state.awaySec = 14;
+      state.splitScreenHits = 1;
+      syncToGoogleSheets('Тест Трек', 'ГР1', 11, 'Спроба 2', '9 із 10', 1, 'Чудово!');
     },
   };
 
