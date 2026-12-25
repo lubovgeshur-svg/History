@@ -865,9 +865,11 @@
       teacherClassFilter: 'ALL',
       teacherSelectedStudentId: null,
       teacherCustomNote: '',
+      teacherName: '',
+      totalEnrolled: '',
       student: {
         name: '',
-        className: '10-А',
+        className: '10',
         startedAt: null,
         finishedAt: null,
         durationSec: 0
@@ -898,6 +900,8 @@
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.records)) state.records = parsed.records;
           if (typeof parsed.teacherCustomNote === 'string') state.teacherCustomNote = parsed.teacherCustomNote;
+          if (typeof parsed.teacherName === 'string') state.teacherName = parsed.teacherName;
+          if (parsed.totalEnrolled !== undefined) state.totalEnrolled = String(parsed.totalEnrolled);
         }
       } catch (e) {
         // Ignore storage restrictions
@@ -908,7 +912,9 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           records: state.records,
-          teacherCustomNote: state.teacherCustomNote
+          teacherCustomNote: state.teacherCustomNote,
+          teacherName: state.teacherName,
+          totalEnrolled: state.totalEnrolled
         }));
       } catch (e) {
         // Ignore storage restrictions
@@ -1310,7 +1316,7 @@
                 </div>
                 <div>
                   <label for="input-student-class" class="block text-xs font-semibold text-slate-700 mb-1">Клас *</label>
-                  <input id="input-student-class" type="text" value="${esc(state.student.className)}" placeholder="10-А" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] focus:border-[#1E3A5F]" />
+                  <input id="input-student-class" type="text" value="${esc(state.student.className)}" placeholder="10" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] focus:border-[#1E3A5F]" />
                 </div>
               </div>
 
@@ -2350,8 +2356,11 @@
                 <option value="ALL" ${state.teacherClassFilter === 'ALL' ? 'selected' : ''}>Усі класи (${state.records.length})</option>
                 ${classes.map(c => `<option value="${esc(c)}" ${state.teacherClassFilter === c ? 'selected' : ''}>${esc(c)} клас</option>`).join('')}
               </select>
-              <button type="button" onclick="printClassAnalyticsReport()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold bg-[#1E3A5F] text-white rounded-md hover:bg-[#142842]">
-                <i data-lucide="printer" class="w-4 h-4"></i> Друк звіту класу
+              <button type="button" onclick="printOfficialDovidka()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold bg-[#1E3A5F] text-white rounded-md hover:bg-[#142842]">
+                <i data-lucide="file-text" class="w-4 h-4"></i> Аналітична довідка
+              </button>
+              <button type="button" onclick="downloadOfficialDovidkaDoc()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium bg-emerald-700 text-white rounded-md hover:bg-emerald-800">
+                <i data-lucide="download" class="w-4 h-4"></i> Word (.doc)
               </button>
               <button type="button" onclick="resetToStart()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 rounded-md hover:bg-slate-50">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> До тесту
@@ -2735,6 +2744,35 @@
       const keys = getAnswerKeys();
       return `
         <div class="space-y-5">
+          <!-- Official Analytical Report Card (Print / Word .doc) -->
+          <div class="bg-white border-2 border-[#1E3A5F] rounded-lg p-5 space-y-4 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-[#1E3A5F] font-bold">Офіційний підсумковий документ</div>
+                <h3 class="text-base font-bold text-slate-900 mt-0.5">Аналітична довідка про результати моніторингового дослідження (10 клас)</h3>
+                <p class="text-xs text-slate-600 mt-1">Сформована відповідно до офіційних методичних вимог: кількісно-якісні показники, розподіл за рівнями, виконання за форматами НМТ і темами програми, аналіз типових помилок, висновки та план корекційно-відновлювальної роботи.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-md p-3.5">
+              <div>
+                <label for="dovidka-enrolled" class="block text-xs font-semibold text-slate-700 mb-1">Кількість учнів у 10 класі за списком (для % охоплення)</label>
+                <input id="dovidka-enrolled" type="number" min="1" max="100" value="${esc(state.totalEnrolled)}" onchange="saveDovidkaMeta('totalEnrolled', this.value)" placeholder="Наприклад: 18 (якщо порожньо — береться к-сть робіт)" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label for="dovidka-teacher" class="block text-xs font-semibold text-slate-700 mb-1">Прізвище та ініціали вчителя (для підпису в кінці довідки)</label>
+                <input id="dovidka-teacher" type="text" value="${esc(state.teacherName)}" onchange="saveDovidkaMeta('teacherName', this.value)" placeholder="Наприклад: Гешур Л. Д." class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded text-xs sm:text-sm" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="printOfficialDovidka()" class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold bg-[#1E3A5F] text-white rounded-md hover:bg-[#142842]">
+                <i data-lucide="printer" class="w-4 h-4"></i> Друк / Зберегти PDF (Аналітична довідка)
+              </button>
+              <button type="button" onclick="downloadOfficialDovidkaDoc()" class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold bg-emerald-700 text-white rounded-md hover:bg-emerald-800">
+                <i data-lucide="file-down" class="w-4 h-4"></i> Завантажити у форматі Word (.doc)
+              </button>
+            </div>
+          </div>
+
           <!-- 4 Official Print Templates -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white border border-slate-300 rounded-lg p-5 flex flex-col justify-between">
@@ -2805,6 +2843,255 @@
       render();
     };
 
+    window.saveDovidkaMeta = function(field, val) {
+      state[field] = val;
+      saveRecords();
+    };
+
+    function buildOfficialDovidkaHtml() {
+      const records = getFilteredRecords();
+      if (records.length === 0) return null;
+      const stats = computeClassAnalytics(records);
+      const keys = getAnswerKeys();
+      const enrolledNum = parseInt(state.totalEnrolled, 10);
+      const totalList = (!isNaN(enrolledNum) && enrolledNum >= stats.count) ? enrolledNum : stats.count;
+      const coveragePct = Math.round((stats.count / totalList) * 100);
+      const todayStr = new Date().toLocaleDateString('uk-UA');
+      const teacherSign = (state.teacherName || '').trim() || '_____________________';
+
+      // Format-level averages (Part 1 single, Part 2 chronology, Part 2 matching, Part 3 multi3)
+      const fmtStats = {
+        single: { label: 'Завдання з вибором однієї правильної відповіді (№ 1–15)', earned: 0, max: 0 },
+        chronology: { label: 'Завдання на встановлення хронологічної послідовності (№ 16)', earned: 0, max: 0 },
+        matching: { label: 'Завдання на встановлення відповідності (№ 17–18)', earned: 0, max: 0 },
+        multi3: { label: 'Завдання з вибором трьох правильних відповідей із семи (№ 19–20)', earned: 0, max: 0 }
+      };
+      records.forEach(r => {
+        QUESTIONS.forEach(q => {
+          const ir = r.evaluation.itemResults[q.num];
+          fmtStats[q.type].earned += ir.earned;
+          fmtStats[q.type].max += ir.max;
+        });
+      });
+
+      const sortedTidsDesc = Object.keys(NMT_TOPICS).sort((a, b) => stats.topics[b].pct - stats.topics[a].pct);
+      const strongTids = sortedTidsDesc.filter(tid => stats.topics[tid].pct >= 75);
+      const midTids = sortedTidsDesc.filter(tid => stats.topics[tid].pct >= 50 && stats.topics[tid].pct < 75);
+      const weakTids = sortedTidsDesc.filter(tid => stats.topics[tid].pct < 50).reverse();
+      const problemTids = sortedTidsDesc.filter(tid => stats.topics[tid].pct < 75).reverse();
+
+      const hardestQuestions = QUESTIONS.slice()
+        .sort((a, b) => stats.questions[a.num].pct - stats.questions[b.num].pct)
+        .filter(q => stats.questions[q.num].pct < 75)
+        .slice(0, 8);
+
+      const pctOf = (cnt) => Math.round((cnt / stats.count) * 100);
+
+      return `
+        <div style="font-family:'Times New Roman', 'PT Serif', Georgia, serif; color:#000000; font-size:11pt; line-height:1.42;">
+          <div style="text-align:center; margin-bottom:14px;">
+            <div style="font-size:11pt; text-transform:uppercase; font-weight:700;">Слободо-Шаргородський ліцей</div>
+            <div style="font-size:13pt; font-weight:700; margin-top:8px; letter-spacing:0.5px;">АНАЛІТИЧНА ДОВІДКА</div>
+            <div style="font-size:11.5pt; font-weight:700; margin-top:2px;">
+              про результати проведення II етапу моніторингового дослідження навчальних досягнень учнів 10 класу з історії України (у форматі НМТ)
+            </div>
+          </div>
+
+          <p style="text-indent:24px; margin:0 0 8px 0; text-align:justify;">
+            <strong>Мета дослідження:</strong> визначення реального рівня сформованості предметних компетентностей учнів 10 класу з історії України, виявлення навчальних прогалин у засвоєнні тем програми національного мультипредметного тесту (НМТ) та планування адресної корекційно-відновлювальної роботи.
+          </p>
+          <p style="text-indent:24px; margin:0 0 10px 0; text-align:justify;">
+            <strong>Характеристика інструментарію та охоплення:</strong> моніторингова робота (Варіант 1) укладена відповідно до структури та характеристик завдань НМТ і містить 20 завдань чотирьох форм (15 завдань із вибором однієї правильної відповіді, 1 завдання на встановлення хронологічної послідовності, 2 завдання на встановлення відповідності, 2 завдання з вибором трьох правильних відповідей із семи); максимальна кількість тестових балів — 32. За списком у класі — <strong>${totalList}</strong> учнів, виконували роботу — <strong>${stats.count}</strong> учнів (охоплення — <strong>${coveragePct}%</strong>). Дата узагальнення результатів: ${todayStr}.
+          </p>
+
+          <div style="font-weight:700; font-size:11.5pt; margin:12px 0 6px;">1. Кількісні та якісні показники виконання моніторингової роботи</div>
+          <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:10pt;">
+            <tr>
+              <th style="border:1px solid #000; padding:5px; background:#E2E8F0;">Рівень навчальних досягнень</th>
+              <th style="border:1px solid #000; padding:5px; background:#E2E8F0; text-align:center;">Бали (12-б. шкала)</th>
+              <th style="border:1px solid #000; padding:5px; background:#E2E8F0; text-align:center;">Кількість учнів</th>
+              <th style="border:1px solid #000; padding:5px; background:#E2E8F0; text-align:center;">Частка (%)</th>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:5px;">Високий</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">10–12</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${stats.levels.high}</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${pctOf(stats.levels.high)}%</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:5px;">Достатній</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">7–9</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${stats.levels.good}</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${pctOf(stats.levels.good)}%</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:5px;">Середній</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">4–6</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${stats.levels.mid}</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${pctOf(stats.levels.mid)}%</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:5px;">Початковий</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">1–3</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${stats.levels.low}</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${pctOf(stats.levels.low)}%</td>
+            </tr>
+          </table>
+
+          <p style="text-indent:24px; margin:0 0 10px 0; text-align:justify;">
+            За підсумками перевірки робіт середній тестовий бал по класу становить <strong>${stats.avgScore} із 32</strong> (${stats.avgPct}% виконання), середній бал за 12-бальною шкалою — <strong>${stats.avgGrade}</strong>. Показник якості знань (високий та достатній рівні) складає <strong>${stats.qualityPct}%</strong>, показник успішності (4–12 балів) — <strong>${stats.successPct}%</strong>. Пороговий бал у форматі НМТ (5 тестових балів із 32) подолали <strong>${stats.passedThreshold} із ${stats.count}</strong> учнів (${pctOf(stats.passedThreshold)}%); середній прогнозний результат за шкалою НМТ (100–200 балів) серед учнів, які подолали поріг, становить <strong>${stats.avgNmt === null ? '—' : stats.avgNmt}</strong> балів.
+          </p>
+
+          <div style="font-weight:700; font-size:11.5pt; margin:12px 0 6px;">2. Аналіз результатів за форматами завдань та темами програми НМТ</div>
+          <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:10pt;">
+            <tr>
+              <th style="border:1px solid #000; padding:5px; background:#E2E8F0;">Форма тестових завдань НМТ</th>
+              <th style="border:1px solid #000; padding:5px; background:#E2E8F0; text-align:center;">Середній % виконання</th>
+            </tr>
+            ${Object.keys(fmtStats).map(k => {
+              const f = fmtStats[k];
+              const p = f.max > 0 ? Math.round((f.earned / f.max) * 100) : 0;
+              return `<tr>
+                <td style="border:1px solid #000; padding:5px;">${esc(f.label)}</td>
+                <td style="border:1px solid #000; padding:5px; text-align:center;"><strong>${p}%</strong></td>
+              </tr>`;
+            }).join('')}
+          </table>
+
+          <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:9.5pt;">
+            <tr>
+              <th style="border:1px solid #000; padding:5px; background:#E2E8F0;">Тема програми НМТ</th>
+              <th style="border:1px solid #000; padding:5px; background:#E2E8F0; text-align:center;">№ завдань</th>
+              <th style="border:1px solid #000; padding:5px; background:#E2E8F0; text-align:center;">% виконання</th>
+              <th style="border:1px solid #000; padding:5px; background:#E2E8F0; text-align:center;">Учнів із прогалиною (&lt;50%)</th>
+            </tr>
+            ${sortedTidsDesc.map(tid => `<tr>
+              <td style="border:1px solid #000; padding:5px;"><strong>${esc(NMT_TOPICS[tid].code)}</strong>. ${esc(NMT_TOPICS[tid].name)}</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">№ ${stats.topics[tid].qNums.join(', ')}</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;"><strong>${stats.topics[tid].pct}%</strong></td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${stats.topics[tid].gapStudents} із ${stats.count}</td>
+            </tr>`).join('')}
+          </table>
+
+          <p style="text-indent:24px; margin:0 0 10px 0; text-align:justify;">
+            <strong>Узагальнення за змістовими лініями:</strong>
+            ${strongTids.length > 0 ? 'найкращий рівень засвоєння (75% і вище) зафіксовано з тем: ' + strongTids.map(t => NMT_TOPICS[t].code + ' (' + stats.topics[t].pct + '%)').join(', ') + '. ' : ''}
+            ${midTids.length > 0 ? 'Систематичного повторення (50–74%) потребують теми: ' + midTids.map(t => NMT_TOPICS[t].code + ' (' + stats.topics[t].pct + '%)').join(', ') + '. ' : ''}
+            ${weakTids.length > 0 ? 'Критичні навчальні прогалини (нижче 50%) виявлено з тем: ' + weakTids.map(t => NMT_TOPICS[t].code + ' (' + stats.topics[t].pct + '%)').join(', ') + '.' : 'Критичних прогалин нижче 50% по класу не зафіксовано.'}
+          </p>
+
+          <div class="print-break-before">
+            <div style="font-weight:700; font-size:11.5pt; margin:8px 0 6px;">3. Аналіз типових помилок та причин утруднень учнів</div>
+            ${hardestQuestions.length === 0
+              ? '<p style="text-indent:24px; margin:0 0 10px 0;">Усі завдання моніторингу виконано класом на рівні 75% і вище; системних типових помилок не виявлено.</p>'
+              : `<table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:9.5pt;">
+                  <tr>
+                    <th style="border:1px solid #000; padding:5px; background:#E2E8F0; text-align:center;">№</th>
+                    <th style="border:1px solid #000; padding:5px; background:#E2E8F0;">Тема НМТ</th>
+                    <th style="border:1px solid #000; padding:5px; background:#E2E8F0; text-align:center;">% вик.</th>
+                    <th style="border:1px solid #000; padding:5px; background:#E2E8F0;">Найчастіша помилкова відповідь</th>
+                    <th style="border:1px solid #000; padding:5px; background:#E2E8F0;">Характер та методична причина помилки</th>
+                  </tr>
+                  ${hardestQuestions.map(q => {
+                    const qs = stats.questions[q.num];
+                    return `<tr>
+                      <td style="border:1px solid #000; padding:5px; text-align:center;"><strong>${q.num}</strong></td>
+                      <td style="border:1px solid #000; padding:5px;">${esc(NMT_TOPICS[q.topicId].code)}</td>
+                      <td style="border:1px solid #000; padding:5px; text-align:center;">${qs.pct}%</td>
+                      <td style="border:1px solid #000; padding:5px;">${qs.topWrong ? esc(qs.topWrong[0]) + ' (' + qs.topWrong[1] + ' учн.)' : '—'}</td>
+                      <td style="border:1px solid #000; padding:5px;">${esc(q.typicalErrorNote)}</td>
+                    </tr>`;
+                  }).join('')}
+                </table>`
+            }
+
+            <div style="font-weight:700; font-size:11.5pt; margin:12px 0 6px;">4. Зведена відомість індивідуальних результатів учнів</div>
+            <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:9.5pt;">
+              <tr>
+                <th style="border:1px solid #000; padding:4px; background:#E2E8F0; text-align:center;">№</th>
+                <th style="border:1px solid #000; padding:4px; background:#E2E8F0;">Прізвище, ім’я учня / учениці</th>
+                <th style="border:1px solid #000; padding:4px; background:#E2E8F0; text-align:center;">Тестовий бал / 32</th>
+                <th style="border:1px solid #000; padding:4px; background:#E2E8F0; text-align:center;">Оцінка (1–12)</th>
+                <th style="border:1px solid #000; padding:4px; background:#E2E8F0; text-align:center;">Шкала НМТ (100–200)</th>
+                <th style="border:1px solid #000; padding:4px; background:#E2E8F0; text-align:center;">Рівень</th>
+              </tr>
+              ${records.map((r, i) => `<tr>
+                <td style="border:1px solid #000; padding:4px; text-align:center;">${i + 1}</td>
+                <td style="border:1px solid #000; padding:4px;">${esc(r.studentName)}</td>
+                <td style="border:1px solid #000; padding:4px; text-align:center;">${r.evaluation.totalScore} (${r.evaluation.pct}%)</td>
+                <td style="border:1px solid #000; padding:4px; text-align:center;"><strong>${r.evaluation.grade12}</strong></td>
+                <td style="border:1px solid #000; padding:4px; text-align:center;">${r.evaluation.nmt200 === null ? 'Не подолав поріг' : r.evaluation.nmt200}</td>
+                <td style="border:1px solid #000; padding:4px; text-align:center;">${esc(r.evaluation.level.label)}</td>
+              </tr>`).join('')}
+            </table>
+
+            <div style="font-weight:700; font-size:11.5pt; margin:12px 0 6px;">5. Висновки та план заходів щодо усунення навчальних прогалин</div>
+            <p style="text-indent:24px; margin:0 0 8px 0; text-align:justify;">
+              Результати II етапу моніторингового дослідження засвідчують ${stats.qualityPct >= 65 ? 'достатній та стабільний' : stats.qualityPct >= 40 ? 'задовільний (середній із тенденцією до достатнього)' : 'потребуючий системної корекції'} рівень готовності учнів 10 класу до роботи із завданнями формату НМТ. Із метою подолання виявлених прогалин та підвищення результативності підготовки до НМТ визначено план корекційно-відновлювальної роботи:
+            </p>
+            ${problemTids.length === 0
+              ? '<p style="text-indent:24px; margin:0 0 10px 0;">Рекомендовано продовжити системне повторення програмового матеріалу у форматі повних тренувальних тестів НМТ (30 завдань) із фокусом на тайм-менеджмент та роботу з візуальними джерелами.</p>'
+              : `<table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:9.5pt;">
+                  <tr>
+                    <th style="border:1px solid #000; padding:5px; background:#E2E8F0;">Проблемна тема НМТ (% вик.)</th>
+                    <th style="border:1px solid #000; padding:5px; background:#E2E8F0;">Зміст корекційної роботи</th>
+                    <th style="border:1px solid #000; padding:5px; background:#E2E8F0;">Форма контролю</th>
+                    <th style="border:1px solid #000; padding:5px; background:#E2E8F0;">Терміни</th>
+                  </tr>
+                  ${problemTids.map(tid => `<tr>
+                    <td style="border:1px solid #000; padding:5px;"><strong>${esc(NMT_TOPICS[tid].code)}</strong> (${stats.topics[tid].pct}%): ${esc(NMT_TOPICS[tid].name)}</td>
+                    <td style="border:1px solid #000; padding:5px;">${esc(NMT_TOPICS[tid].remedialActions)}</td>
+                    <td style="border:1px solid #000; padding:5px;">${esc(NMT_TOPICS[tid].controlForm)}</td>
+                    <td style="border:1px solid #000; padding:5px;">${esc(NMT_TOPICS[tid].timeline)}</td>
+                  </tr>`).join('')}
+                </table>`
+            }
+            ${state.teacherCustomNote ? `<p style="text-indent:24px; margin:6px 0 10px 0; text-align:justify;"><strong>Додаткові заходи та управлінські рекомендації:</strong> ${esc(state.teacherCustomNote)}</p>` : ''}
+
+            <table style="width:100%; border-collapse:collapse; margin-top:24px; font-size:11pt;">
+              <tr>
+                <td style="width:55%; padding:4px 0;">Учитель історії</td>
+                <td style="width:20%; padding:4px 0; text-align:center;">_______________</td>
+                <td style="width:25%; padding:4px 0; text-align:right;">${esc(teacherSign)}</td>
+              </tr>
+              <tr>
+                <td colspan="3" style="padding-top:8px; font-size:10pt;">Дата складання довідки: ${todayStr}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    window.printOfficialDovidka = function() {
+      const html = buildOfficialDovidkaHtml();
+      if (!html) {
+        showToast('Немає робіт учнів для формування аналітичної довідки.', 'warn');
+        return;
+      }
+      executePrint(html);
+    };
+
+    window.downloadOfficialDovidkaDoc = function() {
+      const html = buildOfficialDovidkaHtml();
+      if (!html) {
+        showToast('Немає робіт учнів для збереження аналітичної довідки.', 'warn');
+        return;
+      }
+      const docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+        '<head><meta charset="utf-8"><title>Аналітична довідка НМТ (10 клас)</title>' +
+        '<style>@page{size:A4 portrait;margin:20mm 15mm 20mm 25mm;} body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.35;} table{border-collapse:collapse;width:100%;}</style>' +
+        '</head><body>' + html + '</body></html>';
+      const blob = new Blob(['﻿' + docHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Analitychna_dovidka_NMT_10kl.doc';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Аналітичну довідку збережено у форматі Word (.doc).', 'success');
+    };
+
     window.saveTeacherNote = function(val) {
       state.teacherCustomNote = val;
       saveRecords();
@@ -2848,23 +3135,23 @@
     window.loadDemoClassData = function() {
       const demos = [
         {
-          name: 'Мельник Дарина (демо)', cls: '10-А', dur: 1420, tabs: 0,
+          name: 'Мельник Дарина (демо)', cls: '10', dur: 1420, tabs: 0,
           ans: { 1:'Б', 2:'В', 3:'Г', 4:'В', 5:'Г', 6:'А', 7:'Б', 8:'А', 9:'Б', 10:'А', 11:'Г', 12:'Г', 13:'Г', 14:'В', 15:'А', 16:['Б','А','В','Г'], 17:{1:'А',2:'Г',3:'Б',4:'В'}, 18:{1:'Г',2:'В',3:'А',4:'Д'}, 19:[1,6,7], 20:[1,4,6] }
         },
         {
-          name: 'Бондарчук Максим (демо)', cls: '10-А', dur: 1680, tabs: 0,
+          name: 'Бондарчук Максим (демо)', cls: '10', dur: 1680, tabs: 0,
           ans: { 1:'Б', 2:'В', 3:'В', 4:'В', 5:'Г', 6:'А', 7:'Б', 8:'Г', 9:'А', 10:'А', 11:'Б', 12:'Г', 13:'Б', 14:'В', 15:'А', 16:['Б','В','А','Г'], 17:{1:'А',2:'Г',3:'Б',4:'Д'}, 18:{1:'Г',2:'В',3:'А',4:'Д'}, 19:[1,4,7], 20:[1,2,6] }
         },
         {
-          name: 'Ткаченко Софія (демо)', cls: '10-А', dur: 1910, tabs: 1,
+          name: 'Ткаченко Софія (демо)', cls: '10', dur: 1910, tabs: 1,
           ans: { 1:'Б', 2:'Б', 3:'В', 4:'Г', 5:'Г', 6:'Б', 7:'А', 8:'Г', 9:'А', 10:'Б', 11:'Г', 12:'А', 13:'Б', 14:'В', 15:'Б', 16:['Б','А','Г','В'], 17:{1:'А',2:'Б',3:'Г',4:'В'}, 18:{1:'А',2:'В',3:'Г',4:'Д'}, 19:[1,3,7], 20:[1,4,5] }
         },
         {
-          name: 'Савченко Артем (демо)', cls: '10-А', dur: 1120, tabs: 3,
+          name: 'Савченко Артем (демо)', cls: '10', dur: 1120, tabs: 3,
           ans: { 1:'В', 2:'А', 3:'В', 4:'А', 5:'Б', 6:'Г', 7:'А', 8:'Б', 9:'А', 10:'Б', 11:'А', 12:'А', 13:'Б', 14:'Б', 15:'Б', 16:['А','Б','В','Г'], 17:{1:'Д',2:'Г',3:'А',4:'В'}, 18:{1:'Б',2:'А',3:'В',4:'Г'}, 19:[2,4,7], 20:[2,3,5] }
         },
         {
-          name: 'Гриценко Анастасія (демо)', cls: '10-А', dur: 1750, tabs: 0,
+          name: 'Гриценко Анастасія (демо)', cls: '10', dur: 1750, tabs: 0,
           ans: { 1:'Б', 2:'В', 3:'Г', 4:'В', 5:'Г', 6:'А', 7:'Б', 8:'А', 9:'Б', 10:'А', 11:'В', 12:'Г', 13:'Б', 14:'В', 15:'Б', 16:['Б','А','В','Г'], 17:{1:'А',2:'Г',3:'Б',4:'В'}, 18:{1:'Г',2:'А',3:'В',4:'Д'}, 19:[1,6,7], 20:[1,4,6] }
         }
       ];
@@ -2981,7 +3268,7 @@
         'Імпорт із Google Таблиці (колонка rawJson)',
         `
           <p class="text-xs text-slate-600 mb-2">Скопіюйте один або кілька рядків із колонки <code>rawJson</code> у вашій Google Таблиці й вставте сюди (кожен JSON з нового рядка):</p>
-          <textarea id="bulk-json-input" rows="6" placeholder='{"studentName":"...","className":"10-А","answers":{...}}' class="w-full px-3 py-2 border border-slate-300 rounded text-xs font-mono"></textarea>
+          <textarea id="bulk-json-input" rows="6" placeholder='{"studentName":"...","className":"10","answers":{...}}' class="w-full px-3 py-2 border border-slate-300 rounded text-xs font-mono"></textarea>
         `,
         `
           <button type="button" onclick="closeModal()" class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md">Скасувати</button>
